@@ -323,6 +323,31 @@
     "explanation": "All evaluated samples lie on the diagonal, so accuracy is 100% and every class has zero false positives and false negatives. Each class occurs, so all per-class precision and recall denominators are positive and those metrics are all 1."
   },
   {
+    "id": "dnd-practice-m12",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "A multiclass confusion matrix has actual classes A, B, C as rows and predicted classes A, B, C as columns. The three rows are $[8,2,0]$, $[1,2,1]$, and $[0,0,2]$.",
+    "options": [
+      {
+        "text": "Accuracy is 75%.",
+        "correct": true
+      },
+      {
+        "text": "Precision for class C is 100%.",
+        "correct": false
+      },
+      {
+        "text": "Recall for class C is 100%.",
+        "correct": true
+      },
+      {
+        "text": "Balanced accuracy is about 76.7%.",
+        "correct": true
+      }
+    ],
+    "explanation": "There are 12 correct predictions out of 16. Class C has two true positives, two actual examples, and three predicted examples, giving recall 1 and precision 2/3. Balanced accuracy is the mean of the three class recalls (0.8, 0.5, 1), which is about 76.7%. See Lecture 7, pp. 29–32."
+  },
+  {
     "id": "dnd-practice-da1",
     "bank": "dnd-practice",
     "multiple": true,
@@ -1124,6 +1149,31 @@
     "explanation": "$B$=batch, $C$=channels, $H$=height, $W$=width. $B$ is preserved, $C_{\\text{out}}$ equals the number of filters, and $H_{\\text{out}}/W_{\\text{out}}$ depend on kernel size, padding, and stride."
   },
   {
+    "id": "dnd-practice-cnn20",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "An input of shape $(2,3,9,10)$ passes through a biased convolution with four $3\\times3$ filters, stride 2, and padding 1. Its output $Z$ is then max-pooled by $P[b,c,i,j]=\\max_{u,v\\in\\{0,1\\}} Z[b,c,2i+u,2j+v]$, using only complete windows.",
+    "options": [
+      {
+        "text": "The convolution has 112 trainable parameters.",
+        "correct": true
+      },
+      {
+        "text": "$Z$ has shape $(2,4,5,5)$.",
+        "correct": true
+      },
+      {
+        "text": "The pooling formula takes the maximum across channels.",
+        "correct": false
+      },
+      {
+        "text": "The pooled result flattens to 16 values per example.",
+        "correct": true
+      }
+    ],
+    "explanation": "Each filter has $3\\cdot3\\cdot3$ weights and one bias, so there are $4(27+1)=112$ parameters. Padding and stride yield a $5\\times5$ output. Pooling takes the maximum over the offsets $u,v$ in each channel. Two complete stride-2 windows fit along each axis, so each example has $4\\cdot2\\cdot2=16$ values. See Lecture 7, pp. 88–101, and Lecture 8, pp. 23–26."
+  },
+  {
     "id": "dnd-practice-ug1",
     "bank": "dnd-practice",
     "multiple": true,
@@ -1872,6 +1922,31 @@
     "explanation": "$W_x$ ($20\\cdot 10=200$) + $W_h$ ($20\\cdot 20=400$) + $b_h$ ($20$) + $W_y$ ($5\\cdot 20=100$) + $b_y$ ($5$) $= 725$. Sequence length $T=100$ does not affect parameter count."
   },
   {
+    "id": "dnd-practice-rnn15",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "For one LSTM cell component, the previous state is $c_{t-1}=4$, the forget gate is $f_t=0.5$, the input gate is $i_t=0.25$, and the candidate is $\\tilde c_t=-0.8$.",
+    "options": [
+      {
+        "text": "The updated cell state is 1.8.",
+        "correct": true
+      },
+      {
+        "text": "Holding the gates and candidate fixed, the direct cell-state path passes back half the incoming gradient.",
+        "correct": true
+      },
+      {
+        "text": "The output gate controls how much of $c_{t-1}$ is carried into $c_t$.",
+        "correct": false
+      },
+      {
+        "text": "If only $f_t$ changes to zero, the updated cell state is $-0.2$.",
+        "correct": true
+      }
+    ],
+    "explanation": "The update is $c_t=f_t c_{t-1}+i_t\\tilde c_t=2-0.2=1.8$. The forget gate scales the old state and the direct gradient through that term. The output gate affects the hidden output. When $f_t=0$, the old-state term vanishes and only $-0.2$ remains. See Lecture 9, pp. 94–99."
+  },
+  {
     "id": "dnd-practice-att1",
     "bank": "dnd-practice",
     "multiple": true,
@@ -2161,6 +2236,31 @@
       }
     ],
     "explanation": "Attention's drawbacks vs. RNNs are quadratic $O(N^2)$ scaling in sequence length and lack of built-in order awareness without positional encodings."
+  },
+  {
+    "id": "dnd-practice-att12",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "At position 2, the already-scaled attention logits for positions 1–3 are $(\\ln 2,0,\\ln 5)$. The corresponding scalar values are $(3,9,100)$. Apply the usual causal mask.",
+    "options": [
+      {
+        "text": "Position 3 gets zero weight.",
+        "correct": true
+      },
+      {
+        "text": "Position 2 gets weight $1/3$.",
+        "correct": true
+      },
+      {
+        "text": "Setting the third raw logit to zero would also give it zero weight.",
+        "correct": false
+      },
+      {
+        "text": "The output is 5.",
+        "correct": true
+      }
+    ],
+    "explanation": "The causal mask sends the third logit to $-\\infty$. The remaining softmax weights are $2/3$ and $1/3$, giving an output of $3(2/3)+9(1/3)=5$. A zero logit would contribute $e^0=1$ to the softmax denominator. See Lecture 11, pp. 107–112."
   },
   {
     "id": "dnd-practice-nlp1",
@@ -2522,6 +2622,31 @@
       }
     ],
     "explanation": "Predicting continuous embedding vectors directly is a regression task (whereas predicting token probability distributions with Softmax + CE is classification)."
+  },
+  {
+    "id": "dnd-practice-nlp14",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "Start BPE with character tokens and two separate sequences, \"abab\" and \"abac\". Count adjacent token pairs within each sequence.",
+    "options": [
+      {
+        "text": "The first merge combines \"a\" followed by \"b\".",
+        "correct": true
+      },
+      {
+        "text": "After the merge, the sequences are [ab, ab] and [ab, a, c].",
+        "correct": true
+      },
+      {
+        "text": "The vocabulary loses \"a\" and \"b\" when \"ab\" is added.",
+        "correct": false
+      },
+      {
+        "text": "The second merge requires a tie-breaking rule.",
+        "correct": true
+      }
+    ],
+    "explanation": "Initially the pair (a, b) occurs three times. Merging its occurrences creates the new token ab and keeps the original character tokens. The remaining pairs (ab, ab), (ab, a), and (a, c) each occur once, so frequency alone does not determine the next merge. See Lecture 11, pp. 78–81."
   },
   {
     "id": "dnd-practice-tr1",
