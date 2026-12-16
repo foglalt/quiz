@@ -62,9 +62,27 @@ h1 {
   line-height: 1.5;
 }
 
-.controls {
+.controls,
+.restart-controls {
   display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
   gap: 8px;
+}
+
+.pool-field:not([hidden]) {
+  display: grid;
+  gap: 4px;
+}
+
+.pool-field select {
+  max-width: 100%;
+  padding: 9px 10px;
+  color: var(--text);
+  background: #0b1222;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
 }
 
 .status {
@@ -127,6 +145,20 @@ h1 {
   font-size: 20px;
 }
 
+.question-source,
+.question-hint {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.question-source {
+  margin: 0 0 10px;
+}
+
+.question-hint {
+  margin: 10px 0 0;
+}
+
 .question-text {
   margin: 0;
   background: #0b1222;
@@ -137,6 +169,13 @@ h1 {
   white-space: pre-wrap;
   font-family: var(--font-mono);
   line-height: 1.45;
+}
+
+.question-text,
+.option-text,
+.feedback {
+  overflow-wrap: anywhere;
+  overflow-x: auto;
 }
 
 .question-text sup,
@@ -177,6 +216,25 @@ h1 {
   transition: transform 0.1s ease, border 0.15s ease, background 0.15s ease;
 }
 
+label.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.option input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+}
+
+.option-text {
+  min-width: 0;
+  white-space: pre-wrap;
+}
+
 .option:hover {
   transform: translateY(-1px);
   border-color: rgba(124, 58, 237, 0.6);
@@ -189,6 +247,12 @@ h1 {
 
 .option.chosen {
   box-shadow: 0 0 0 1px rgba(124, 58, 237, 0.6);
+}
+
+.option:focus-within,
+.pool-field select:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 3px;
 }
 
 .option.wrong {
@@ -291,7 +355,9 @@ button:hover:not(:disabled) {
     align-items: flex-start;
   }
 
-  .controls {
+  .controls,
+  .pool-field,
+  .restart-controls {
     width: 100%;
   }
 

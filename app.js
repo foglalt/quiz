@@ -1,44 +1,57 @@
 const els = {
   questionTitle: document.getElementById("question-title"),
+  questionSource: document.getElementById("question-source"),
   questionText: document.getElementById("question-text"),
+  multipleHint: document.getElementById("multiple-hint"),
   options: document.getElementById("options"),
   feedback: document.getElementById("feedback"),
   score: document.getElementById("score"),
+  scoreLabel: document.getElementById("score-label"),
   position: document.getElementById("position"),
   progress: document.getElementById("progress-bar"),
   next: document.getElementById("next"),
   prev: document.getElementById("prev"),
+  submit: document.getElementById("submit-answer"),
+  finish: document.getElementById("finish-exam"),
+  mode: document.getElementById("quiz-mode"),
+  modeField: document.getElementById("mode-field"),
+  topicLabel: document.getElementById("topic-label"),
   restartAll: document.getElementById("restart-all"),
   restartWrong: document.getElementById("restart-wrong"),
 };
 
 const state = {
-  allQuestions: [],
+  questions: [],
   deck: [],
   currentIndex: 0,
-  answers: new Map(), // id -> {selected, correct}
-  pendingSelections: new Map(), // id -> Set<optionIndex> (multi-correct questions)
+  answers: new Map(),
+  drafts: new Map(),
 };
 
-function getTopicConfig() {
-  const params = new URLSearchParams(window.location.search);
-  const topic = (params.get("topic") || "szamelm").toLowerCase();
-  const map = {
-    szamelm: {
-      file: "questions.json",
-      label: "Számelm",
-    },
-    telekom: {
-      file: "questions-telekom.json",
-      label: "Telekom",
-    },
-    konkurens: {
-      file: "questions-konkurens.json",
-      label: "Konkurens",
-    },
-  };
-  return map[topic] || map.szamelm;
-}
+const EXAM_SIZE = 15;
+const DND_QUESTION_POINTS = 1.5;
+const pointFormat = new Intl.NumberFormat("hu-HU", { maximumFractionDigits: 2 });
+const topics = new Map([
+  ["szamelm", { file: "questions.json", label: "Számelm" }],
+  ["telekom", { file: "questions-telekom.json", label: "Telekom" }],
+  ["konkurens", { file: "questions-konkurens.json", label: "Konkurens" }],
+  ["dnd", { file: "dnd-questions.json", label: "DND" }],
+]);
+const params = new URLSearchParams(window.location.search);
+const topicKey = params.get("topic")?.toLowerCase();
+const topic = topics.get(topicKey) ?? topics.get("szamelm");
+const isDnd = topicKey === "dnd";
+const questionSources = {
+  "dnd-practice": "DND – gyakorlókérdések",
+  "dnd-may12": "DND – 2026. május 12-i vizsga",
+};
+
+const isExam = () => isDnd && els.mode.value === "dnd-exam";
+const examInProgress = () => isExam() && state.answers.size === 0;
+const questionMaxPoints = isDnd ? DND_QUESTION_POINTS : 1;
+const isMultiSelect = (q) => isDnd || q.options.filter((option) => option.correct).length > 1;
+const formatPoints = (earned, maximum) =>
+  `${pointFormat.format(earned)} / ${pointFormat.format(maximum)}`;
 
 const escapeHtml = (text = "") =>
   text
@@ -67,6 +80,17 @@ const formatMathLike = (text = "") => {
 };
 
 const setFormattedHtml = (el, text = "") => {
+  if (isDnd) {
+    el.textContent = text;
+    window.renderMathInElement?.(el, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false },
+      ],
+      throwOnError: false,
+    });
+    return;
+  }
   el.innerHTML = formatMathLike(text);
 };
 
@@ -79,16 +103,52 @@ const shuffle = (arr) => {
   return copy;
 };
 
+async function loadQuestions(file) {
+  const res = await fetch(file);
+  if (!res.ok) throw new Error(`Nem sikerült betölteni a kérdéseket (${file}, ${res.status})`);
+  return res.json();
+}
+
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.crossOrigin = "anonymous";
+    script.onload = resolve;
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+}
+
+async function loadMath() {
+  const cdn = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/";
+  const stylesheet = document.createElement("link");
+  stylesheet.rel = "stylesheet";
+  stylesheet.href = cdn + "katex.min.css";
+  stylesheet.crossOrigin = "anonymous";
+  document.head.appendChild(stylesheet);
+  try {
+    await loadScript(cdn + "katex.min.js");
+    await loadScript(cdn + "contrib/auto-render.min.js");
+  } catch {
+    // The question and its original notation remain readable without KaTeX.
+  }
+}
+
 async function init() {
   try {
-    const cfg = getTopicConfig();
-    const topicLabel = document.getElementById("topic-label");
-    if (topicLabel) topicLabel.textContent = `Kvíz gyakorlás · ${cfg.label}`;
-
-    const res = await fetch(cfg.file);
-    if (!res.ok) throw new Error(`Nem sikerült betölteni a kérdéseket (${res.status})`);
-    state.allQuestions = await res.json();
-    startSession(state.allQuestions);
+    els.topicLabel.textContent = `Kvíz gyakorlás · ${topic.label}`;
+    els.modeField.hidden = !isDnd;
+    if (isDnd && params.get("mode") === "exam") els.mode.value = "dnd-exam";
+    const [questions] = await Promise.all([
+      loadQuestions(topic.file),
+      isDnd ? loadMath() : null,
+    ]);
+    state.questions = questions;
+    els.mode.disabled = false;
+    els.restartAll.disabled = false;
+    els.restartWrong.disabled = false;
+    restartAll();
   } catch (err) {
     els.questionTitle.textContent = "Hoppá, hiba történt";
     els.questionText.textContent = err.message;
@@ -99,36 +159,29 @@ async function init() {
 }
 
 function startSession(list) {
-  state.deck = shuffle(list);
+  const shuffled = shuffle(list);
+  state.deck = isExam() ? shuffled.slice(0, EXAM_SIZE) : shuffled;
   state.currentIndex = 0;
   state.answers = new Map();
-  state.pendingSelections = new Map();
+  state.drafts = new Map();
+  els.restartAll.textContent = isExam() ? "Új vizsga" : "Újrakezdés (összes)";
+  els.restartWrong.hidden = isExam();
   renderQuestion();
-  updateStats();
 }
 
 function currentQuestion() {
   return state.deck[state.currentIndex];
 }
 
-function correctIndexes(q) {
-  return q.options
-    .map((opt, idx) => (opt.correct ? idx : null))
-    .filter((v) => v !== null);
-}
-
-function isMultiCorrect(q) {
-  return correctIndexes(q).length > 1;
-}
-
-function setNextButtonLabel() {
-  const q = currentQuestion();
-  const answer = state.answers.get(q?.id);
-  if (q && isMultiCorrect(q) && !answer) {
-    els.next.textContent = "Ellenőrzés";
-  } else {
-    els.next.textContent = "Következő";
-  }
+function toggleChoice(q, selected, index, option) {
+  const checked = !selected.has(index);
+  if (checked) selected.add(index);
+  else selected.delete(index);
+  if (selected.size) state.drafts.set(q.id, selected);
+  else state.drafts.delete(q.id);
+  option.classList.toggle("chosen", checked);
+  if (examInProgress()) updateStats();
+  return checked;
 }
 
 function renderQuestion() {
@@ -137,6 +190,12 @@ function renderQuestion() {
     setFormattedHtml(els.questionText, "Adj hozzá kérdéseket a questions.json fájlba.");
     els.options.innerHTML = "";
     els.feedback.innerHTML = "";
+    els.questionSource.hidden = true;
+    els.multipleHint.hidden = true;
+    els.submit.hidden = true;
+    els.submit.disabled = true;
+    els.finish.hidden = true;
+    els.finish.disabled = true;
     els.next.disabled = true;
     els.prev.disabled = true;
     updateStats();
@@ -145,160 +204,134 @@ function renderQuestion() {
 
   const q = currentQuestion();
   const answer = state.answers.get(q.id);
-  const multi = isMultiCorrect(q);
-  const pending = state.pendingSelections.get(q.id) || new Set();
+  const selected = answer?.selected ?? state.drafts.get(q.id) ?? new Set();
+  const source = questionSources[q.bank];
+  const takingExam = examInProgress();
+  const multiSelect = isMultiSelect(q);
 
   els.questionTitle.textContent = `Kérdés ${state.currentIndex + 1}`;
+  els.questionSource.hidden = !source;
+  if (source) {
+    els.questionSource.textContent = q.sourcePage
+      ? `${source} · PDF ${q.sourcePage}. oldal, ${q.sourceQuestion}. kérdés`
+      : source;
+  }
   setFormattedHtml(els.questionText, q.question);
+  els.multipleHint.hidden = !isDnd || q.bank === "dnd-may12";
   els.options.innerHTML = "";
 
   q.options.forEach((opt, idx) => {
-    const btn = document.createElement("button");
-    btn.className = "option";
-    btn.innerHTML = formatMathLike(opt.text || "—");
-    btn.type = "button";
-    btn.disabled = !!answer;
-    btn.addEventListener("click", () => {
-      if (multi) {
-        togglePending(idx);
-      } else {
-        handleAnswer(idx);
-      }
-    });
+    const option = document.createElement(isDnd ? "label" : "button");
+    option.className = "option";
+    option.classList.toggle("chosen", selected.has(idx));
+    option.classList.toggle("correct", !!answer && opt.correct);
+    option.classList.toggle("wrong", !!answer && selected.has(idx) && !opt.correct);
 
-    if (answer) {
-      if (opt.correct) btn.classList.add("correct");
-      const selectedList = Array.isArray(answer.selected) ? answer.selected : [answer.selected];
-      if (selectedList.includes(idx)) btn.classList.add("chosen");
-      if (selectedList.includes(idx) && !opt.correct) btn.classList.add("wrong");
-    } else if (multi && pending.has(idx)) {
-      btn.classList.add("chosen");
+    if (isDnd) {
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = selected.has(idx);
+      checkbox.disabled = !!answer;
+      checkbox.addEventListener("change", () => toggleChoice(q, selected, idx, option));
+
+      const content = document.createElement("span");
+      content.className = "option-text";
+      setFormattedHtml(content, opt.text || "—");
+      option.append(checkbox, content);
+    } else {
+      option.type = "button";
+      option.disabled = !!answer;
+      setFormattedHtml(option, opt.text || "—");
+      if (multiSelect) {
+        option.setAttribute("aria-pressed", selected.has(idx));
+        option.addEventListener("click", () => {
+          option.setAttribute("aria-pressed", toggleChoice(q, selected, idx, option));
+        });
+      } else {
+        option.addEventListener("click", () => handleAnswer(new Set([idx])));
+      }
     }
-    els.options.appendChild(btn);
+    els.options.appendChild(option);
   });
 
   els.prev.disabled = state.currentIndex === 0;
-  els.next.disabled = multi ? false : !answer;
-  setFormattedHtml(els.feedback, answer ? feedbackMessage(q, answer.selected) : "");
-  setNextButtonLabel();
+  const lastQuestion = state.currentIndex === state.deck.length - 1;
+  const checkWithNext = !isDnd && multiSelect && !answer;
+  els.next.textContent = checkWithNext ? "Ellenőrzés" : "Következő";
+  els.next.disabled = isExam() ? lastQuestion : !answer && !checkWithNext;
+  els.submit.hidden = !isDnd || isExam();
+  els.submit.disabled = !!answer || els.submit.hidden;
+  els.finish.hidden = !takingExam;
+  els.finish.disabled = !takingExam;
+  setFormattedHtml(els.feedback, answer ? feedbackMessage(q, answer) : "");
   updateStats();
 }
 
-function togglePending(idx) {
-  const q = currentQuestion();
-  if (!q) return;
-  if (state.answers.has(q.id)) return;
-  const set = state.pendingSelections.get(q.id) || new Set();
-  if (set.has(idx)) set.delete(idx);
-  else set.add(idx);
-  state.pendingSelections.set(q.id, set);
+function gradeAnswer(q, selected = new Set()) {
+  if (!selected.size) return { selected, points: 0 };
 
-  // Update visual selection immediately.
-  const buttons = Array.from(els.options.querySelectorAll("button"));
-  buttons.forEach((btn, i) => {
-    btn.classList.toggle("chosen", set.has(i));
-  });
+  const mistakes = q.options.filter((opt, idx) => opt.correct !== selected.has(idx)).length;
+  let points = 0;
+  if (mistakes === 0) points = questionMaxPoints;
+  else if (isDnd && mistakes === 1) points = questionMaxPoints / 2;
+  return { selected, points };
 }
 
-function handleAnswer(idx) {
+function handleAnswer(selected) {
   const q = currentQuestion();
-  if (state.answers.has(q.id)) return;
+  if (!q || isExam() || state.answers.has(q.id)) return;
+  state.answers.set(q.id, gradeAnswer(q, selected));
+  state.drafts.delete(q.id);
+  renderQuestion();
+  els.next.focus();
+}
 
-  const picked = q.options[idx];
-  const isCorrect = Boolean(picked.correct);
-  state.answers.set(q.id, { selected: idx, correct: isCorrect });
-
-  if (isCorrect === false) {
-    // keep track so the "hibásak" kör is elérhető
-    state.answers.get(q.id).wrong = true;
+function finishExam() {
+  if (!examInProgress() || !state.deck.length) return;
+  for (const q of state.deck) {
+    state.answers.set(q.id, gradeAnswer(q, state.drafts.get(q.id)));
   }
-
-  lockOptions(q, idx);
-  setFormattedHtml(els.feedback, feedbackMessage(q, idx));
-  els.next.disabled = false;
-  updateStats();
+  state.drafts.clear();
+  state.currentIndex = 0;
+  renderQuestion();
+  els.next.focus();
 }
 
-function handleAnswerMulti() {
-  const q = currentQuestion();
-  if (!q) return;
-  if (state.answers.has(q.id)) return;
-
-  const selectedSet = state.pendingSelections.get(q.id) || new Set();
-  const selected = Array.from(selectedSet.values()).sort((a, b) => a - b);
-  const correct = correctIndexes(q);
-
-  const isCorrect =
-    selected.length === correct.length && selected.every((v, i) => v === correct[i]);
-  state.answers.set(q.id, { selected, correct: isCorrect, wrong: !isCorrect, multi: true });
-  lockOptionsMulti(q, selected);
-  setFormattedHtml(els.feedback, feedbackMessage(q, selected));
-  setNextButtonLabel();
-  updateStats();
-}
-
-function lockOptions(q, selectedIdx) {
-  const buttons = Array.from(els.options.querySelectorAll("button"));
-  buttons.forEach((btn, idx) => {
-    btn.disabled = true;
-    const opt = q.options[idx];
-    if (opt.correct) btn.classList.add("correct");
-    if (idx === selectedIdx) btn.classList.add("chosen");
-    if (idx === selectedIdx && !opt.correct) btn.classList.add("wrong");
-  });
-}
-
-function lockOptionsMulti(q, selectedIdxs) {
-  const selected = new Set(selectedIdxs);
-  const buttons = Array.from(els.options.querySelectorAll("button"));
-  buttons.forEach((btn, idx) => {
-    btn.disabled = true;
-    const opt = q.options[idx];
-    if (opt.correct) btn.classList.add("correct");
-    if (selected.has(idx)) btn.classList.add("chosen");
-    if (selected.has(idx) && !opt.correct) btn.classList.add("wrong");
-  });
-}
-
-function feedbackText(q, selectedIdx) {
-  const selectedIdxs = Array.isArray(selectedIdx) ? selectedIdx : [selectedIdx];
-  const selectedSet = new Set(selectedIdxs);
-  const correctIdxs = correctIndexes(q);
+function feedbackMessage(q, answer) {
   const correctTexts = q.options.filter((o) => o.correct).map((o) => o.text);
-
-  const isCorrect =
-    selectedIdxs.length === correctIdxs.length && correctIdxs.every((i) => selectedSet.has(i));
-
-  if (isCorrect) return "Helyes válasz!";
-  return `Helyes megoldás: ${correctTexts.join(" | ")}`;
-}
-
-function feedbackMessage(q, selectedIdx) {
-  const base = feedbackText(q, selectedIdx);
+  const result = answer.points === questionMaxPoints
+    ? "Helyes válasz!"
+    : `Helyes megoldás: ${correctTexts.join(" | ")}`;
+  const base = isDnd
+    ? `${formatPoints(answer.points, questionMaxPoints)} pont\n${result}`
+    : result;
   const explanation = typeof q.explanation === "string" ? q.explanation.trim() : "";
   if (!explanation) return base;
   return `${base}\n\nMagyarázat: ${explanation}`;
 }
 
 function updateStats() {
-  const total = state.deck.length || 1;
-  const answered = state.answers.size;
-  const correct = Array.from(state.answers.values()).filter((a) => a.correct).length;
-  els.score.textContent = `${correct} / ${total}`;
-  els.position.textContent = `${state.currentIndex + 1} / ${total}`;
-  els.progress.style.width = `${Math.min((answered / total) * 100, 100)}%`;
+  const total = state.deck.length;
+  const takingExam = examInProgress();
+  const answered = takingExam ? state.drafts.size : state.answers.size;
+  if (takingExam) {
+    els.scoreLabel.textContent = "Megválaszolt / összes";
+    els.score.textContent = `${answered} / ${total}`;
+  } else {
+    const points = Array.from(state.answers.values()).reduce((sum, answer) => sum + answer.points, 0);
+    els.scoreLabel.textContent = isDnd ? "Pontszám" : "Helyes / összes";
+    els.score.textContent = formatPoints(points, total * questionMaxPoints);
+  }
+  els.position.textContent = `${total ? state.currentIndex + 1 : 0} / ${total}`;
+  els.progress.style.width = `${total ? (answered / total) * 100 : 0}%`;
 }
 
 function goNext() {
   const q = currentQuestion();
-  const multi = q ? isMultiCorrect(q) : false;
-  const answered = q ? state.answers.has(q.id) : false;
-
-  if (q && multi && !answered) {
-    handleAnswerMulti();
+  if (!isDnd && q && isMultiSelect(q) && !state.answers.has(q.id)) {
+    handleAnswer(state.drafts.get(q.id));
     return;
   }
-
   if (state.currentIndex < state.deck.length - 1) {
     state.currentIndex += 1;
     renderQuestion();
@@ -318,10 +351,14 @@ function goPrev() {
 }
 
 function restartAll() {
-  startSession(state.allQuestions);
+  const questions = isExam()
+    ? state.questions.filter((q) => q.bank === "dnd-may12")
+    : state.questions;
+  startSession(questions);
 }
 
 function restartWrong() {
+  if (isExam()) return;
   if (!state.answers.size) {
     setFormattedHtml(
       els.feedback,
@@ -329,22 +366,31 @@ function restartWrong() {
     );
     return;
   }
-  const wrongIds = Array.from(state.answers.entries())
-    .filter(([, ans]) => !ans.correct)
-    .map(([id]) => id);
-  if (!wrongIds.length) {
+  const subset = state.deck.filter((q) => {
+    const answer = state.answers.get(q.id);
+    return answer && answer.points < questionMaxPoints;
+  });
+  if (!subset.length) {
     setFormattedHtml(
       els.feedback,
       "Nincs hibás válasz ebből a körből, menj végig az összesen."
     );
     return;
   }
-  const subset = state.allQuestions.filter((q) => wrongIds.includes(q.id));
   startSession(subset);
 }
 
 els.next.addEventListener("click", goNext);
 els.prev.addEventListener("click", goPrev);
+els.submit.addEventListener("click", () => handleAnswer(state.drafts.get(currentQuestion()?.id)));
+els.finish.addEventListener("click", finishExam);
+els.mode.addEventListener("change", () => {
+  const url = new URL(window.location.href);
+  if (isExam()) url.searchParams.set("mode", "exam");
+  else url.searchParams.delete("mode");
+  window.history.replaceState(null, "", url);
+  restartAll();
+});
 els.restartAll.addEventListener("click", restartAll);
 els.restartWrong.addEventListener("click", restartWrong);
 

@@ -1,0 +1,3587 @@
+[
+  {
+    "id": "dnd-practice-m1",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "Which metrics are suitable to measure the performance of models on regression tasks?",
+    "options": [
+      {
+        "text": "Mean Squared Error (MSE) and Root Mean Squared Error (RMSE)",
+        "correct": true
+      },
+      {
+        "text": "Mean Absolute Error (MAE)",
+        "correct": true
+      },
+      {
+        "text": "F1-score and Accuracy",
+        "correct": false
+      },
+      {
+        "text": "Macro-averaged Recall (Balanced Accuracy)",
+        "correct": false
+      },
+      {
+        "text": "Cross-Entropy (CE) between continuous predictions and targets",
+        "correct": false
+      }
+    ],
+    "explanation": "Lecture 7 uses MSE, RMSE, and MAE for continuous regression targets. In this course, categorical cross-entropy compares class probabilities with class targets."
+  },
+  {
+    "id": "dnd-practice-m2",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "Which metrics are suitable to measure the performance of models on binary classification tasks?",
+    "options": [
+      {
+        "text": "Accuracy, Precision, Recall, and $F_1$-score",
+        "correct": true
+      },
+      {
+        "text": "Macro-averaged recall (balanced accuracy) across the 2 classes",
+        "correct": true
+      },
+      {
+        "text": "RMSE and MAE",
+        "correct": false
+      },
+      {
+        "text": "Accuracy alone is always reliable even when $98\\%$ of samples belong to one class.",
+        "correct": false
+      },
+      {
+        "text": "Precision and Recall together can still look deceptively high (e.g., $98\\%$ and $100\\%$) if the majority class is treated as positive on an imbalanced dataset.",
+        "correct": true
+      },
+      {
+        "text": "Macro-averaged precision: $\\frac{1}{2}\\sum_{k=0}^1 \\frac{TP_k}{TP_k + FP_k}$",
+        "correct": true
+      }
+    ],
+    "explanation": "Always predicting the majority class on a 98%/2% split gives 98% accuracy, 98% precision and 100% recall when the majority class is treated as positive. Balanced accuracy averages 100% and 0% recall to give 50%. Per-class precision needs a zero-division convention if a class is never predicted."
+  },
+  {
+    "id": "dnd-practice-m3",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "Which metrics are suitable to measure the performance of models on multi-class classification tasks?",
+    "options": [
+      {
+        "text": "Overall Accuracy (fraction of correct classifications across all samples)",
+        "correct": true
+      },
+      {
+        "text": "Macro-averaged Precision: $\\frac{1}{K}\\sum_{k=1}^K \\frac{TP_k}{TP_k + FP_k}$",
+        "correct": true
+      },
+      {
+        "text": "Macro-averaged Recall (Balanced Accuracy): $\\frac{1}{K}\\sum_{k=1}^K \\frac{TP_k}{TP_k + FN_k}$",
+        "correct": true
+      },
+      {
+        "text": "Mean Absolute Error (MAE) between predicted and true class indices",
+        "correct": false
+      },
+      {
+        "text": "RMSE over one-hot class targets as the primary interpretable metric",
+        "correct": false
+      },
+      {
+        "text": "Per-class $F_1$ or precision/recall computed by treating each class $k$ as positive and all others as negative",
+        "correct": true
+      }
+    ],
+    "explanation": "Multi-class classification uses Accuracy and one-vs-rest per-class/macro-averaged Precision, Recall (Balanced Accuracy), and $F_1$. Class indices are nominal, so MAE/RMSE are unsuitable."
+  },
+  {
+    "id": "dnd-practice-m4",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "In binary classification ($1$ = positive, $0$ = negative), what are True Positive ($TP$), False Positive ($FP$), True Negative ($TN$), and False Negative ($FN$) data points?",
+    "options": [
+      {
+        "text": "$TP$: samples where both predicted $\\hat{y} = 1$ and actual $y = 1$.",
+        "correct": true
+      },
+      {
+        "text": "$FP$: samples where predicted $\\hat{y} = 1$ but actual $y = 0$.",
+        "correct": true
+      },
+      {
+        "text": "$FN$: samples where predicted $\\hat{y} = 1$ but actual $y = 0$.",
+        "correct": false
+      },
+      {
+        "text": "$TN$: samples where both predicted $\\hat{y} = 0$ and actual $y = 0$.",
+        "correct": true
+      },
+      {
+        "text": "$FN$: samples where predicted $\\hat{y} = 0$ but actual $y = 1$.",
+        "correct": true
+      },
+      {
+        "text": "$FP$: samples where predicted $\\hat{y} = 0$ but actual $y = 1$.",
+        "correct": false
+      }
+    ],
+    "explanation": "$TP$: $(\\hat{y}=1, y=1)$. $FP$: $(\\hat{y}=1, y=0)$. $TN$: $(\\hat{y}=0, y=0)$. $FN$: $(\\hat{y}=0, y=1)$."
+  },
+  {
+    "id": "dnd-practice-m5",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "RMSE, MAE, Accuracy, Precision, Recall, and $F_1$-score can be used on which types of supervised learning tasks?",
+    "options": [
+      {
+        "text": "RMSE and MAE are used for regression tasks.",
+        "correct": true
+      },
+      {
+        "text": "Accuracy, Precision, Recall, and $F_1$-score are used for classification tasks.",
+        "correct": true
+      },
+      {
+        "text": "$F_1$-score is a regression metric that balances MAE and RMSE.",
+        "correct": false
+      },
+      {
+        "text": "Precision and Recall are used for unsupervised clustering tasks without labels.",
+        "correct": false
+      },
+      {
+        "text": "RMSE can be used interchangeably with Accuracy on binary classification.",
+        "correct": false
+      }
+    ],
+    "explanation": "RMSE and MAE evaluate regression; Accuracy, Precision, Recall, and $F_1$-score evaluate supervised classification."
+  },
+  {
+    "id": "dnd-practice-m6",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "Compute the metrics: (A) Regression ($m=2, k=1$): $y=[3, -1]$, $\\hat{y}=[1, 3]$. (B) Binary classification ($100$ samples, $20$ actual positives): $TP=15, FP=5$. Which values are correct (using the lecture's $\\text{MSE} = \\frac{1}{2mk}\\sum (\\hat{y} - y)^2$)?",
+    "options": [
+      {
+        "text": "$\\text{MAE} = 3.0$ and $\\text{MSE} = 5.0$ ($\\text{RMSE} = \\sqrt{5}$)",
+        "correct": true
+      },
+      {
+        "text": "$\\text{MSE} = 10.0$",
+        "correct": false
+      },
+      {
+        "text": "$\\text{Precision} = 0.75$, $\\text{Recall} = 0.75$, $F_1 = 0.75$",
+        "correct": true
+      },
+      {
+        "text": "$\\text{Accuracy} = 0.90$",
+        "correct": true
+      },
+      {
+        "text": "$\\text{Accuracy} = 0.85$",
+        "correct": false
+      },
+      {
+        "text": "$\\text{MAE} = 6.0$ and $\\text{RMSE} = 5.0$",
+        "correct": false
+      }
+    ],
+    "explanation": "Errors: $|1-3|=2,\\; |3-(-1)|=4 \\implies \\text{MAE}=(2+4)/2=3.0$; $\\text{MSE}=(4+16)/(2\\cdot 2\\cdot 1)=5.0$, $\\text{RMSE}=\\sqrt{5}$. Classification: $FN=20-15=5$, $TN=80-5=75 \\implies \\text{Precision}=15/20=0.75$, $\\text{Recall}=15/20=0.75$, $F_1=0.75$, $\\text{Accuracy}=(15+75)/100=0.90$."
+  },
+  {
+    "id": "dnd-practice-m7",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What is the size of a confusion matrix for a classification task with $K$ classes and $m$ evaluated samples?",
+    "options": [
+      {
+        "text": "$K \\times K$",
+        "correct": true
+      },
+      {
+        "text": "$m \\times K$",
+        "correct": false
+      },
+      {
+        "text": "$K \\times m$",
+        "correct": false
+      },
+      {
+        "text": "$(K - 1) \\times (K - 1)$",
+        "correct": false
+      },
+      {
+        "text": "$m \\times m$",
+        "correct": false
+      }
+    ],
+    "explanation": "A confusion matrix always has size $K \\times K$ (number of classes by number of classes), independent of the dataset size $m$."
+  },
+  {
+    "id": "dnd-practice-m8",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "In the confusion matrix $C$ defined in Lecture 7 (rows = Actuals $y$, columns = Predictions $\\hat{y}$), what does element $C_{i,j}$ represent?",
+    "options": [
+      {
+        "text": "The number of samples whose actual (true) class is $i$ and whose predicted class is $j$.",
+        "correct": true
+      },
+      {
+        "text": "The number of samples whose predicted class is $i$ and whose actual class is $j$.",
+        "correct": false
+      },
+      {
+        "text": "The conditional probability $P(y = i \\mid \\hat{y} = j)$ normalized across the matrix.",
+        "correct": false
+      },
+      {
+        "text": "When $i = j$, $C_{i,i}$ counts the correctly classified samples belonging to class $i$.",
+        "correct": true
+      },
+      {
+        "text": "When $i \\neq j$, $C_{i,j}$ counts samples of true class $i$ misclassified as class $j$.",
+        "correct": true
+      }
+    ],
+    "explanation": "In Lecture 7, $C_{k,\\hat{k}} = |\\{j \\mid y^{(j)} = k \\land \\hat{y}^{(j)} = \\hat{k}\\}|$: row $i$ is the true class, column $j$ is the predicted class, and diagonal entries $C_{i,i}$ are correct predictions."
+  },
+  {
+    "id": "dnd-practice-m9",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What is the sum of all elements in a confusion matrix?",
+    "options": [
+      {
+        "text": "The total number of evaluated samples $m$.",
+        "correct": true
+      },
+      {
+        "text": "The number of classes $K$.",
+        "correct": false
+      },
+      {
+        "text": "$1.0$ (since every confusion matrix is a normalized probability distribution).",
+        "correct": false
+      },
+      {
+        "text": "The number of correctly classified samples.",
+        "correct": false
+      }
+    ],
+    "explanation": "Every evaluated sample falls into exactly one (actual, predicted) cell, so all entries sum to the total evaluated sample count $m$."
+  },
+  {
+    "id": "dnd-practice-m10",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "In the lecture's confusion matrix (rows = actual class, columns = predicted class), what do the sum of row $i$ and the sum of column $j$ represent?",
+    "options": [
+      {
+        "text": "The sum of row $i$ equals the total number of samples whose actual (true) class is $i$.",
+        "correct": true
+      },
+      {
+        "text": "The sum of column $j$ equals the total number of samples predicted as class $j$.",
+        "correct": true
+      },
+      {
+        "text": "The sum of row $i$ equals the number of samples predicted as class $i$.",
+        "correct": false
+      },
+      {
+        "text": "Both row sums and column sums always equal $m / K$.",
+        "correct": false
+      },
+      {
+        "text": "The sum of column $j$ equals $TP_j + FP_j$ (for one-vs-rest class $j$).",
+        "correct": true
+      }
+    ],
+    "explanation": "Rows correspond to actual classes (row $i$ sum = true count of class $i = TP_i + FN_i$), while columns correspond to predicted classes (column $j$ sum = predicted count of class $j = TP_j + FP_j$)."
+  },
+  {
+    "id": "dnd-practice-m11",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What does a diagonal count confusion matrix imply for a nonempty evaluation set containing every class?",
+    "options": [
+      {
+        "text": "Perfect classification ($100\\%$ accuracy, zero errors: $\\hat{y} = y$ for all samples).",
+        "correct": true
+      },
+      {
+        "text": "Zero false positives and zero false negatives for every class.",
+        "correct": true
+      },
+      {
+        "text": "Balanced accuracy and macro-averaged precision both equal to $1.0$.",
+        "correct": true
+      }
+    ],
+    "explanation": "All evaluated samples lie on the diagonal, so accuracy is 100% and every class has zero false positives and false negatives. Each class occurs, so all per-class precision and recall denominators are positive and those metrics are all 1."
+  },
+  {
+    "id": "dnd-practice-da1",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What is data augmentation?",
+    "options": [
+      {
+        "text": "Artificially creating 'new' training samples by applying label-preserving transformations to existing training examples.",
+        "correct": true
+      },
+      {
+        "text": "Removing mislabeled samples from the validation set to improve test accuracy.",
+        "correct": false
+      },
+      {
+        "text": "Compressing input images to lower resolution before feeding them to an MLP.",
+        "correct": false
+      },
+      {
+        "text": "Increasing the number of hidden layers in a neural network without changing the dataset.",
+        "correct": false
+      }
+    ],
+    "explanation": "Data augmentation generates additional varied training examples by transforming existing samples while keeping their ground-truth labels valid."
+  },
+  {
+    "id": "dnd-practice-da2",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "For what purpose do we use data augmentation?",
+    "options": [
+      {
+        "text": "To mitigate overfitting when models have many parameters relative to the available training dataset size.",
+        "correct": true
+      },
+      {
+        "text": "To increase effective training data diversity when collecting and labeling more real data is expensive or infeasible.",
+        "correct": true
+      },
+      {
+        "text": "To eliminate the need for a validation or test set.",
+        "correct": false
+      },
+      {
+        "text": "To guarantee faster convergence per individual training batch.",
+        "correct": false
+      },
+      {
+        "text": "To expose the model to realistic variations (such as shifts, brightness changes, or rotations) during training.",
+        "correct": true
+      }
+    ],
+    "explanation": "Data augmentation reduces overfitting and exposes the model to realistic variations without needing to collect/label new data."
+  },
+  {
+    "id": "dnd-practice-da3",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "When is data augmentation applied in the lecture's training procedure?",
+    "options": [
+      {
+        "text": "Training examples are augmented. Validation and test examples are evaluated without these random training transformations.",
+        "correct": true
+      },
+      {
+        "text": "During both training and validation/testing so the data distributions match.",
+        "correct": false
+      },
+      {
+        "text": "Only during testing, to make the model more robust at inference time.",
+        "correct": false
+      },
+      {
+        "text": "During validation only if dropout was also used during training.",
+        "correct": false
+      }
+    ],
+    "explanation": "In the course workflow, random augmentations such as adding Gaussian noise regularize training. Validation and testing measure performance on the original evaluation samples."
+  },
+  {
+    "id": "dnd-practice-da4",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What kind of transformations can be applied on photos from a cat/dog classification dataset?",
+    "options": [
+      {
+        "text": "Translation, slight rotation, and horizontal flipping",
+        "correct": true
+      },
+      {
+        "text": "Scaling/enlarging, distortion, and masking out certain parts",
+        "correct": true
+      },
+      {
+        "text": "Changes in color and brightness, or adding noise",
+        "correct": true
+      },
+      {
+        "text": "Replacing the photo with a random white-noise image while keeping the 'cat' label",
+        "correct": false
+      },
+      {
+        "text": "Swapping the labels of flipped cat and dog photos",
+        "correct": false
+      },
+      {
+        "text": "Flipping photos vertically is just as natural as flipping them horizontally for upright pet photos.",
+        "correct": false
+      }
+    ],
+    "explanation": "Cat/dog photos remain valid under translation, rotation, horizontal flipping, distortion, scaling, color/brightness jitter, noise, and partial masking—keeping the original label."
+  },
+  {
+    "id": "dnd-practice-da5",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What kind of transformations can be applied on images from a handwritten digits dataset (e.g., MNIST)?",
+    "options": [
+      {
+        "text": "Translation, slight rotation, brightness adjustment, noise, and elastic distortions",
+        "correct": true
+      },
+      {
+        "text": "Arbitrary horizontal and vertical flipping (e.g., mirroring a '7' or flipping a '6' into a '9')",
+        "correct": false
+      },
+      {
+        "text": "180-degree rotation on all digits",
+        "correct": false
+      },
+      {
+        "text": "Randomly cropping out 90% of the digit so only a blank corner remains",
+        "correct": false
+      }
+    ],
+    "explanation": "Handwritten digits allow translation, slight rotation, brightness changes, noise, and elastic distortions, but NOT arbitrary flipping or 180-degree rotation (which destroys or swaps digit labels)."
+  },
+  {
+    "id": "dnd-practice-da6",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What kind of transformations can be applied on a tabular dataset where rows correspond to individual patients and columns store their medical properties?",
+    "options": [
+      {
+        "text": "Spatial/geometric image transformations (e.g., flipping or rotating columns) are invalid because each column has a fixed, distinct meaning.",
+        "correct": true
+      },
+      {
+        "text": "Small random Gaussian noise on continuous numeric properties (or dropout) during training, provided it does not invalidate the label.",
+        "correct": true
+      },
+      {
+        "text": "Randomly permuting column order per patient sample so the MLP learns column-invariant features.",
+        "correct": false
+      },
+      {
+        "text": "Horizontal flipping of the feature vector as if it were a 1D audio clip.",
+        "correct": false
+      },
+      {
+        "text": "Cropping out half of the medical columns and shifting the remaining columns left.",
+        "correct": false
+      }
+    ],
+    "explanation": "Rotating or reordering individual feature vectors breaks the meaning of the columns. Training-time noise or masking can be valid if the values stay plausible and preserve the label and relevant feature relationships."
+  },
+  {
+    "id": "dnd-practice-da7",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What is the purpose of applying noise to the input data?",
+    "options": [
+      {
+        "text": "To prevent fully connected networks from memorizing exact input patterns or pixel sums.",
+        "correct": true
+      },
+      {
+        "text": "To act as regularization and reduce overfitting.",
+        "correct": true
+      },
+      {
+        "text": "To increase the training loss permanently so the optimizer stops early.",
+        "correct": false
+      },
+      {
+        "text": "To eliminate the need for any activation functions in hidden layers.",
+        "correct": false
+      }
+    ],
+    "explanation": "Adding Gaussian noise prevents the network from memorizing exact input values/sums (e.g., exact pixel sum thresholds) and acts as a regularizer."
+  },
+  {
+    "id": "dnd-practice-da8",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What is the purpose of applying dropout on the input data (or hidden layers)?",
+    "options": [
+      {
+        "text": "It acts as a form of noise (randomly setting elements to zero during training) so the network cannot rely on specific individual features or co-adaptations.",
+        "correct": true
+      },
+      {
+        "text": "To reduce overfitting and improve generalization.",
+        "correct": true
+      },
+      {
+        "text": "It is more commonly applied to hidden representations (intermediate layer outputs) as well as inputs.",
+        "correct": true
+      },
+      {
+        "text": "To permanently delete neurons from the model architecture before saving the checkpoint.",
+        "correct": false
+      }
+    ],
+    "explanation": "Dropout randomly zeroes out elements of input or hidden representations during training, preventing over-reliance on single features and reducing overfitting."
+  },
+  {
+    "id": "dnd-practice-da9",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "How does using dropout influence the training procedure?",
+    "options": [
+      {
+        "text": "Dropout can slow convergence and require more training iterations.",
+        "correct": true
+      },
+      {
+        "text": "Because dropout is active only during training, the measured training loss $J_{\\text{train}}$ can appear higher than the validation loss $J_{\\text{val}}$.",
+        "correct": true
+      },
+      {
+        "text": "It makes every training epoch faster by skipping backpropagation entirely.",
+        "correct": false
+      },
+      {
+        "text": "It remains active during validation so $J_{\\text{train}}$ and $J_{\\text{val}}$ are measured identically.",
+        "correct": false
+      },
+      {
+        "text": "At each training step, a different random subset of units/inputs is masked to zero.",
+        "correct": true
+      }
+    ],
+    "explanation": "Dropout randomly masks elements during training and can slow convergence. Since dropout is disabled for validation, the reported training loss can be higher than the validation loss."
+  },
+  {
+    "id": "dnd-practice-da10",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "How does using noise/dropout influence the performance of the trained model?",
+    "options": [
+      {
+        "text": "It often yields significant improvements in test/validation performance by reducing overfitting.",
+        "correct": true
+      },
+      {
+        "text": "It forces the model to learn more robust, distributed representations.",
+        "correct": true
+      },
+      {
+        "text": "It always lowers test accuracy compared to an unregularized network on small datasets.",
+        "correct": false
+      },
+      {
+        "text": "It only improves training accuracy while leaving test accuracy unchanged.",
+        "correct": false
+      }
+    ],
+    "explanation": "Noise and dropout discourage memorization. They can improve generalization when overfitting is a problem, and their effect depends on the data and the strength of the regularization."
+  },
+  {
+    "id": "dnd-practice-cnn1",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "Why is an MLP network not suitable to learn to process high-resolution images?",
+    "options": [
+      {
+        "text": "Too many input variables (e.g., ~3M for 1MP RGB), causing parameter explosion and severe overfitting.",
+        "correct": true
+      },
+      {
+        "text": "Pixels do not have fixed, unique meanings like tabular features, and MLPs ignore spatial neighborhood relationships.",
+        "correct": true
+      },
+      {
+        "text": "MLPs lack translation equivariance, forcing them to re-learn objects separately at every position.",
+        "correct": true
+      },
+      {
+        "text": "MLPs cannot apply non-linear activation functions to image data.",
+        "correct": false
+      },
+      {
+        "text": "MLPs require images to have fewer than 100 pixels mathematically.",
+        "correct": false
+      }
+    ],
+    "explanation": "MLPs fail on high-res images due to parameter explosion, lack of neighborhood inductive bias, assumption of fixed variable meanings, and lack of translation equivariance."
+  },
+  {
+    "id": "dnd-practice-cnn2",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "Compute the outputs of a discrete 1D convolution with input $x = [2, 0, -1, 3, 1]$ (length $N = 5$) and filter $w = [1, 0, -2]$ (length $K = 3$), stride $1$, no padding, bias $b = 0$, identity activation.",
+    "options": [
+      {
+        "text": "The output sequence is $[4, -6, -3]$.",
+        "correct": true
+      },
+      {
+        "text": "The output sequence is $[4, -5, -3]$.",
+        "correct": false
+      },
+      {
+        "text": "The first output element is $2\\cdot 1 + 0\\cdot 0 + (-1)\\cdot(-2) = 4$.",
+        "correct": true
+      },
+      {
+        "text": "The output sequence has $4$ elements.",
+        "correct": false
+      },
+      {
+        "text": "The output sequence is $[-4, 6, 3]$.",
+        "correct": false
+      }
+    ],
+    "explanation": "Dot products: $[2,0,-1]\\cdot[1,0,-2]=4$; $[0,-1,3]\\cdot[1,0,-2]=-6$; $[-1,3,1]\\cdot[1,0,-2]=-3$. Output is $[4, -6, -3]$ (length $3$)."
+  },
+  {
+    "id": "dnd-practice-cnn3",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "Compute the outputs of a discrete 2D convolution on image $x$ ($3 \\times 4$) and filter $w$ ($2 \\times 2$), no padding, stride $1$, bias $b = 0$, identity activation:\n  $x = \\begin{bmatrix} 1 & 0 & 2 & 1 \\\\ 3 & 1 & 0 & 2 \\\\ 0 & 2 & 1 & 1 \\end{bmatrix}, \\quad w = \\begin{bmatrix} 1 & -1 \\\\ 0 & 2 \\end{bmatrix}$",
+    "options": [
+      {
+        "text": "Top row of output: $[3, -2, 5]$",
+        "correct": true
+      },
+      {
+        "text": "Bottom row of output: $[6, 3, 0]$",
+        "correct": true
+      },
+      {
+        "text": "Bottom row of output: $[6, 3, 1]$",
+        "correct": false
+      },
+      {
+        "text": "Top row of output: $[3, -1, 5]$",
+        "correct": false
+      },
+      {
+        "text": "The output matrix has size $2 \\times 3$.",
+        "correct": true
+      }
+    ],
+    "explanation": "Output size is $(3-2+1)\\times(4-2+1) = 2\\times 3$. Top: $(1+0+0+2)=3, (0-2+0+0)=-2, (2-1+0+4)=5$. Bottom: $(3-1+0+4)=6, (1+0+0+2)=3, (0-2+0+2)=0$."
+  },
+  {
+    "id": "dnd-practice-cnn4",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What is the output size of a discrete 1D convolution operation given an input sequence of length $N$ and a filter vector of length $K$ (no padding, stride $1$)?",
+    "options": [
+      {
+        "text": "$N - K + 1$",
+        "correct": true
+      },
+      {
+        "text": "$N - K$",
+        "correct": false
+      },
+      {
+        "text": "For $N = 8$ and $K = 3$, the output length is $6$.",
+        "correct": true
+      },
+      {
+        "text": "$N + K - 1$",
+        "correct": false
+      },
+      {
+        "text": "For $N = 8$ and $K = 3$, the output length is $5$.",
+        "correct": false
+      }
+    ],
+    "explanation": "Without padding and with stride $1$, there are $N - K + 1$ valid filter positions (e.g., $8 - 3 + 1 = 6$)."
+  },
+  {
+    "id": "dnd-practice-cnn5",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What is the output size of a discrete 2D convolution operation given an $M \\times N$ image and a $K \\times L$ filter (no padding, stride $1$)?",
+    "options": [
+      {
+        "text": "$(M - K + 1) \\times (N - L + 1)$",
+        "correct": true
+      },
+      {
+        "text": "$(M - K) \\times (N - L)$",
+        "correct": false
+      },
+      {
+        "text": "For a $32 \\times 32$ image and a $5 \\times 5$ filter, the output size is $28 \\times 28$.",
+        "correct": true
+      },
+      {
+        "text": "$M \\times N$ (convolution never changes spatial dimensions).",
+        "correct": false
+      },
+      {
+        "text": "$(M + K - 1) \\times (N + L - 1)$",
+        "correct": false
+      }
+    ],
+    "explanation": "Output height is $M - K + 1$ and width is $N - L + 1$ (e.g., $32 - 5 + 1 = 28$)."
+  },
+  {
+    "id": "dnd-practice-cnn6",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What do we refer to as a heatmap (feature map) in the context of a convolutional layer?",
+    "options": [
+      {
+        "text": "The output tensor/matrix produced by sliding a filter over the input.",
+        "correct": true
+      },
+      {
+        "text": "High values in the heatmap indicate spatial locations where the input strongly matches the filter's pattern.",
+        "correct": true
+      },
+      {
+        "text": "The learnable weight matrix $w$ of the filter itself.",
+        "correct": false
+      },
+      {
+        "text": "Its spatial dimensions follow the grid of filter positions evaluated at the chosen padding and stride.",
+        "correct": true
+      }
+    ],
+    "explanation": "A heatmap records the activated filter response at each evaluated spatial position."
+  },
+  {
+    "id": "dnd-practice-cnn7",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What do we refer to as a filter (kernel) in the context of a convolutional layer?",
+    "options": [
+      {
+        "text": "A small learnable weight matrix/tensor representing a local pattern to recognize.",
+        "correct": true
+      },
+      {
+        "text": "Its weights are learned via gradient descent (unlike fixed hand-crafted filters such as Gaussian blur).",
+        "correct": true
+      },
+      {
+        "text": "The flattened 1D vector fed into the final classification head.",
+        "correct": false
+      },
+      {
+        "text": "A pooling window that always outputs the maximum value.",
+        "correct": false
+      }
+    ],
+    "explanation": "A filter/kernel is a small learnable weight tensor representing a pattern, optimized by gradient descent."
+  },
+  {
+    "id": "dnd-practice-cnn8",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What are the learnable parameters of a convolutional layer?",
+    "options": [
+      {
+        "text": "The filter weights $w$ and the bias terms $b$.",
+        "correct": true
+      },
+      {
+        "text": "The pooling block sizes $K \\times L$.",
+        "correct": false
+      },
+      {
+        "text": "The output heatmap activations $\\hat{y}$.",
+        "correct": false
+      },
+      {
+        "text": "For $Q$ output channels and $P$ input channels, there is one $P \\times K \\times L$ filter and one scalar bias $b_q$ per output channel.",
+        "correct": true
+      },
+      {
+        "text": "The input image pixel values $x$.",
+        "correct": false
+      }
+    ],
+    "explanation": "Only the filter weights $w$ and biases $b$ are learned parameters ($Q$ filters of shape $P\\times K\\times L$ and $Q$ biases); heatmaps and inputs are not parameters, and pooling has 0 parameters."
+  },
+  {
+    "id": "dnd-practice-cnn9",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "How many parameters does a convolutional layer have with a single $K \\times L$ filter (including bias and assuming a single-channel input)?",
+    "options": [
+      {
+        "text": "$K \\cdot L + 1$",
+        "correct": true
+      },
+      {
+        "text": "$K \\cdot L$",
+        "correct": false
+      },
+      {
+        "text": "$K \\cdot L + K + L$",
+        "correct": false
+      },
+      {
+        "text": "It is independent of the input image's height and width.",
+        "correct": true
+      },
+      {
+        "text": "$(M - K + 1) \\cdot (N - L + 1) + 1$",
+        "correct": false
+      }
+    ],
+    "explanation": "A single $K \\times L$ filter on a 1-channel input has $K\\cdot L$ weights plus $1$ scalar bias = $K\\cdot L + 1$ parameters, independent of input spatial dimensions."
+  },
+  {
+    "id": "dnd-practice-cnn10",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What is the purpose of a pooling layer?",
+    "options": [
+      {
+        "text": "To reduce the spatial resolution of heatmaps (exact pixel positions are unnecessary).",
+        "correct": true
+      },
+      {
+        "text": "To increase the receptive field of neurons in subsequent convolutional layers for hierarchical pattern recognition.",
+        "correct": true
+      },
+      {
+        "text": "To add extra learnable parameters between convolutional layers.",
+        "correct": false
+      },
+      {
+        "text": "It is applied independently to each channel without mixing channels.",
+        "correct": true
+      },
+      {
+        "text": "To flatten a 2D heatmap into a 1D vector of length $C \\cdot H \\cdot W$.",
+        "correct": false
+      }
+    ],
+    "explanation": "Pooling downsamples each channel independently, reducing spatial resolution and enlarging the effective receptive field of deeper convolutional layers, with 0 learnable parameters."
+  },
+  {
+    "id": "dnd-practice-cnn11",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "Compute the output of a 2D max pooling layer ($2 \\times 2$ block, stride $2$) on:\n  $\\begin{bmatrix} 1 & 5 & 2 & 0 \\\\ 3 & 2 & 4 & 1 \\\\ 0 & -2 & 6 & 2 \\\\ 4 & 2 & 0 & 4 \\end{bmatrix}$",
+    "options": [
+      {
+        "text": "$\\begin{bmatrix} 5 & 4 \\\\ 4 & 6 \\end{bmatrix}$",
+        "correct": true
+      },
+      {
+        "text": "$\\begin{bmatrix} 5 & 4 \\\\ 2 & 6 \\end{bmatrix}$",
+        "correct": false
+      },
+      {
+        "text": "$\\begin{bmatrix} 3 & 4 \\\\ 4 & 6 \\end{bmatrix}$",
+        "correct": false
+      },
+      {
+        "text": "$\\begin{bmatrix} 5 & 2 \\\\ 4 & 6 \\end{bmatrix}$",
+        "correct": false
+      }
+    ],
+    "explanation": "Block maxima: $\\max(1,5,3,2)=5$, $\\max(2,0,4,1)=4$, $\\max(0,-2,4,2)=4$, $\\max(6,2,0,4)=6 \\implies [[5, 4], [4, 6]]$, halving $4 \\times 4$ to $2 \\times 2$."
+  },
+  {
+    "id": "dnd-practice-cnn12",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "Compute the output of a 2D average pooling layer ($2 \\times 2$ block, stride $2$) on:\n  $\\begin{bmatrix} 1 & 5 & 2 & 0 \\\\ 3 & 2 & 4 & 1 \\\\ 0 & -2 & 6 & 2 \\\\ 4 & 2 & 0 & 4 \\end{bmatrix}$",
+    "options": [
+      {
+        "text": "$\\begin{bmatrix} 2.75 & 1.75 \\\\ 1.0 & 3.0 \\end{bmatrix}$",
+        "correct": true
+      },
+      {
+        "text": "$\\begin{bmatrix} 2.5 & 1.75 \\\\ 1.0 & 3.0 \\end{bmatrix}$",
+        "correct": false
+      },
+      {
+        "text": "$\\begin{bmatrix} 2.75 & 2.0 \\\\ 1.5 & 3.0 \\end{bmatrix}$",
+        "correct": false
+      },
+      {
+        "text": "$\\begin{bmatrix} 2.75 & 1.75 \\\\ 2.0 & 3.0 \\end{bmatrix}$",
+        "correct": false
+      }
+    ],
+    "explanation": "Block means: $(1+5+3+2)/4=2.75$, $(2+0+4+1)/4=1.75$, $(0-2+4+2)/4=1.0$, $(6+2+0+4)/4=3.0$."
+  },
+  {
+    "id": "dnd-practice-cnn13",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What is the difference between invariance and equivariance, and which property holds for convolutional layers vs. convolutional networks with respect to translation?",
+    "options": [
+      {
+        "text": "Equivariance ($f(S(x)) = S(f(x))$): shifting the input shifts the output. A stride-1 convolution is translation equivariant away from boundary effects.",
+        "correct": true
+      },
+      {
+        "text": "Invariance ($f(S(x)) = f(x)$): shifting the input leaves the output unchanged — desired for a trained ConvNet classifier.",
+        "correct": true
+      },
+      {
+        "text": "Convolutional layers are translation invariant, while full ConvNets are translation equivariant.",
+        "correct": false
+      },
+      {
+        "text": "Neither property applies to convolutional networks; only MLPs are translation equivariant.",
+        "correct": false
+      },
+      {
+        "text": "Equivariance means $f(S(x)) = f(x)$, whereas invariance means $f(S(x)) = S(f(x))$.",
+        "correct": false
+      }
+    ],
+    "explanation": "Conv layers are translation equivariant (feature maps shift with the input), while a full trained ConvNet aims to be translation invariant (class prediction stays constant)."
+  },
+  {
+    "id": "dnd-practice-cnn14",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "For a stride-$1$ convolutional layer, how does the output shape change if we apply padding of width $K$ on each side?",
+    "options": [
+      {
+        "text": "It increases both output height and width by $2K$ compared to the unpadded convolution.",
+        "correct": true
+      },
+      {
+        "text": "With padding $K$ on each side and a $(2K+1) \\times (2K+1)$ filter (stride $1$), the output spatial size equals the input spatial size.",
+        "correct": true
+      },
+      {
+        "text": "In PyTorch, `padding=\"same\"` automatically chooses padding so output spatial size matches input spatial size (for stride $1$).",
+        "correct": true
+      },
+      {
+        "text": "Padding shrinks the output spatial dimensions by $2K$.",
+        "correct": false
+      },
+      {
+        "text": "Padding increases output height and width by $K$ (not $2K$) since it only pads two borders.",
+        "correct": false
+      },
+      {
+        "text": "Applying zero-padding changes the number of learnable filter weights.",
+        "correct": false
+      }
+    ],
+    "explanation": "With stride $1$ and fixed kernel size, padding by $K$ on each side adds $2K$ to each output spatial dimension. A $(2K+1) \\times (2K+1)$ filter then gives the same spatial size as the input."
+  },
+  {
+    "id": "dnd-practice-cnn15",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "How does the output shape of a convolutional layer change if we use a stride value greater than $1$?",
+    "options": [
+      {
+        "text": "The layer evaluates fewer spatial positions when there are positions to skip.",
+        "correct": true
+      },
+      {
+        "text": "For a $7 \\times 7$ input and $3 \\times 3$ kernel with stride $2$ (no padding), the output size is $3 \\times 3$.",
+        "correct": true
+      },
+      {
+        "text": "Using stride $> 1$ increases the number of output channels.",
+        "correct": false
+      },
+      {
+        "text": "Stride can also be configured on pooling layers (e.g., `MaxPool2d`), not just convolutional layers.",
+        "correct": true
+      },
+      {
+        "text": "For a $7 \\times 7$ input and $3 \\times 3$ kernel with stride $2$ (no padding), the output size is $5 \\times 5$.",
+        "correct": false
+      }
+    ],
+    "explanation": "Stride sets the spacing between successive filter positions. For a $7 \\times 7$ input and $3 \\times 3$ filter with no padding, stride $2$ gives $3 \\times 3$. The number of filters still determines the output channel count. Pooling layers also have a stride."
+  },
+  {
+    "id": "dnd-practice-cnn16",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What are the usual components of a classic (LeNet-style) convolutional neural network, and what types of layers does it incorporate?",
+    "options": [
+      {
+        "text": "Alternating convolutional layers (with non-linear activations like ReLU) and pooling layers.",
+        "correct": true
+      },
+      {
+        "text": "A flattening operation transitioning from 3D per-sample heatmaps to 1D vectors.",
+        "correct": true
+      },
+      {
+        "text": "One or more fully connected (`nn.Linear`) layers for the final classification/regression head.",
+        "correct": true
+      },
+      {
+        "text": "Later convolutional blocks typically increase the number of channels while pooling reduces spatial height and width.",
+        "correct": true
+      }
+    ],
+    "explanation": "Classic LeNet-style CNNs consist of alternating Conv (+ activation) and Pooling blocks, followed by flattening and Fully Connected layers."
+  },
+  {
+    "id": "dnd-practice-cnn17",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What happens in a convolutional network at the transition from convolutional/pooling layers to fully connected layers?",
+    "options": [
+      {
+        "text": "The 3D feature map tensor per sample $(C, H, W)$ is flattened into a 1D vector of length $C \\cdot H \\cdot W$.",
+        "correct": true
+      },
+      {
+        "text": "In PyTorch, this is commonly written as `out = out.reshape(out.size(0), -1)`.",
+        "correct": true
+      },
+      {
+        "text": "All channels except the first are discarded before the Linear layer.",
+        "correct": false
+      },
+      {
+        "text": "In LeNet-5, a $(bs, 16, 5, 5)$ tensor is flattened to $(bs, 400)$ before `nn.Linear(400, 120)`.",
+        "correct": true
+      }
+    ],
+    "explanation": "At the Conv/Pool $\\to$ FC transition, the spatial heatmaps $(B, C, H, W)$ are flattened per sample into $(B, C\\cdot H\\cdot W)$ (e.g., $16\\cdot 5\\cdot 5 = 400$ in LeNet-5)."
+  },
+  {
+    "id": "dnd-practice-cnn18",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "In the multi-channel 2D convolutional layer formula:\n  $\\hat{y}_q[i,j] = g\\left(\\sum_{p=1}^P \\sum_{u=1}^U \\sum_{v=1}^V x_p[i+u, j+v] \\cdot w_{p,q}[u,v] + b_q\\right)$\nWhich statements about the symbols are true?",
+    "options": [
+      {
+        "text": "$x_p$ is the $p$-th input channel, $\\hat{y}_q$ is the $q$-th output heatmap, and $g$ is the activation function.",
+        "correct": true
+      },
+      {
+        "text": "$w_{p,q}$ (filter weights) and $b_q$ (bias) are the learned parameters of the layer.",
+        "correct": true
+      },
+      {
+        "text": "$P$ is the number of input channels and $Q$ is the number of output channels (filters).",
+        "correct": true
+      },
+      {
+        "text": "$x_p$ and $\\hat{y}_q$ are learned parameters updated by gradient descent.",
+        "correct": false
+      },
+      {
+        "text": "The filter spatial dimensions are $U \\times V$.",
+        "correct": true
+      }
+    ],
+    "explanation": "$x_p$ is an input channel, $\\hat{y}_q$ is an output heatmap, $P,Q$ are channel counts, $U \\times V$ is the kernel size, and $g$ is the activation. The learned parameters are $w_{p,q}$ and $b_q$. In pooling, the max or mean acts on each local input window. The window dimensions are hyperparameters."
+  },
+  {
+    "id": "dnd-practice-cnn19",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "In PyTorch, convolutional layer tensors have shape $(B, C, H, W)$. What do $B, C, H, W$ refer to, and how do input and output axis lengths relate?",
+    "options": [
+      {
+        "text": "$B$ = batch size, $C$ = channels, $H$ = height, $W$ = width.",
+        "correct": true
+      },
+      {
+        "text": "$B_{\\text{out}} = B_{\\text{in}}$, while $C_{\\text{out}}$ equals the number of filters in the convolutional layer.",
+        "correct": true
+      },
+      {
+        "text": "With no padding and stride $1$, an axis shrinks if the kernel length along that axis is greater than $1$.",
+        "correct": true
+      },
+      {
+        "text": "$C_{\\text{out}}$ must always equal $C_{\\text{in}}$.",
+        "correct": false
+      },
+      {
+        "text": "$B$ = channels, $C$ = batch size, $H$ = height, $W$ = width.",
+        "correct": false
+      }
+    ],
+    "explanation": "$B$=batch, $C$=channels, $H$=height, $W$=width. $B$ is preserved, $C_{\\text{out}}$ equals the number of filters, and $H_{\\text{out}}/W_{\\text{out}}$ depend on kernel size, padding, and stride."
+  },
+  {
+    "id": "dnd-practice-ug1",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What is the relationship between the terms 'vanishing gradient problem', 'exploding gradient problem', and 'unstable gradient problem'?",
+    "options": [
+      {
+        "text": "Both vanishing gradients (negligible updates) and exploding gradients (divergently large updates) are manifestations of the 'unstable gradient problem'.",
+        "correct": true
+      },
+      {
+        "text": "Both arise because backpropagation multiplies many per-layer gradient factors across deep layers, causing different parts of the network to learn at wildly different speeds.",
+        "correct": true
+      },
+      {
+        "text": "The unstable gradient problem refers exclusively to exploding gradients; vanishing gradients are an unrelated phenomenon.",
+        "correct": false
+      },
+      {
+        "text": "Vanishing and exploding gradients never occur in the same network.",
+        "correct": false
+      }
+    ],
+    "explanation": "Lecture 9 groups both vanishing (near-zero) and exploding (diverging) gradients under the umbrella term 'unstable gradient problem'."
+  },
+  {
+    "id": "dnd-practice-ug2",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "Why is the sigmoid function not ideal for use as an intermediate activation function in deep neural networks?",
+    "options": [
+      {
+        "text": "Its derivative is zero or near zero on large positive and negative input regions (saturation), scaling down backpropagated gradients.",
+        "correct": true
+      },
+      {
+        "text": "Multiplying many small sigmoid derivatives across deep layers causes gradients to vanish in earlier layers.",
+        "correct": true
+      },
+      {
+        "text": "Sigmoid is non-differentiable at $x = 0$.",
+        "correct": false
+      },
+      {
+        "text": "Sigmoid outputs grow unboundedly toward $+\\infty$, causing exploding activations.",
+        "correct": false
+      }
+    ],
+    "explanation": "Sigmoid is smooth and differentiable everywhere and bounded in $(0, 1)$, but saturates at both tails where its derivative approaches $0$, causing vanishing gradients."
+  },
+  {
+    "id": "dnd-practice-ug3",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "How does Batch Normalization work?",
+    "options": [
+      {
+        "text": "During training, it normalizes each feature using mini-batch statistics, then applies a learned scale $w$ and shift $b$.",
+        "correct": true
+      },
+      {
+        "text": "It rescales activations during the forward pass wherever a Batch Normalization layer is inserted.",
+        "correct": true
+      },
+      {
+        "text": "The learned scale $w$ and shift $b$ are scalars for each normalized feature or channel.",
+        "correct": true
+      },
+      {
+        "text": "It randomly drops out $50\\%$ of the batch samples before computing gradients.",
+        "correct": false
+      }
+    ],
+    "explanation": "Batch normalization standardizes each feature or channel during training, then applies its learned scale $w$ and shift $b$. Standard inference uses statistics accumulated during training."
+  },
+  {
+    "id": "dnd-practice-ug4",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "In what way does Batch Normalization mitigate the problem of unstable gradients?",
+    "options": [
+      {
+        "text": "Rescaling activations can help keep gradient magnitudes better balanced across layers.",
+        "correct": true
+      },
+      {
+        "text": "It replaces all activation functions with linear functions.",
+        "correct": false
+      },
+      {
+        "text": "It sets all layer weights to $1.0$ after every batch.",
+        "correct": false
+      },
+      {
+        "text": "It freezes early layers permanently once $\\mu_B$ converges.",
+        "correct": false
+      }
+    ],
+    "explanation": "Batch normalization controls activation scales and can improve gradient scaling. The lecture illustrates the intuition with constant rescaling. In training, the normalization also depends on the batch statistics."
+  },
+  {
+    "id": "dnd-practice-ug5",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "In the Batch Normalization formulas:\n  $\\hat{x}_i = \\frac{x_i - \\mu_B}{\\sqrt{\\sigma_B^2 + \\varepsilon}}$\n  $\\hat{y}_i = w \\cdot \\hat{x}_i + b$\nWhich statements about the symbols are true?",
+    "options": [
+      {
+        "text": "$w$ and $b$ are learned parameters of the network.",
+        "correct": true
+      },
+      {
+        "text": "$\\mu_B$ and $\\sigma_B^2$ are computed from the current mini-batch (not learned by gradient descent), and $\\varepsilon$ is a small constant for numerical stability.",
+        "correct": true
+      },
+      {
+        "text": "$\\mu_B$ and $\\sigma_B^2$ are learned via backpropagation alongside $w$ and $b$.",
+        "correct": false
+      },
+      {
+        "text": "$\\varepsilon$ is a learned parameter updated by gradient descent.",
+        "correct": false
+      },
+      {
+        "text": "$\\hat{x}_i$ is the normalized activation before scaling and shifting.",
+        "correct": true
+      }
+    ],
+    "explanation": "Only $w$ (scale) and $b$ (shift) are learned parameters; $\\mu_B$ and $\\sigma_B^2$ are computed from the mini-batch, and $\\varepsilon$ is a fixed constant."
+  },
+  {
+    "id": "dnd-practice-ug6",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "How do residual networks (ResNets) work?",
+    "options": [
+      {
+        "text": "Each residual block adds an identity skip connection '$+ x$' bypassing one or more weight/activation layers $\\mathcal{F}(x)$, computing $\\hat{y} = \\mathcal{F}(x) + x$.",
+        "correct": true
+      },
+      {
+        "text": "Skip connections multiply $\\mathcal{F}(x)$ by $x$ element-wise.",
+        "correct": false
+      },
+      {
+        "text": "Skip connections concatenate $\\mathcal{F}(x)$ and $x$ along the channel axis, doubling the dimension in every block.",
+        "correct": false
+      }
+    ],
+    "explanation": "Residual blocks compute $\\mathcal{F}(x) + x$ by adding the input $x$ element-wise to the output of the weight layers $\\mathcal{F}(x)$."
+  },
+  {
+    "id": "dnd-practice-ug7",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "In what way do residual networks mitigate the problem of unstable gradients?",
+    "options": [
+      {
+        "text": "The '$+ x$' identity skip connection allows gradients to flow backwards uninterrupted during backpropagation.",
+        "correct": true
+      },
+      {
+        "text": "The derivative along the identity skip path is $1$ in the scalar example, which helps mitigate vanishing gradients.",
+        "correct": true
+      },
+      {
+        "text": "Skip connections delete all gradients from $\\mathcal{F}(x)$ so only $x$ is updated.",
+        "correct": false
+      },
+      {
+        "text": "Skip connections normalize the mini-batch variance to $1$.",
+        "correct": false
+      }
+    ],
+    "explanation": "The additive identity skip connection provides an uninterrupted gradient highway (derivative $1$) alongside $\\mathcal{F}(x)$ during backpropagation."
+  },
+  {
+    "id": "dnd-practice-ug8",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "In the residual network block formula $\\hat{y} = \\mathcal{F}(x) + x$, what do the symbols refer to?",
+    "options": [
+      {
+        "text": "$x$ is the input to the residual block.",
+        "correct": true
+      },
+      {
+        "text": "$\\mathcal{F}(x)$ is the residual branch (typically weight layer $\\to$ ReLU $\\to$ weight layer).",
+        "correct": true
+      },
+      {
+        "text": "$\\hat{y}$ is the output of the addition in the stated equation. A further activation, if present, acts on that sum.",
+        "correct": true
+      },
+      {
+        "text": "$\\mathcal{F}(x)$ denotes the loss function.",
+        "correct": false
+      },
+      {
+        "text": "$+ x$ introduces a separate learned weight matrix $W_{\\text{skip}}$.",
+        "correct": false
+      }
+    ],
+    "explanation": "$x$ is the block input, $\\mathcal{F}(x)$ is the residual subnetwork (weight layers + activations), $+ x$ is parameter-free identity addition, and $\\hat{y}$ is the block output."
+  },
+  {
+    "id": "dnd-practice-ug9",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "Are residual networks considered MLPs, convolutional networks, or recurrent networks?",
+    "options": [
+      {
+        "text": "Residual connections are a general architectural pattern (skip connections) usable in CNNs, MLPs, and Transformers—not exclusively one family.",
+        "correct": true
+      },
+      {
+        "text": "Residual networks are strictly recurrent networks because '$+ x$' acts like a time step.",
+        "correct": false
+      },
+      {
+        "text": "Residual connections can never be used with fully connected layers.",
+        "correct": false
+      }
+    ],
+    "explanation": "While famously used with convolutional layers in vision ResNets, skip connections are a general architectural pattern applicable to CNNs, MLPs, and Transformers."
+  },
+  {
+    "id": "dnd-practice-ug10",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "A residual network has ONLY two fully connected layers (with biases), each bypassed by an individual skip connection. Input length $= 10$, hidden length $= 10$, output length $= 10$. How many parameters are in the network?",
+    "options": [
+      {
+        "text": "$220$ parameters",
+        "correct": true
+      },
+      {
+        "text": "$200$ parameters",
+        "correct": false
+      },
+      {
+        "text": "$240$ parameters",
+        "correct": false
+      },
+      {
+        "text": "Each FC layer has $10\\cdot 10 + 10 = 110$ parameters, and identity skip connections add $0$ parameters.",
+        "correct": true
+      },
+      {
+        "text": "$440$ parameters (skip connections double the weight matrices).",
+        "correct": false
+      }
+    ],
+    "explanation": "Skip connections add $0$ parameters. Layer 1: $10\\cdot 10 + 10 = 110$; Layer 2: $10\\cdot 10 + 10 = 110$. Total $= 220$."
+  },
+  {
+    "id": "dnd-practice-tl1",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What is transfer learning, and what is the advantage of training a network in such a way?",
+    "options": [
+      {
+        "text": "Reusing weights pre-trained on a large source task/dataset as the starting point for a new target task.",
+        "correct": true
+      },
+      {
+        "text": "With a suitable source task and a small target dataset, reusing pretrained weights can reduce overfitting and improve accuracy.",
+        "correct": true
+      },
+      {
+        "text": "It guarantees $100\\%$ accuracy even if no suitable pre-training task exists.",
+        "correct": false
+      },
+      {
+        "text": "The smaller the target dataset is, the fewer parameters/layers we should fine-tune.",
+        "correct": true
+      }
+    ],
+    "explanation": "Transfer learning leverages pre-trained weights to reduce overfitting and boost accuracy on small datasets (training fewer layers when the target dataset is very small), if a suitable pre-training task exists."
+  },
+  {
+    "id": "dnd-practice-tl2",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "Is transfer learning expected to be more successful when the pre-training task and target task are different or when they are similar?",
+    "options": [
+      {
+        "text": "More successful when the pre-training and target tasks are similar.",
+        "correct": true
+      },
+      {
+        "text": "The more the target task differs from pre-training, the fewer pre-trained layers should be retained.",
+        "correct": true
+      },
+      {
+        "text": "Similarity does not matter; ImageNet weights transfer equally well to natural photos and unrelated signals.",
+        "correct": false
+      },
+      {
+        "text": "The more the target task differs from pre-training, the MORE pre-trained layers should be kept frozen.",
+        "correct": false
+      }
+    ],
+    "explanation": "Transfer works best when the two tasks share relevant features. The lecture suggests retaining fewer source layers when the target task differs more. Target dataset size also influences how many retained parameters to freeze."
+  },
+  {
+    "id": "dnd-practice-tl3",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What is weight freezing, and how can it be implemented in PyTorch?",
+    "options": [
+      {
+        "text": "Weight freezing prevents selected pre-trained parameters from being updated during fine-tuning.",
+        "correct": true
+      },
+      {
+        "text": "In PyTorch, it is implemented by setting `param.requires_grad = False` on the frozen parameters.",
+        "correct": true
+      },
+      {
+        "text": "In PyTorch, it is implemented by calling `model.eval()` during backpropagation.",
+        "correct": false
+      },
+      {
+        "text": "Weight freezing sets all frozen weights to zero before training.",
+        "correct": false
+      },
+      {
+        "text": "Weight freezing requires deleting the frozen layers from the forward pass.",
+        "correct": false
+      }
+    ],
+    "explanation": "Freezing keeps pre-trained weights fixed during fine-tuning via `param.requires_grad = False` in PyTorch (whereas `model.eval()` only changes BatchNorm/Dropout behavior)."
+  },
+  {
+    "id": "dnd-practice-tl4",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "Given a CNN pre-trained on ImageNet ($1000$ classes), how should we modify its architecture to fine-tune it for a 'cat vs. dog' binary classification task?",
+    "options": [
+      {
+        "text": "Keep the pre-trained convolutional feature-extraction layers (freezing them if needed).",
+        "correct": true
+      },
+      {
+        "text": "Replace the final $1000$-class classification head with a new head for binary classification.",
+        "correct": true
+      },
+      {
+        "text": "Discard the convolutional layers and keep only the $1000$-class Linear layer.",
+        "correct": false
+      },
+      {
+        "text": "Keep the $1000$-class head unchanged and train with $1000$-way cross-entropy on 2 classes.",
+        "correct": false
+      }
+    ],
+    "explanation": "Keep the convolutional backbone (which extracts general visual features) and replace the final classification layer(s) for binary output."
+  },
+  {
+    "id": "dnd-practice-rnn1",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "Given the two Vanilla RNN equations:\n  $h_t = \\sigma_h(W_h h_{t-1} + W_x x_t + b_h)$\n  $\\hat{y}_t = \\sigma_y(W_y h_t + b_y)$\nwith $x_t \\in \\mathbb{R}^n$, $h_t \\in \\mathbb{R}^s$, $\\hat{y}_t \\in \\mathbb{R}^k$. What are the shapes and which symbols are trained parameters?",
+    "options": [
+      {
+        "text": "Learned parameters: $W_x \\in \\mathbb{R}^{s \\times n}$, $W_h \\in \\mathbb{R}^{s \\times s}$, $W_y \\in \\mathbb{R}^{k \\times s}$, $b_h \\in \\mathbb{R}^s$, $b_y \\in \\mathbb{R}^k$.",
+        "correct": true
+      },
+      {
+        "text": "Non-parameter symbols (inputs/states/outputs): $x_t$, $h_t$, $h_{t-1}$, and $\\hat{y}_t$.",
+        "correct": true
+      },
+      {
+        "text": "$W_x$ has shape $\\mathbb{R}^{n \\times s}$ and $W_y$ has shape $\\mathbb{R}^{s \\times k}$.",
+        "correct": false
+      },
+      {
+        "text": "At $t = 1$, the $W_h h_{t-1}$ term is omitted (or $h_0 = 0$).",
+        "correct": true
+      },
+      {
+        "text": "$\\sigma_h$ is typically $\\tanh$, and $b_h$ is learned separately at every time step $t$.",
+        "correct": false
+      }
+    ],
+    "explanation": "$W_x$ maps $\\mathbb{R}^n \\to \\mathbb{R}^s$ ($s \\times n$), $W_h$ is $s \\times s$, $W_y$ maps $\\mathbb{R}^s \\to \\mathbb{R}^k$ ($k \\times s$), $b_h \\in \\mathbb{R}^s$, $b_y \\in \\mathbb{R}^k$. All parameters are shared across $t$; $x_t, h_t, \\hat{y}_t$ are not learned parameters."
+  },
+  {
+    "id": "dnd-practice-rnn2",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "How does the number of parameters scale in an RNN when processing a sequence with a different length (assuming single-step matrix sizes stay fixed)?",
+    "options": [
+      {
+        "text": "It is completely independent of sequence length (constant $O(1)$ w.r.t. sequence length) because weights are shared across time steps.",
+        "correct": true
+      },
+      {
+        "text": "Doubling the sequence length doubles the number of parameters.",
+        "correct": false
+      },
+      {
+        "text": "The parameter count scales quadratically $O(T^2)$ with sequence length $T$.",
+        "correct": false
+      },
+      {
+        "text": "It scales linearly $O(T)$ with sequence length $T$ during backpropagation through time.",
+        "correct": false
+      }
+    ],
+    "explanation": "Because weights are shared across all time steps (temporal invariance), changing the sequence length does not change the parameter count at all."
+  },
+  {
+    "id": "dnd-practice-rnn3",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "How does the amount of computations needed for evaluating a given RNN scale when we change the sequence length $N$?",
+    "options": [
+      {
+        "text": "Computation scales linearly with sequence length $N$.",
+        "correct": true
+      },
+      {
+        "text": "Time steps must be processed sequentially ($h_t$ depends on $h_{t-1}$), limiting parallelization across a sequence.",
+        "correct": true
+      },
+      {
+        "text": "Computation is constant (independent of sequence length $N$).",
+        "correct": false
+      },
+      {
+        "text": "Computation scales quadratically $O(N^2)$ with sequence length $N$ in a Vanilla RNN.",
+        "correct": false
+      }
+    ],
+    "explanation": "Although parameter count is constant, each of the $N$ time steps must be evaluated sequentially, so computation scales linearly $O(N)$ with $N$."
+  },
+  {
+    "id": "dnd-practice-rnn4",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "Following the sequence-task categorization ($N \\to N$, $1 \\to N$, $N \\to 1$, $M \\to N$), which application examples match each category?",
+    "options": [
+      {
+        "text": "$N \\to 1$: Sentiment analysis / emotion recognition (variable-length text/speech $\\to$ sentiment vector).",
+        "correct": true
+      },
+      {
+        "text": "$1 \\to N$: Image captioning ($1$ image $\\to$ variable-length text).",
+        "correct": true
+      },
+      {
+        "text": "$N \\to N$: Frame-by-frame video labeling or shifted-window time-series prediction.",
+        "correct": true
+      },
+      {
+        "text": "$M \\to N$: Machine translation (variable-length source text $\\to$ variable-length target text).",
+        "correct": true
+      },
+      {
+        "text": "Machine translation is an $N \\to 1$ task.",
+        "correct": false
+      },
+      {
+        "text": "Image captioning is an $N \\to N$ task.",
+        "correct": false
+      }
+    ],
+    "explanation": "$N \\to 1$: sentiment analysis; $1 \\to N$: image captioning; $N \\to N$: frame-by-frame video labeling / shifted time-series; $M \\to N$: machine translation."
+  },
+  {
+    "id": "dnd-practice-rnn5",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "We train an $N \\to N$ RNN to predict the next element of a temperature time series based on the previous $N$ elements. What should the loss function look like?",
+    "options": [
+      {
+        "text": "Element-wise Mean Squared Error (MSE) averaged over the $N$ time steps: $J = \\frac{1}{N}\\sum_{t=1}^N J_t$, with $J_t = \\frac{1}{2mk}\\sum_j \\|\\hat{y}_t^{(j)} - y_t^{(j)}\\|_2^2$.",
+        "correct": true
+      },
+      {
+        "text": "Cross-Entropy loss over one-hot temperature bins.",
+        "correct": false
+      },
+      {
+        "text": "Linear output activation (no softmax) paired with MSE.",
+        "correct": true
+      },
+      {
+        "text": "Only the loss at the final time step $t = N$ can ever be included in $N \\to N$ training.",
+        "correct": false
+      }
+    ],
+    "explanation": "Temperature is continuous numerical data, so an $N \\to N$ RNN uses linear outputs and element-wise MSE averaged over the $N$ time steps."
+  },
+  {
+    "id": "dnd-practice-rnn6",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "We train an $N \\to N$ RNN to predict the next character of a text sequence encoded as one-hot vectors over the alphabet (including whitespace and special tokens). What should the loss function look like?",
+    "options": [
+      {
+        "text": "Per-step categorical cross-entropy is $J_t=-\\frac{1}{m}\\sum_{j=1}^m\\sum_{i=1}^k y_{t,i}^{(j)}\\log(\\hat{y}_{t,i}^{(j)})$ for $m$ examples and $k$ character classes.",
+        "correct": true
+      },
+      {
+        "text": "Paired with a Softmax output activation over the alphabet categories.",
+        "correct": true
+      },
+      {
+        "text": "Mean Squared Error (MSE) is used because one-hot vectors only contain $0$ and $1$.",
+        "correct": false
+      },
+      {
+        "text": "Sigmoid output activation is used at every character position so probabilities sum to more than $1$.",
+        "correct": false
+      },
+      {
+        "text": "The sequence loss averages the per-step Cross-Entropy losses across $t = 1 \\dots N$.",
+        "correct": true
+      }
+    ],
+    "explanation": "Predicting one-hot character categories is a multi-class classification problem at each step, using Softmax + element-wise Cross-Entropy averaged over the $N$ steps."
+  },
+  {
+    "id": "dnd-practice-rnn7",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What does the word 'Truncated' refer to in 'Truncated Backpropagation Through Time' (TBPTT)?",
+    "options": [
+      {
+        "text": "Stopping backpropagation after a fixed number of time steps instead of backpropagating through the entire sequence.",
+        "correct": true
+      },
+      {
+        "text": "The lecture illustrates TBPTT with independently processed, overlapping sliding-window chunks.",
+        "correct": true
+      },
+      {
+        "text": "In the independent-chunk implementation shown in the lecture, the context is limited to the chunk length.",
+        "correct": true
+      },
+      {
+        "text": "Deleting the output layer of the RNN after training.",
+        "correct": false
+      },
+      {
+        "text": "Truncating the hidden state vector $h_t$ to half its dimensions at every step.",
+        "correct": false
+      },
+      {
+        "text": "Skipping gradient computation for $W_x$ while updating only $W_h$.",
+        "correct": false
+      }
+    ],
+    "explanation": "TBPTT limits how far a loss backpropagates in time. In the lecture’s implementation, each chunk is processed independently and has only its own context. Other implementations can carry a hidden state between chunks while detaching it to truncate the gradient."
+  },
+  {
+    "id": "dnd-practice-rnn8",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "Why do we use an `<END>` (or `<EOS>`) token when learning to predict the next token of a text with an RNN?",
+    "options": [
+      {
+        "text": "It adds an extra category to the vocabulary so the network can explicitly signal when the generated sequence should terminate.",
+        "correct": true
+      },
+      {
+        "text": "It is used to pad shorter sentences on the left before feeding `<START>`.",
+        "correct": false
+      },
+      {
+        "text": "It resets the learned weight matrices $W_h$ and $W_x$ back to zero.",
+        "correct": false
+      }
+    ],
+    "explanation": "`<END>` / `<EOS>` is a special vocabulary token that lets the model predict when a generated sequence is complete."
+  },
+  {
+    "id": "dnd-practice-rnn9",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What are the steps of generating a new sequence with an RNN trained for next-element prediction?",
+    "options": [
+      {
+        "text": "Feed $x_1 = \\text{<START>}$ to estimate $\\hat{y}_1$.",
+        "correct": true
+      },
+      {
+        "text": "Feed the previously estimated output $\\hat{y}_{t-1}$ as the next input $x_t$ step-by-step.",
+        "correct": true
+      },
+      {
+        "text": "Keep updating and carrying the hidden state $h_t$ forward across generation steps.",
+        "correct": true
+      },
+      {
+        "text": "Stop generation when the `<END>` token is predicted.",
+        "correct": true
+      },
+      {
+        "text": "Feed the entire ground-truth target sequence at once during inference (teacher forcing).",
+        "correct": false
+      },
+      {
+        "text": "Reset the hidden state $h_t$ to zero at every generation step so predictions stay independent.",
+        "correct": false
+      }
+    ],
+    "explanation": "Autoregressive generation starts with `<START>`, carries $h_t$ forward, feeds each predicted token back as the next input, and stops upon predicting `<END>` (teacher forcing is only for training)."
+  },
+  {
+    "id": "dnd-practice-rnn10",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "We trained an RNN for sequence generation. What techniques can make the network generate sequences with different contents during repeated inferences?",
+    "options": [
+      {
+        "text": "Feed the previous prediction $\\hat{y}_{t-1}$ with added random noise (or sample probabilistically) into the next input $x_t$.",
+        "correct": true
+      },
+      {
+        "text": "Start generation from a different initial prompt/seed sequence instead of only `<START>`.",
+        "correct": true
+      },
+      {
+        "text": "Simply running the exact same deterministic argmax inference again from `<START>` will naturally produce different text.",
+        "correct": false
+      },
+      {
+        "text": "Keeping dropout disabled and weights fixed while always feeding `<START>` produces diverse outputs.",
+        "correct": false
+      }
+    ],
+    "explanation": "Without added noise/sampling or a varying initial sequence, a deterministic RNN produces identical output every time."
+  },
+  {
+    "id": "dnd-practice-rnn11",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "How is the Seq2seq RNN model different from the classic $N \\to N$ RNN model?",
+    "options": [
+      {
+        "text": "Seq2seq separates an Encoder (reading $x_1 \\dots x_M$ into $h_M$) from a Decoder (generating $\\hat{y}_1 \\dots \\hat{y}_N$ from $h_M$).",
+        "correct": true
+      },
+      {
+        "text": "Seq2seq allows input length $M$ and output length $N$ to differ ($M \\neq N$) and reads the entire input before generating output (handling differing word orders).",
+        "correct": true
+      },
+      {
+        "text": "A classic $N \\to N$ RNN emits one prediction per input step as it processes that step, without waiting for later inputs.",
+        "correct": true
+      },
+      {
+        "text": "Seq2seq requires $M = N$ at all times.",
+        "correct": false
+      },
+      {
+        "text": "In basic Seq2seq without attention, $h_M$ acts as a fixed-size bottleneck vector.",
+        "correct": true
+      }
+    ],
+    "explanation": "Seq2seq decouples input length $M$ from output length $N$ via an Encoder-Decoder architecture, reading the full input into $h_M$ before decoding."
+  },
+  {
+    "id": "dnd-practice-rnn12",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What applications is the Seq2seq model specifically used for?",
+    "options": [
+      {
+        "text": "Machine translation ($M \\to N$, e.g., Google Translate 2016–2020).",
+        "correct": true
+      },
+      {
+        "text": "Image captioning (when an attention-based Seq2seq decoder is placed on top of a CNN encoder).",
+        "correct": true
+      },
+      {
+        "text": "Tabular single-row medical regression.",
+        "correct": false
+      },
+      {
+        "text": "Fixed-size $32 \\times 32$ image classification with LeNet-5.",
+        "correct": false
+      }
+    ],
+    "explanation": "Lectures 9 & 10 highlight Machine Translation and (CNN + Seq2seq) Image Captioning as key Seq2seq applications."
+  },
+  {
+    "id": "dnd-practice-rnn13",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What are the advantages of the LSTM network architecture compared to the Vanilla RNN model?",
+    "options": [
+      {
+        "text": "Its cell state $c_t$ provides a direct gradient path across steps, modulated by the forget gate.",
+        "correct": true
+      },
+      {
+        "text": "It includes a forget gate $f_t$ to explicitly control what information is retained vs. discarded from memory.",
+        "correct": true
+      },
+      {
+        "text": "LSTMs can learn longer-range dependencies than vanilla RNNs in problems where the vanilla RNN has difficulty retaining useful context.",
+        "correct": true
+      },
+      {
+        "text": "LSTMs have zero learnable parameters.",
+        "correct": false
+      },
+      {
+        "text": "LSTMs process all $N$ time steps in parallel without any sequential recurrence.",
+        "correct": false
+      }
+    ],
+    "explanation": "Values near one in the forget gate let gradients travel through many time steps along the direct cell-state path. The lecture’s 10–15-step example describes a practical difficulty with vanilla RNNs which varies by task and training setup."
+  },
+  {
+    "id": "dnd-practice-rnn14",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "Compute the number of parameters of a single-hidden-layer Vanilla RNN (with biases $b_h, b_y$) given input length $n = 10$, hidden length $s = 20$, output length $k = 5$, and sequence length $T = 100$.",
+    "options": [
+      {
+        "text": "$725$ parameters",
+        "correct": true
+      },
+      {
+        "text": "$72,500$ parameters",
+        "correct": false
+      },
+      {
+        "text": "Formula: $s\\cdot n + s^2 + k\\cdot s + s + k = 200 + 400 + 100 + 20 + 5 = 725$.",
+        "correct": true
+      },
+      {
+        "text": "$700$ parameters (biases are not included in RNNs).",
+        "correct": false
+      },
+      {
+        "text": "$525$ parameters",
+        "correct": false
+      }
+    ],
+    "explanation": "$W_x$ ($20\\cdot 10=200$) + $W_h$ ($20\\cdot 20=400$) + $b_h$ ($20$) + $W_y$ ($5\\cdot 20=100$) + $b_y$ ($5$) $= 725$. Sequence length $T=100$ does not affect parameter count."
+  },
+  {
+    "id": "dnd-practice-att1",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What are the disadvantages of RNNs compared to attention-based networks?",
+    "options": [
+      {
+        "text": "Inefficient parallelization when sequence length is variable or long (sequential processing).",
+        "correct": true
+      },
+      {
+        "text": "Excessively long backpropagation paths leading to the unstable gradient problem.",
+        "correct": true
+      },
+      {
+        "text": "In Seq2seq RNNs, compressing the entire input into a single fixed-size vector $h_M$ creates a bottleneck.",
+        "correct": true
+      },
+      {
+        "text": "RNNs scale quadratically $O(N^2)$ in memory with sequence length.",
+        "correct": false
+      },
+      {
+        "text": "Sequential processing makes it harder to model complex long-range relationships.",
+        "correct": true
+      }
+    ],
+    "explanation": "RNNs suffer from sequential bottlenecks, poor parallelization, long gradient paths, difficulty learning complex long-range dependencies, and the $h_M$ bottleneck (their scaling is $O(N)$, not $O(N^2)$)."
+  },
+  {
+    "id": "dnd-practice-att2",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "In general, why are attention-based networks less prone to the problem of unstable gradients compared to recurrent neural networks?",
+    "options": [
+      {
+        "text": "Attention creates direct connections from every input/encoder state to every output step without passing sequentially through all recurrent steps.",
+        "correct": true
+      },
+      {
+        "text": "Transformer blocks use residual connections, which provide a direct route for gradients.",
+        "correct": true
+      },
+      {
+        "text": "Transformer blocks also use LayerNorm to control activation scales within each token representation.",
+        "correct": true
+      },
+      {
+        "text": "Attention networks do not use backpropagation.",
+        "correct": false
+      }
+    ],
+    "explanation": "Direct attention paths shorten the backpropagation path between positions. Transformer blocks also use residual connections and LayerNorm."
+  },
+  {
+    "id": "dnd-practice-att3",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "In Seq2seq additive (Bahdanau) attention:\n  $a_{t,t'} = f([h'_{t-1}, h_{t'}])$\n  $\\alpha_{t,t'} = \\text{softmax}_{t'}(a_{t,t'})$\n  $h'_t = g\\left([h'_{t-1}, \\sum_{t'} \\alpha_{t,t'} h_{t'}]\\right)$\nWhich statements about symbols and roles are true?",
+    "options": [
+      {
+        "text": "$\\alpha_{t,t'}$ is the normalized attention score (weight) relating decoder step $t$ and encoder state $t'$.",
+        "correct": true
+      },
+      {
+        "text": "Any weights inside learned implementations of $f$ and $g$ are parameters. The hidden states and attention scores are computed values.",
+        "correct": true
+      },
+      {
+        "text": "The matrix of attention scores for $M$ encoder states and $N$ decoder steps has shape $N \\times M$.",
+        "correct": true
+      },
+      {
+        "text": "$\\alpha_{t,t'}$ is a fixed learned parameter matrix.",
+        "correct": false
+      },
+      {
+        "text": "For each decoder step $t$, $\\sum_{t'=1}^M \\alpha_{t,t'} = 1$.",
+        "correct": true
+      }
+    ],
+    "explanation": "For encoder state width $s_e$ and decoder state width $s_d$, $f$ receives a vector of length $s_e+s_d$ and returns a scalar. Softmax across the $M$ encoder positions gives the weights. The context is a weighted sum of encoder states in $\\mathbb{R}^{s_e}$. The shown $g$ receives a concatenation of length $s_d+s_e$ and returns a decoder state in $\\mathbb{R}^{s_d}$."
+  },
+  {
+    "id": "dnd-practice-att4",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "Given an input sequence of length $M$ and a generated output sequence of length $N$, how many attention scores are estimated in a Seq2seq attention model during a full inference?",
+    "options": [
+      {
+        "text": "$M \\cdot N$ attention scores",
+        "correct": true
+      },
+      {
+        "text": "$N^2$ attention scores",
+        "correct": false
+      },
+      {
+        "text": "$M + N$ attention scores",
+        "correct": false
+      },
+      {
+        "text": "$M^2$ attention scores",
+        "correct": false
+      }
+    ],
+    "explanation": "Each of the $N$ output steps attends to all $M$ input states, producing $M \\cdot N$ attention scores."
+  },
+  {
+    "id": "dnd-practice-att5",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "Given an input sequence of length $N$, how many attention scores does dense, unmasked single-head self-attention compute?",
+    "options": [
+      {
+        "text": "$N^2$ attention scores",
+        "correct": true
+      },
+      {
+        "text": "$N$ attention scores",
+        "correct": false
+      },
+      {
+        "text": "$2N$ attention scores",
+        "correct": false
+      },
+      {
+        "text": "$N(N-1)/2$ attention scores",
+        "correct": false
+      }
+    ],
+    "explanation": "In self-attention, every one of the $N$ tokens attends to all $N$ tokens, yielding an $N \\times N$ matrix of $N^2$ attention scores."
+  },
+  {
+    "id": "dnd-practice-att6",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "In indexed self-attention (sequence length $M$, $h_i \\in \\mathbb{R}^d$):\n$q_i = W_q h_i,\\; k_i = W_k h_i,\\; v_i = W_v h_i$\n$\\alpha_{i,j} = \\frac{\\exp(\\langle q_i,k_j\\rangle/\\sqrt{d_q})}{\\sum_{\\ell=1}^{M}\\exp(\\langle q_i,k_\\ell\\rangle/\\sqrt{d_q})}$\n$\\hat{y}_i = \\sum_j \\alpha_{i,j}v_j$\nWhich statements are true?",
+    "options": [
+      {
+        "text": "$W_q, W_k, W_v$ are learned parameter matrices; $q_i, k_i, v_i$, $\\alpha_{i,j}$, and $\\hat{y}_i$ are estimated values.",
+        "correct": true
+      },
+      {
+        "text": "$\\alpha_{i,j}$ denotes the attention score between position $i$ and position $j$.",
+        "correct": true
+      },
+      {
+        "text": "$q_i \\in \\mathbb{R}^{d_q}$, $k_i \\in \\mathbb{R}^{d_k}$ (with $d_q = d_k$), and $v_i, \\hat{y}_i \\in \\mathbb{R}^{d_v}$.",
+        "correct": true
+      },
+      {
+        "text": "$q_i, k_i$, and $v_i$ are learned parameters updated directly by gradient descent.",
+        "correct": false
+      },
+      {
+        "text": "For every position $i$, $\\sum_{j=1}^M \\alpha_{i,j} = 1$.",
+        "correct": true
+      }
+    ],
+    "explanation": "$W_q,W_k,W_v$ have shapes $d_q \\times d$, $d_k \\times d$, and $d_v \\times d$ respectively. The projected vectors and scalar scores are computed from the input. For each fixed query $i$, softmax normalizes across key positions $j$."
+  },
+  {
+    "id": "dnd-practice-att7",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "In vectorized self-attention (with token rows $H \\in \\mathbb{R}^{M \\times d}$):\n$Q = H W_q,\\; K = H W_k,\\; V = H W_v$\n$A = \\frac{Q K^T}{\\sqrt{d_q}}$\n$\\alpha_{i,:} = \\operatorname{softmax}(A_{i,:})$\n$\\hat{Y} = \\alpha V$\nWhich statements are true?",
+    "options": [
+      {
+        "text": "Learned parameters: $W_q \\in \\mathbb{R}^{d \\times d_q}$, $W_k \\in \\mathbb{R}^{d \\times d_k}$ ($d_q = d_k$), $W_v \\in \\mathbb{R}^{d \\times d_v}$.",
+        "correct": true
+      },
+      {
+        "text": "Estimated values: $Q \\in \\mathbb{R}^{M \\times d_q}$, $K \\in \\mathbb{R}^{M \\times d_k}$, $V \\in \\mathbb{R}^{M \\times d_v}$, $\\alpha \\in \\mathbb{R}^{M \\times M}$, and $\\hat{Y} \\in \\mathbb{R}^{M \\times d_v}$.",
+        "correct": true
+      },
+      {
+        "text": "$\\alpha$ is the $M \\times M$ matrix of attention scores.",
+        "correct": true
+      },
+      {
+        "text": "$Q K^T$ has shape $\\mathbb{R}^{d_q \\times d_k}$.",
+        "correct": false
+      },
+      {
+        "text": "$\\hat{Y}$ has shape $\\mathbb{R}^{M \\times d_q}$, even when $d_v \\neq d_q$.",
+        "correct": false
+      }
+    ],
+    "explanation": "$QK^T$ gives one row per query and one column per key; $d_q=d_k$ is the dot-product dimension. Softmax normalizes each query row over keys. Both $A$ and $\\alpha$ have shape $M \\times M$, and $\\hat{Y}$ has shape $M \\times d_v$."
+  },
+  {
+    "id": "dnd-practice-att8",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "In self-attention, which operation directly produces an individual raw attention score before scaling and normalization?",
+    "options": [
+      {
+        "text": "The dot product $\\langle q_i,k_j \\rangle$ between query $i$ and key $j$.",
+        "correct": true
+      },
+      {
+        "text": "Element-wise subtraction $|q_i - v_j|$.",
+        "correct": false
+      },
+      {
+        "text": "2D convolution over $Q$ and $V$.",
+        "correct": false
+      },
+      {
+        "text": "Dot product $\\langle q_i, v_j \\rangle$ between Query $i$ and Value $j$.",
+        "correct": false
+      }
+    ],
+    "explanation": "The raw compatibility score is $\\langle q_i,k_j \\rangle$. It is then scaled by $1/\\sqrt{d_q}$ and normalized with softmax over keys."
+  },
+  {
+    "id": "dnd-practice-att9",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "How does the number of attention scores scale in a self-attention layer when we change the sequence length $N$?",
+    "options": [
+      {
+        "text": "Quadratically: $O(N^2)$ (doubling $N$ quadruples the number of attention scores).",
+        "correct": true
+      },
+      {
+        "text": "Linearly: $O(N)$.",
+        "correct": false
+      },
+      {
+        "text": "Constantly: $O(1)$.",
+        "correct": false
+      },
+      {
+        "text": "Logarithmically: $O(\\log N)$.",
+        "correct": false
+      }
+    ],
+    "explanation": "Because every token attends to every token, an $N$-element sequence produces $N^2$ attention scores (doubling $N$ gives $4\\times$ scores)."
+  },
+  {
+    "id": "dnd-practice-att10",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "How does the amount of computations needed for inference in a self-attention layer scale when we change the sequence length $N$?",
+    "options": [
+      {
+        "text": "Quadratically with $N$ ($O(N^2)$), due to computing the $N \\times N$ score matrix $Q K^T$ and multiplying $\\alpha V$.",
+        "correct": true
+      },
+      {
+        "text": "Linearly with $N$ ($O(N)$).",
+        "correct": false
+      },
+      {
+        "text": "Logarithmically with $N$ ($O(\\log N)$).",
+        "correct": false
+      },
+      {
+        "text": "Computation is independent of $N$ because $W_q, W_k, W_v$ have fixed shapes.",
+        "correct": false
+      }
+    ],
+    "explanation": "Even though $W_q, W_k, W_v$ have fixed size, computing all pairwise dot products $Q K^T$ and weighted sums $\\alpha V$ scales quadratically $O(N^2)$ with $N$."
+  },
+  {
+    "id": "dnd-practice-att11",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What are the disadvantages of attention-based networks compared to RNNs?",
+    "options": [
+      {
+        "text": "Dense self-attention performs $O(N^2)$ pairwise score computations. Materializing all those scores uses $O(N^2)$ memory.",
+        "correct": true
+      },
+      {
+        "text": "Unmasked self-attention needs a positional signal to distinguish token orders.",
+        "correct": true
+      },
+      {
+        "text": "Attention networks cannot be parallelized across tokens during training.",
+        "correct": false
+      },
+      {
+        "text": "Attention networks suffer from worse vanishing gradients over long inputs than Vanilla RNNs.",
+        "correct": false
+      }
+    ],
+    "explanation": "Attention's drawbacks vs. RNNs are quadratic $O(N^2)$ scaling in sequence length and lack of built-in order awareness without positional encodings."
+  },
+  {
+    "id": "dnd-practice-nlp1",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "How does a character-based language representation work, how are characters encoded, and what loss function is used when predicting characters?",
+    "options": [
+      {
+        "text": "Text is split into individual characters, usually encoded as one-hot vectors of alphabet size (~$26+$).",
+        "correct": true
+      },
+      {
+        "text": "When predicting characters, we use Softmax output + Cross-Entropy loss.",
+        "correct": true
+      },
+      {
+        "text": "Characters are encoded as continuous $300$-D Word2Vec vectors trained with MSE.",
+        "correct": false
+      },
+      {
+        "text": "Each character is represented as a single scalar ASCII value trained with MSE.",
+        "correct": false
+      }
+    ],
+    "explanation": "Character-level representation encodes each character as a one-hot vector over the alphabet and uses Softmax + Cross-Entropy for prediction."
+  },
+  {
+    "id": "dnd-practice-nlp2",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "How does a word-based language representation work, how are words encoded, and what loss function is used when predicting words?",
+    "options": [
+      {
+        "text": "Every word in the dictionary is a separate category, encoded as a one-hot vector of vocabulary size $|V|$.",
+        "correct": true
+      },
+      {
+        "text": "When predicting words over the vocabulary, we use Softmax output + Cross-Entropy loss.",
+        "correct": true
+      },
+      {
+        "text": "Every word is encoded as a scalar integer and predicted using MSE.",
+        "correct": false
+      },
+      {
+        "text": "Out-of-vocabulary words are automatically decomposed into characters.",
+        "correct": false
+      },
+      {
+        "text": "Word-based one-hot vectors encode semantic similarity directly via Euclidean distance.",
+        "correct": false
+      }
+    ],
+    "explanation": "Naive word-based representation uses one-hot vectors of size $|V|$ and predicts words via multi-class classification (Softmax + Cross-Entropy)."
+  },
+  {
+    "id": "dnd-practice-nlp3",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What are the disadvantages of character-based language representation regarding machine learning applications?",
+    "options": [
+      {
+        "text": "Individual characters carry no inherent semantic meaning.",
+        "correct": true
+      },
+      {
+        "text": "It produces very long sequences, making sequence modeling harder and slower.",
+        "correct": true
+      },
+      {
+        "text": "It creates an impossibly huge vocabulary of millions of tokens.",
+        "correct": false
+      },
+      {
+        "text": "It cannot represent rare or previously unseen words.",
+        "correct": false
+      }
+    ],
+    "explanation": "Character-level has a tiny vocabulary and handles any word, but characters lack semantic meaning and result in very long sequences."
+  },
+  {
+    "id": "dnd-practice-nlp4",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What are the disadvantages of word-based (one-hot) language representation regarding machine learning applications?",
+    "options": [
+      {
+        "text": "Each word is an independent category, revealing nothing about semantic similarity between words.",
+        "correct": true
+      },
+      {
+        "text": "Cannot process unseen / out-of-vocabulary words not present in training data.",
+        "correct": true
+      },
+      {
+        "text": "Huge input vectors lead to massive parameter matrices and overfitting unless given huge training data.",
+        "correct": true
+      },
+      {
+        "text": "Sequences are much longer than character-based sequences.",
+        "correct": false
+      },
+      {
+        "text": "One-hot vectors are too small (under $30$ dimensions) to distinguish common words.",
+        "correct": false
+      }
+    ],
+    "explanation": "Word-level one-hot suffers from no semantic similarity, OOV failures, and huge input/parameter dimensions (though sequences are shorter than character-level)."
+  },
+  {
+    "id": "dnd-practice-nlp5",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What is stemming / lemmatization, and when is it used in natural language processing?",
+    "options": [
+      {
+        "text": "Mapping all inflected forms of a word to the same base token (e.g., 'turned' $\\to$ 'turn').",
+        "correct": true
+      },
+      {
+        "text": "Used to avoid huge vocabularies, especially in agglutinative languages like Hungarian.",
+        "correct": true
+      },
+      {
+        "text": "Its drawback is that it drops too much information when exact meaning/inflection is needed.",
+        "correct": true
+      },
+      {
+        "text": "It is a neural network layer that generates BPE merges.",
+        "correct": false
+      },
+      {
+        "text": "It increases vocabulary size by creating a separate token for every suffix.",
+        "correct": false
+      }
+    ],
+    "explanation": "Stemming/lemmatization collapses inflected forms to shrink vocabulary size (helpful in agglutinative languages like Hungarian), at the cost of losing exact inflectional meaning."
+  },
+  {
+    "id": "dnd-practice-nlp6",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What are the advantages and disadvantages of subword-based tokenization (e.g., BPE) compared to word-based tokenization?",
+    "options": [
+      {
+        "text": "Advantage: does not drop any information.",
+        "correct": true
+      },
+      {
+        "text": "Advantage: unique/unseen words can still be represented.",
+        "correct": true
+      },
+      {
+        "text": "Advantage: common words, stems, and suffix components automatically get their own tokens.",
+        "correct": true
+      },
+      {
+        "text": "Disadvantage: splits are not always linguistically perfect.",
+        "correct": true
+      },
+      {
+        "text": "Disadvantage: Word2Vec does not work very well on subword tokens.",
+        "correct": true
+      },
+      {
+        "text": "Disadvantage: it cannot represent rare words at all.",
+        "correct": false
+      }
+    ],
+    "explanation": "BPE preserves all text and handles rare words via subwords/characters while keeping sequences shorter than character-level, though splits aren't always linguistically clean and Word2Vec struggles on subwords."
+  },
+  {
+    "id": "dnd-practice-nlp7",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What is the algorithm of the learned BPE procedure from the lecture slides, and how is the vocabulary created?",
+    "options": [
+      {
+        "text": "Initialize the vocabulary with individual characters/symbols from the corpus.",
+        "correct": true
+      },
+      {
+        "text": "Repeatedly find the most frequently occurring consecutive pair of tokens, merge them into a new token, and add it to the vocabulary.",
+        "correct": true
+      },
+      {
+        "text": "Stop when the vocabulary reaches a chosen target size (e.g., $10\\text{K}$ or $50\\text{K}$).",
+        "correct": true
+      },
+      {
+        "text": "Merge the least frequent pair of tokens first.",
+        "correct": false
+      },
+      {
+        "text": "Initialize the vocabulary with every unique full word in the corpus and split them randomly.",
+        "correct": false
+      }
+    ],
+    "explanation": "BPE starts with characters and iteratively merges the most frequent adjacent token pair until reaching the target vocabulary size."
+  },
+  {
+    "id": "dnd-practice-nlp8",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "Why is subword tokenization considered a compromise between character-level and word-level tokenization?",
+    "options": [
+      {
+        "text": "It keeps shorter sequences and meaningful units from word-level (common words/stems get single tokens).",
+        "correct": true
+      },
+      {
+        "text": "Subword tokenization can represent unseen words using known smaller units, provided their underlying characters or bytes are covered.",
+        "correct": true
+      },
+      {
+        "text": "It avoids both character-level's overly long sequences and word-level's OOV / huge-dictionary problems.",
+        "correct": true
+      },
+      {
+        "text": "It combines one-hot encoding with stemming so all suffixes are deleted.",
+        "correct": false
+      },
+      {
+        "text": "It requires an infinite vocabulary size to work on new text.",
+        "correct": false
+      }
+    ],
+    "explanation": "Subword tokenization bridges character-level (no OOV, small vocab) and word-level (short sequences, meaningful tokens) without dropping text."
+  },
+  {
+    "id": "dnd-practice-nlp9",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What is a word embedding, and what are its advantages over naive (one-hot) representations?",
+    "options": [
+      {
+        "text": "A word embedding is a dense, typically lower-dimensional vector for a word. Word2Vec learns these vectors from context co-occurrence.",
+        "correct": true
+      },
+      {
+        "text": "Replacing large one-hot vectors with pretrained embeddings can reduce downstream parameter counts and the amount of labeled data needed.",
+        "correct": true
+      },
+      {
+        "text": "Related words can have similar vectors. This can help on words unseen in the labeled downstream data if they have pretrained embeddings.",
+        "correct": true
+      },
+      {
+        "text": "Word embeddings require manual labeling of every word's part of speech.",
+        "correct": false
+      },
+      {
+        "text": "Every word embedding vector is sparse and orthogonal to all other words.",
+        "correct": false
+      }
+    ],
+    "explanation": "Word2Vec learns dense vectors from unlabeled text. A downstream model can use them to identify similarities between words, including words that occur only in the pretraining vocabulary."
+  },
+  {
+    "id": "dnd-practice-nlp10",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What is the objective of a single training step in a Word2Vec model, and how are input and output selected from training text?",
+    "options": [
+      {
+        "text": "Input: one-hot vector of the current word $x_t$; Output (target): one-hot vector of a nearby context word (e.g., $x_{t-1}$ or $x_{t+1}$).",
+        "correct": true
+      },
+      {
+        "text": "The objective is to increase the model’s softmax probability for the observed context word.",
+        "correct": true
+      },
+      {
+        "text": "Input and output are selected from human-annotated sentiment labels.",
+        "correct": false
+      },
+      {
+        "text": "Objective: minimize the cosine similarity between adjacent words in a sentence.",
+        "correct": false
+      }
+    ],
+    "explanation": "Word2Vec trains unsupervised on (word, nearby context word) pairs, maximizing the predicted probability of true context words."
+  },
+  {
+    "id": "dnd-practice-nlp11",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "In the Word2Vec training formula $\\hat{y} = \\text{softmax}(U (W x))$ (vocab size $n$, embedding dim $k$), which symbols are inputs/outputs/parameters and what are their shapes?",
+    "options": [
+      {
+        "text": "$x \\in \\mathbb{R}^n$ (input one-hot) and $\\hat{y} \\in \\mathbb{R}^n$ (output probability distribution over vocabulary).",
+        "correct": true
+      },
+      {
+        "text": "$W \\in \\mathbb{R}^{k \\times n}$ (columns = word vectors) and $U \\in \\mathbb{R}^{n \\times k}$ (rows = context vectors) are the learned parameter matrices.",
+        "correct": true
+      },
+      {
+        "text": "$h = W x \\in \\mathbb{R}^k$ is the selected embedding vector.",
+        "correct": true
+      },
+      {
+        "text": "$W$ has shape $\\mathbb{R}^{n \\times k}$ and $U$ has shape $\\mathbb{R}^{k \\times n}$.",
+        "correct": false
+      },
+      {
+        "text": "The product $U(Wx)$ lies in $\\mathbb{R}^k$.",
+        "correct": false
+      }
+    ],
+    "explanation": "$x \\in \\mathbb{R}^n$, $W \\in \\mathbb{R}^{k \\times n} \\implies h = Wx \\in \\mathbb{R}^k$, $U \\in \\mathbb{R}^{n \\times k} \\implies U(Wx) \\in \\mathbb{R}^n \\implies \\hat{y} \\in \\mathbb{R}^n$."
+  },
+  {
+    "id": "dnd-practice-nlp12",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "How can a pre-trained Word2Vec model be used with a neural network, and how are predicted words decoded?",
+    "options": [
+      {
+        "text": "Input: replace one-hot word vectors with their pre-trained Word2Vec embedding vectors (columns of $W$).",
+        "correct": true
+      },
+      {
+        "text": "If the NN predicts continuous Word2Vec vectors as outputs, decode each predicted vector by finding the closest matching column in $W$.",
+        "correct": true
+      },
+      {
+        "text": "Decoding is done by applying BPE merges to the output vector.",
+        "correct": false
+      },
+      {
+        "text": "Because the NN receives pre-trained embeddings, it can only ever output words seen in the small labeled downstream dataset.",
+        "correct": false
+      }
+    ],
+    "explanation": "Feed pre-trained embedding vectors as input; if predicting embedding vectors, decode via nearest-neighbor search over columns of $W$ (which also supports words from Word2Vec's wider vocab)."
+  },
+  {
+    "id": "dnd-practice-nlp13",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "When a neural network is trained on a language-based task using a sequence of word embedding vectors as the representation for the output, is it trained for regression or classification?",
+    "options": [
+      {
+        "text": "Regression (predicting continuous embedding vectors, e.g., with MSE loss, then decoding to the closest word in $W$).",
+        "correct": true
+      },
+      {
+        "text": "Classification (predicting discrete one-hot classes over the vocabulary).",
+        "correct": false
+      },
+      {
+        "text": "By contrast, predicting next-token probabilities over a vocabulary with Softmax + Cross-Entropy (as in Transformers) is classification.",
+        "correct": true
+      },
+      {
+        "text": "Unsupervised clustering.",
+        "correct": false
+      }
+    ],
+    "explanation": "Predicting continuous embedding vectors directly is a regression task (whereas predicting token probability distributions with Softmax + CE is classification)."
+  },
+  {
+    "id": "dnd-practice-tr1",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What unsupervised learning tasks are used to train classic Transformer models, and what are their inputs and outputs?",
+    "options": [
+      {
+        "text": "Decoder-only (GPT): Next-token prediction ($N \\to N$ classification), taking tokens $(t-N)\\dots(t-1)$ as input and predicting $(t-N+1)\\dots t$.",
+        "correct": true
+      },
+      {
+        "text": "Encoder-only (BERT) Task A: Masked Language Modeling / text denoising — input has masked tokens, output restores the original tokens.",
+        "correct": true
+      },
+      {
+        "text": "Encoder-only (BERT) Task B: Next Sentence Prediction — input is two sequences, output is binary $\\{\\text{IsNext}, \\text{NotNext}\\}$.",
+        "correct": true
+      },
+      {
+        "text": "BERT uses next-token prediction with causal masking.",
+        "correct": false
+      },
+      {
+        "text": "GPT uses bidirectional Masked Language Modeling without causal masking.",
+        "correct": false
+      },
+      {
+        "text": "Both GPT and BERT train on unlabeled text by turning sequences into supervised-style prediction targets.",
+        "correct": true
+      }
+    ],
+    "explanation": "GPT uses causal next-token prediction; BERT uses bidirectional Masked Language Modeling (MLM) and Next Sentence Prediction (NSP)."
+  },
+  {
+    "id": "dnd-practice-tr2",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "Why is causal masking needed in a decoder-only classic Transformer model?",
+    "options": [
+      {
+        "text": "Without masking, self-attention connects every input and output position, letting position $k$ directly see target token $k+1$ in the input (future-token leakage).",
+        "correct": true
+      },
+      {
+        "text": "Causal masking sets upper-triangular entries of raw score matrix $A$ to $-\\infty$ before Softmax so attention weights to future tokens become $0$.",
+        "correct": true
+      },
+      {
+        "text": "Causal masking sets future scores in $A$ to $0$ before Softmax, which zeroes out future attention.",
+        "correct": false
+      },
+      {
+        "text": "Without masking, only the very last token position would face a non-trivial prediction task.",
+        "correct": true
+      }
+    ],
+    "explanation": "Setting $A_{i,j} = -\\infty$ (not $0$, since $\\exp(0)=1$) forces Softmax weights to future tokens to $0$, preventing trivial copying of future tokens."
+  },
+  {
+    "id": "dnd-practice-tr3",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "Why is a forward-only RNN naturally protected from future-token leakage during next-token prediction, while decoder-only Transformers use causal masking?",
+    "options": [
+      {
+        "text": "RNNs process tokens strictly sequentially ($h_t$ depends only on $x_1 \\dots x_t$), so future tokens $x_{t+1} \\dots x_N$ cannot influence $h_t$.",
+        "correct": true
+      },
+      {
+        "text": "Without a causal mask, a Transformer’s training-time self-attention can read later input positions.",
+        "correct": true
+      },
+      {
+        "text": "RNNs automatically apply $-\\infty$ masking inside the $\\tanh$ activation.",
+        "correct": false
+      },
+      {
+        "text": "Transformers process tokens strictly sequentially one by one during training, just like RNNs.",
+        "correct": false
+      }
+    ],
+    "explanation": "RNNs are inherently sequential/causal by recurrence, whereas parallel self-attention sees all tokens simultaneously unless causally masked."
+  },
+  {
+    "id": "dnd-practice-tr4",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What is the difference between self-attention and cross-attention?",
+    "options": [
+      {
+        "text": "In self-attention, $Q, K$, and $V$ are all projected from the same sequence $H$.",
+        "correct": true
+      },
+      {
+        "text": "In cross-attention, $Q$ comes from one sequence while $K$ and $V$ come from a different sequence (in Encoder-Decoder Transformers, Decoder provides $Q$ and Encoder provides $K, V$).",
+        "correct": true
+      },
+      {
+        "text": "In Encoder-Decoder cross-attention, the Encoder provides $Q$ and the Decoder provides $K$ and $V$.",
+        "correct": false
+      },
+      {
+        "text": "Cross-attention links generated target context with source-sequence representations.",
+        "correct": true
+      }
+    ],
+    "explanation": "Self-attention operates within one sequence ($Q,K,V$ from $H$); cross-attention links two sequences (Decoder provides $Q$, Encoder provides $K,V$)."
+  },
+  {
+    "id": "dnd-practice-tr5",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What is the role of positional encodings in a Transformer network, and what would happen if we dropped this component?",
+    "options": [
+      {
+        "text": "Positional encodings give token representations a position signal, for example through sine and cosine curves at multiple frequencies.",
+        "correct": true
+      },
+      {
+        "text": "Unmasked self-attention without any positional signal is permutation-equivariant. Reordering the inputs reorders the outputs in the same way.",
+        "correct": true
+      },
+      {
+        "text": "If dropped, the Transformer automatically falls back to recurrent processing.",
+        "correct": false
+      },
+      {
+        "text": "With sinusoidal encodings, a fixed position offset corresponds to a linear transformation of the sine/cosine pairs.",
+        "correct": true
+      }
+    ],
+    "explanation": "Unmasked self-attention without positional information changes only the order of its outputs when its inputs are permuted. Positional encodings give the model position information. A causal mask also creates an order-dependent visibility pattern in decoder-only models."
+  },
+  {
+    "id": "dnd-practice-ul1",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What are the unsupervised learning tasks learned during Lecture 12?",
+    "options": [
+      {
+        "text": "Clustering",
+        "correct": true
+      },
+      {
+        "text": "Compression / dimensionality reduction",
+        "correct": true
+      },
+      {
+        "text": "Noise removal / denoising",
+        "correct": true
+      },
+      {
+        "text": "Sample generation",
+        "correct": true
+      },
+      {
+        "text": "Supervised binary classification with cross-entropy",
+        "correct": false
+      },
+      {
+        "text": "Regression on labeled medical tabular targets",
+        "correct": false
+      }
+    ],
+    "explanation": "Lecture 12 covers 4 unsupervised tasks: clustering, compression/dimensionality reduction, denoising, and sample generation."
+  },
+  {
+    "id": "dnd-practice-ul2",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What is clustering, and what is an inherent problem of clustering?",
+    "options": [
+      {
+        "text": "Clustering groups unlabeled data points so similar points (e.g., by Euclidean distance) receive the same label; however, without true labels it is not a well-defined task.",
+        "correct": true
+      },
+      {
+        "text": "Clustering always produces a single unique mathematical solution regardless of algorithm.",
+        "correct": false
+      },
+      {
+        "text": "Clustering uses MSE against ground-truth labels to define optimal groups.",
+        "correct": false
+      },
+      {
+        "text": "Clustering is mathematically better-defined than compression because Euclidean distance is unique.",
+        "correct": false
+      }
+    ],
+    "explanation": "Clustering groups similar unlabeled points, but without ground-truth labels it is inherently ill-defined and algorithm-dependent."
+  },
+  {
+    "id": "dnd-practice-ul3",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What is the aim of the unsupervised learning task of compression / dimensionality reduction?",
+    "options": [
+      {
+        "text": "Represent multivariate data using fewer variables (constraint) while achieving the smallest possible reconstruction error (objective).",
+        "correct": true
+      },
+      {
+        "text": "Unlike clustering, it is a well-defined optimization task.",
+        "correct": true
+      },
+      {
+        "text": "To increase the number of dimensions of each sample.",
+        "correct": false
+      },
+      {
+        "text": "A trained compressor works well even on completely unrelated domains outside its training data distribution.",
+        "correct": false
+      }
+    ],
+    "explanation": "Compression is a well-defined task seeking fewer variables with minimal reconstruction error, and works well only on data similar to the training domain."
+  },
+  {
+    "id": "dnd-practice-ul4",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What is an autoencoder, and how is it related to neural networks?",
+    "options": [
+      {
+        "text": "A neural network architecture attempting to learn an identity mapping (or a slightly distorted version of it).",
+        "correct": true
+      },
+      {
+        "text": "Composed of an Encoder and a Decoder; in a linear undercomplete AE: $h(x) = W_{\\text{dec}}(W_{\\text{enc}} x + b_{\\text{enc}}) + b_{\\text{dec}}$.",
+        "correct": true
+      },
+      {
+        "text": "Trained with standard backpropagation and reconstruction loss (e.g., MSE) just like other neural networks.",
+        "correct": true
+      },
+      {
+        "text": "An autoencoder is a non-neural clustering algorithm like k-means.",
+        "correct": false
+      }
+    ],
+    "explanation": "An autoencoder is a neural network (Encoder + Decoder, linear or non-linear) trained to reconstruct its input (or a clean version of it)."
+  },
+  {
+    "id": "dnd-practice-ul5",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "When applying an autoencoder for compression, how do we prevent the network from learning the identity mapping in a trivial way?",
+    "options": [
+      {
+        "text": "By constraining the bottleneck hidden layer to have smaller dimension $k < n$ (undercomplete autoencoder).",
+        "correct": true
+      },
+      {
+        "text": "In the linear case, $k<n$ implies $\\operatorname{rank}(W_{\\text{dec}}W_{\\text{enc}})\\leq k<n$, so the product cannot be the identity matrix.",
+        "correct": true
+      },
+      {
+        "text": "By setting the learning rate to $0$.",
+        "correct": false
+      },
+      {
+        "text": "By making the bottleneck hidden layer wider than the input ($k > n$) with no regularization.",
+        "correct": false
+      }
+    ],
+    "explanation": "The bottleneck restricts the code to fewer dimensions. For a linear encoder and decoder, the product of their matrices has rank at most the bottleneck width."
+  },
+  {
+    "id": "dnd-practice-ul6",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "When applying an autoencoder for compression, what are the true labels, and where does the compressed representation appear?",
+    "options": [
+      {
+        "text": "The true labels are the original input samples $x$ themselves.",
+        "correct": true
+      },
+      {
+        "text": "The compressed representation appears at the bottleneck hidden layer $z \\in \\mathbb{R}^k$ (between encoder and decoder).",
+        "correct": true
+      },
+      {
+        "text": "The compressed representation appears at the final output layer $\\hat{x} \\in \\mathbb{R}^n$.",
+        "correct": false
+      },
+      {
+        "text": "True labels must be manually annotated by humans before training.",
+        "correct": false
+      }
+    ],
+    "explanation": "Compression AE uses $x$ as its own target label, and the compressed code $z$ lives at the bottleneck hidden layer."
+  },
+  {
+    "id": "dnd-practice-ul7",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "When applying an autoencoder for compression (with MSE loss $J = \\frac{1}{n}\\|\\hat{x} - x\\|_2^2$), what does a loss value of zero mean regarding the reconstructed sample?",
+    "options": [
+      {
+        "text": "Perfect reconstruction ($\\hat{x} = x$).",
+        "correct": true
+      },
+      {
+        "text": "Zero MSE on one sample alone cannot establish that the model learned useful compression.",
+        "correct": true
+      },
+      {
+        "text": "$\\text{MSE} = 0$ means the encoder weights are all zero.",
+        "correct": false
+      },
+      {
+        "text": "$\\text{MSE} = 0$ in an unconstrained network proves it learned the best possible semantic compression.",
+        "correct": false
+      }
+    ],
+    "explanation": "Zero MSE means each reconstructed component matches the target for the sample. An unconstrained autoencoder can learn the identity mapping, but a zero error on one sample alone is insufficient to identify the mapping."
+  },
+  {
+    "id": "dnd-practice-ul8",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What is the aim of the unsupervised learning task of denoising?",
+    "options": [
+      {
+        "text": "To remove corruption/noise from a degraded sample and recover the original clean sample.",
+        "correct": true
+      },
+      {
+        "text": "The lecture presents related image-restoration tasks such as inpainting, colorization, and super-resolution.",
+        "correct": true
+      },
+      {
+        "text": "To add Gaussian noise to clean test images.",
+        "correct": false
+      },
+      {
+        "text": "Training uses the clean version as the target so that copying a corrupted input leaves a reconstruction error.",
+        "correct": true
+      }
+    ],
+    "explanation": "In denoising, the model learns to restore a clean sample from a degraded one. The lecture also shows related restoration tasks such as inpainting, colorization, and super-resolution."
+  },
+  {
+    "id": "dnd-practice-ul9",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "When applying an autoencoder for denoising, what are the inputs?",
+    "options": [
+      {
+        "text": "The degraded/corrupted samples $x'$ (e.g., noisy images, missing-patch inpainting, grayscale inputs for colorization, or low-res inputs).",
+        "correct": true
+      },
+      {
+        "text": "The original clean, noise-free samples $x$.",
+        "correct": false
+      },
+      {
+        "text": "Random Gaussian noise vectors only (without any underlying sample).",
+        "correct": false
+      },
+      {
+        "text": "Binary labels indicating whether each pixel is noisy.",
+        "correct": false
+      }
+    ],
+    "explanation": "A denoising autoencoder takes the degraded/corrupted sample $x'$ (noisy, masked, grayscale, or low-res) as input."
+  },
+  {
+    "id": "dnd-practice-ul10",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "When applying an autoencoder for denoising, what are the true labels?",
+    "options": [
+      {
+        "text": "The original, noise-free (clean) samples $x$.",
+        "correct": true
+      },
+      {
+        "text": "The corrupted samples $x'$.",
+        "correct": false
+      },
+      {
+        "text": "Binary labels $\\{\\text{noisy}, \\text{clean}\\}$.",
+        "correct": false
+      },
+      {
+        "text": "The noise mask alone without the clean image.",
+        "correct": false
+      }
+    ],
+    "explanation": "The denoising autoencoder is trained with MSE loss against the original clean sample $x$ (so $x$ is the true label)."
+  },
+  {
+    "id": "dnd-practice-ul11",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What is the aim of the unsupervised learning task of sample generation?",
+    "options": [
+      {
+        "text": "To learn the underlying data distribution in order to synthesize new, realistic samples similar to the training set.",
+        "correct": true
+      },
+      {
+        "text": "Modern examples like Stable Diffusion generate samples via iterative denoising.",
+        "correct": true
+      },
+      {
+        "text": "To assign discrete cluster IDs to existing test samples without generating anything new.",
+        "correct": false
+      },
+      {
+        "text": "To compress every sample down to $1$ scalar number.",
+        "correct": false
+      }
+    ],
+    "explanation": "Sample generation models the data distribution to synthesize new realistic examples (e.g., Stable Diffusion via iterative denoising)."
+  },
+  {
+    "id": "dnd-practice-ul12",
+    "bank": "dnd-practice",
+    "multiple": true,
+    "question": "What unsupervised learning tasks are used as pre-training tasks for large language models (LLMs)?",
+    "options": [
+      {
+        "text": "Next-token prediction (used by GPT / autoregressive decoder-only LLMs).",
+        "correct": true
+      },
+      {
+        "text": "Denoising on text / Masked Language Modeling (used by BERT).",
+        "correct": true
+      },
+      {
+        "text": "Pretraining learns from targets derived automatically from text. Models can later be fine-tuned on a downstream task.",
+        "correct": true
+      },
+      {
+        "text": "Next Sentence Prediction (used as an additional pre-training task in BERT).",
+        "correct": true
+      },
+      {
+        "text": "$k$-means clustering on raw pixel values.",
+        "correct": false
+      },
+      {
+        "text": "Supervised image classification on ImageNet.",
+        "correct": false
+      }
+    ],
+    "explanation": "GPT uses next-token prediction. Original BERT uses masked-token reconstruction and an auxiliary next-sentence prediction task. These objectives derive their training targets from text."
+  },
+  {
+    "id": "dnd-may12-p01-q01",
+    "bank": "dnd-may12",
+    "multiple": true,
+    "sourcePage": 1,
+    "sourceQuestion": 1,
+    "question": "Select exactly those statements that are true:",
+    "options": [
+      {
+        "text": "The sum of the elements of a (unnormalized) confusion matrix is equal to the number of elements predicted to be in the positive category.",
+        "correct": false
+      },
+      {
+        "text": "A confusion matrix is always a square matrix.",
+        "correct": true
+      },
+      {
+        "text": "A confusion matrix is suitable to describe binary classification models.",
+        "correct": true
+      },
+      {
+        "text": "A confusion matrix is suitable to describe multi-class classification models.",
+        "correct": true
+      },
+      {
+        "text": "None of the other statements are True.",
+        "correct": false
+      }
+    ],
+    "explanation": "A count confusion matrix is square and applies to binary and multiclass classification. Its total is the number of evaluated samples. The positive prediction column sums to the number predicted positive. See Lecture 7, pp. 30–32."
+  },
+  {
+    "id": "dnd-may12-p01-q02",
+    "bank": "dnd-may12",
+    "multiple": true,
+    "sourcePage": 1,
+    "sourceQuestion": 2,
+    "question": "We use the following formula to compute (normalized) attention score $\\alpha_{i,j}\\in\\mathbb{R}$ in a standard self-attention layer:\n\n$\\alpha_{i,j}=\\operatorname{softmax}_i\\!\\left(\\frac{\\langle q_i,k_j\\rangle}{\\sqrt{d_q}}\\right)$\n\nSelect exactly those statements that are true:",
+    "options": [
+      {
+        "text": "j iterates through the different sequences of the dataset, while i iterates through the elements of a sequence.",
+        "correct": false
+      },
+      {
+        "text": "$k_j$ is an element of the input sequence to the layer.",
+        "correct": false
+      },
+      {
+        "text": "$q_i$ is a learnable parameter of the layer.",
+        "correct": false
+      },
+      {
+        "text": "$q_i$ is a scalar.",
+        "correct": false
+      },
+      {
+        "text": "None of the other statements are True.",
+        "correct": true
+      }
+    ],
+    "explanation": "Both $i$ and $j$ index positions within a sequence. $q_i$ and $k_j$ are projected vectors computed from input elements, and the projection matrices are learned. The displayed softmax subscript follows the exam. Standard attention normalizes over keys $j$ for each fixed query $i$. See Lecture 10, pp. 70–77."
+  },
+  {
+    "id": "dnd-may12-p01-q03",
+    "bank": "dnd-may12",
+    "multiple": true,
+    "sourcePage": 1,
+    "sourceQuestion": 3,
+    "question": "We train an autoencoder with two fully-connected layers for the task of denoising.\n\nSelect exactly those statements that are true:",
+    "options": [
+      {
+        "text": "The loss function is usually defined as the mean of the squared per-variable differences between the input and the output of the network.",
+        "correct": false
+      },
+      {
+        "text": "The number of input and output variables of the network should be equal.",
+        "correct": true
+      },
+      {
+        "text": "The denoised images are the outputs of the second layer.",
+        "correct": true
+      },
+      {
+        "text": "None of the other statements are True.",
+        "correct": false
+      }
+    ],
+    "explanation": "A denoising autoencoder takes a corrupted sample and reconstructs the corresponding clean sample in the second layer. The input and output have the same number of variables in this denoising example. MSE compares the output to the clean target. See Lecture 12, pp. 51–55."
+  },
+  {
+    "id": "dnd-may12-p01-q04",
+    "bank": "dnd-may12",
+    "multiple": true,
+    "sourcePage": 1,
+    "sourceQuestion": 4,
+    "question": "Select exactly those statements that are true:",
+    "options": [
+      {
+        "text": "Residual networks are a type of attention-based neural network models.",
+        "correct": false
+      },
+      {
+        "text": "Recurrent neural networks are suitable for learning sequence-based tasks.",
+        "correct": true
+      },
+      {
+        "text": "Convolutional neural networks are suitable for the processing of tabular datasets (e.g., the dataset of the Coding test).",
+        "correct": false
+      },
+      {
+        "text": "Attention-based models can be applied to image processing tasks.",
+        "correct": true
+      },
+      {
+        "text": "None of the other statements are True.",
+        "correct": false
+      }
+    ],
+    "explanation": "Recurrent networks process sequences, and visual attention can be used in image tasks such as captioning. Residual connections are skip connections. Standard image convolutions exploit local structure, which the course’s tabular coding-test example does not have. See Lectures 7, pp. 61–69, 8, pp. 80–89, and 10, pp. 42–47."
+  },
+  {
+    "id": "dnd-may12-p01-q05",
+    "bank": "dnd-may12",
+    "multiple": true,
+    "sourcePage": 1,
+    "sourceQuestion": 5,
+    "question": "Select exactly those statements that are true:",
+    "options": [
+      {
+        "text": "Word-level tokenization with stemming will usually drop more information from the text compared to Byte Pair Encoding.",
+        "correct": true
+      },
+      {
+        "text": "Byte Pair Encoding will usually represent a given text with a longer sequence of tokens compared to character-level text representation.",
+        "correct": false
+      },
+      {
+        "text": "In masked self-attention, the elements outside of the main diagonal of the normalized attention matrix have zero values.",
+        "correct": false
+      },
+      {
+        "text": "Masking in masked self-attention can be used to prevent the trivial prediction of such target tokens that also appear in the input sequence.",
+        "correct": true
+      },
+      {
+        "text": "None of the other statements are True.",
+        "correct": false
+      }
+    ],
+    "explanation": "Stemming can remove information that BPE retains, and BPE generally produces shorter sequences than character tokenization. A causal mask blocks later input positions to prevent copying a target token, while earlier positions can still receive nonzero weights. See Lecture 11, pp. 71–87 and 107–112."
+  },
+  {
+    "id": "dnd-may12-p01-q06",
+    "bank": "dnd-may12",
+    "multiple": true,
+    "sourcePage": 1,
+    "sourceQuestion": 6,
+    "question": "We apply a 2D convolutional layer with a single 5 × 5 filter on a single-channel input image of size 20 × 25. No padding is used, and the stride (step size) is 1.\n\nSelect exactly those statements that are true:",
+    "options": [
+      {
+        "text": "The layer has a total of (5 × 5 + 1) × 20 × 25 = 13000 learnable parameters.",
+        "correct": false
+      },
+      {
+        "text": "The output image is often called a heatmap.",
+        "correct": true
+      },
+      {
+        "text": "The resolution of the output image is 16 × 21.",
+        "correct": true
+      },
+      {
+        "text": "The output image will have 5 × 5 + 1 = 26 channels.",
+        "correct": false
+      },
+      {
+        "text": "None of the other statements are True.",
+        "correct": false
+      }
+    ],
+    "explanation": "The output is one heatmap of size (20 − 5 + 1) × (25 − 5 + 1) = 16 × 21. The filter uses the same 25 weights and one bias at every position. See Lecture 7, pp. 79 and 84–89."
+  },
+  {
+    "id": "dnd-may12-p01-q07",
+    "bank": "dnd-may12",
+    "multiple": true,
+    "sourcePage": 1,
+    "sourceQuestion": 7,
+    "question": "Select exactly those statements that are true:",
+    "options": [
+      {
+        "text": "A 2D Average pooling layer with a block size of 3 × 3 applied to an image of size 15 × 20 will have 3 × 3 × 15 × 20 = 2700 learnable parameters.",
+        "correct": false
+      },
+      {
+        "text": "A convolutional layer is translation (shift) equivariant.",
+        "correct": true
+      },
+      {
+        "text": "A 2D Average pooling layer with a block size of 3 × 3 applied to an image of size 15 × 20 will have 3 × 3 = 9 learnable parameters.",
+        "correct": false
+      },
+      {
+        "text": "Inside a convolutional neural network, activation functions can only be present in the fully-connected layers.",
+        "correct": false
+      },
+      {
+        "text": "None of the other statements are True.",
+        "correct": false
+      }
+    ],
+    "explanation": "In the lecture’s stride-1 case, shifting the input shifts the convolution output, apart from boundary effects. Standard average pooling has no learned parameters. Convolutional and fully connected layers can both use activation functions. See Lecture 7, pp. 88, 99–100 and 112–113."
+  },
+  {
+    "id": "dnd-may12-p02-q08",
+    "bank": "dnd-may12",
+    "multiple": true,
+    "sourcePage": 2,
+    "sourceQuestion": 8,
+    "question": "Consider the equations of a Vanilla Recurrent Neural Network:\n\n$h_t=\\sigma_h(W_h h_{t-1}+W_x x_t+b_h)$ and $\\hat{y}_t=\\sigma_y(W_y h_t+b_y)$\n\nSelect exactly those statements that are true:",
+    "options": [
+      {
+        "text": "$b_h$ is the hidden representation of the network that (ideally) stores information about the contents of previous input elements.",
+        "correct": false
+      },
+      {
+        "text": "$b_h$ and $h_t$ are vectors of the same length.",
+        "correct": true
+      },
+      {
+        "text": "$W_x$ must be a square matrix.",
+        "correct": false
+      },
+      {
+        "text": "$\\sigma_y$ is an activation function.",
+        "correct": true
+      },
+      {
+        "text": "None of the other statements are True.",
+        "correct": false
+      }
+    ],
+    "explanation": "$b_h$ has the same width as the hidden state $h_t$ so the addition is defined. $W_x$ can be rectangular if the input and hidden widths differ, and $\\sigma_y$ is the output activation. See Lecture 9, pp. 31–35."
+  },
+  {
+    "id": "dnd-may12-p02-q09",
+    "bank": "dnd-may12",
+    "multiple": true,
+    "sourcePage": 2,
+    "sourceQuestion": 9,
+    "question": "Select exactly those statements that are true:",
+    "options": [
+      {
+        "text": "A Seq2seq model is a recurrent neural network architecture that is specifically designed to solve M → N tasks.",
+        "correct": true
+      },
+      {
+        "text": "Following the categorization of sequence-based tasks on the lecture, text sentiment analysis is considered an N → N-type task.",
+        "correct": false
+      },
+      {
+        "text": "Following the categorization of sequence-based tasks on the lecture, machine translation is considered an M → N-type task.",
+        "correct": true
+      },
+      {
+        "text": "Following the categorization of sequence-based tasks on the lecture, image captioning is considered an N → 1-type task.",
+        "correct": false
+      },
+      {
+        "text": "None of the other statements are True.",
+        "correct": false
+      }
+    ],
+    "explanation": "A Seq2seq encoder–decoder allows different input and output lengths, as in machine translation ($M \\to N$). The lecture classifies sentiment analysis as $N \\to 1$ and image captioning as $1 \\to N$. See Lecture 9, pp. 22–26 and 74–78."
+  },
+  {
+    "id": "dnd-may12-p02-q10",
+    "bank": "dnd-may12",
+    "multiple": true,
+    "sourcePage": 2,
+    "sourceQuestion": 10,
+    "question": "Select exactly those statements that are true:",
+    "options": [
+      {
+        "text": "In residual networks, a residual block is a series of neural network layers where the input of the first layer is added to the output of the last layer.",
+        "correct": true
+      },
+      {
+        "text": "When applying batch normalization to the outputs of a neural network layer, a randomly selected portion of the output variables are set to zero.",
+        "correct": false
+      },
+      {
+        "text": "Generally, a neural network with fewer layers is less likely to suffer from the unstable gradients problem, than one with more layers.",
+        "correct": true
+      },
+      {
+        "text": "Generally, a neural network with no activation functions is more likely to suffer from the unstable gradients problem, than one with activation functions.",
+        "correct": false
+      },
+      {
+        "text": "None of the other statements are True.",
+        "correct": false
+      }
+    ],
+    "explanation": "A residual block adds its input to the residual-branch output. Longer gradient paths can compound unstable scaling. Randomly zeroing activations is dropout, and the effect of nonlinearities depends on their derivatives. See Lecture 8, pp. 51–89."
+  },
+  {
+    "id": "dnd-may12-p03-q01",
+    "bank": "dnd-may12",
+    "multiple": true,
+    "sourcePage": 3,
+    "sourceQuestion": 1,
+    "question": "Select exactly those statements that are true:",
+    "options": [
+      {
+        "text": "An LSTM is a recurrent neural network that is specifically designed to solve M → N tasks.",
+        "correct": false
+      },
+      {
+        "text": "Following the categorization of sequence-based tasks on the lecture, image captioning is considered a 1 → N-type task.",
+        "correct": true
+      },
+      {
+        "text": "Following the categorization of sequence-based tasks on the lecture, machine translation is considered an N → N-type task.",
+        "correct": false
+      },
+      {
+        "text": "Following the categorization of sequence-based tasks on the lecture, text sentiment analysis is considered an N → 1-type task.",
+        "correct": true
+      },
+      {
+        "text": "None of the other statements are True.",
+        "correct": false
+      }
+    ],
+    "explanation": "Image captioning maps one image to a token sequence ($1 \\to N$), and sentiment analysis maps a sequence to one result ($N \\to 1$). The lecture uses $M \\to N$ for translation, and LSTM cells can be used in several sequence architectures. See Lecture 9, pp. 22–26, 74–78 and 91–99."
+  },
+  {
+    "id": "dnd-may12-p03-q02",
+    "bank": "dnd-may12",
+    "multiple": true,
+    "sourcePage": 3,
+    "sourceQuestion": 2,
+    "question": "Consider the equations of a Vanilla Recurrent Neural Network:\n\n$h_t=\\sigma_h(W_h h_{t-1}+W_x x_t+b_h)$ and $\\hat{y}_t=\\sigma_y(W_y h_t+b_y)$\n\nSelect exactly those statements that are true:",
+    "options": [
+      {
+        "text": "$h_t$ is a learnable parameter (vector) of the network.",
+        "correct": false
+      },
+      {
+        "text": "$W_h$ must be a square matrix.",
+        "correct": true
+      },
+      {
+        "text": "$\\sigma_h$ is an activation function.",
+        "correct": true
+      },
+      {
+        "text": "$W_h$ is a learnable parameter (matrix) of the network.",
+        "correct": true
+      },
+      {
+        "text": "None of the other statements are True.",
+        "correct": false
+      }
+    ],
+    "explanation": "The trainable matrix $W_h$ maps the old hidden state to the same hidden width, so it is square. The hidden state $h_t$ is computed at each step, using the activation $\\sigma_h$. See Lecture 9, pp. 31–35."
+  },
+  {
+    "id": "dnd-may12-p03-q04",
+    "bank": "dnd-may12",
+    "multiple": true,
+    "sourcePage": 3,
+    "sourceQuestion": 4,
+    "question": "We apply a 2D convolutional layer with a single 5 × 5 filter on a single-channel input image of size 15 × 20. No padding is used, and the stride (step size) is 1.\n\nSelect exactly those statements that are true:",
+    "options": [
+      {
+        "text": "The layer has a total of (5 × 5 + 1) × 15 × 20 = 7800 learnable parameters.",
+        "correct": false
+      },
+      {
+        "text": "The layer has a total of 15 × 20 + 1 = 301 learnable parameters.",
+        "correct": false
+      },
+      {
+        "text": "The layer has a total of (5 × 5 + 1) × 11 × 16 = 4576 learnable parameters.",
+        "correct": false
+      },
+      {
+        "text": "The resolution of the output image is 10 × 15.",
+        "correct": false
+      },
+      {
+        "text": "None of the other statements are True.",
+        "correct": true
+      }
+    ],
+    "explanation": "The shared 5 × 5 filter and one bias give 26 parameters. At stride 1 without padding the output is (15 − 5 + 1) × (20 − 5 + 1) = 11 × 16. All four preceding statements are false. See Lecture 7, pp. 79 and 84–89."
+  },
+  {
+    "id": "dnd-may12-p03-q05",
+    "bank": "dnd-may12",
+    "multiple": true,
+    "sourcePage": 3,
+    "sourceQuestion": 5,
+    "question": "We use the following formula to compute (normalized) attention score $\\alpha_{i,j}\\in\\mathbb{R}$ in a standard self-attention layer:\n\n$\\alpha_{i,j}=\\operatorname{softmax}_i\\!\\left(\\frac{\\langle q_i,k_j\\rangle}{\\sqrt{d_q}}\\right)$\n\nSelect exactly those statements that are true:",
+    "options": [
+      {
+        "text": "i iterates through the different sequences of the dataset, while j iterates through the elements of a sequence.",
+        "correct": false
+      },
+      {
+        "text": "$k_j$ is a learnable parameter of the layer.",
+        "correct": false
+      },
+      {
+        "text": "$q_i$ is an element of the input sequence to the layer.",
+        "correct": false
+      },
+      {
+        "text": "$d_q$ is a scalar.",
+        "correct": true
+      },
+      {
+        "text": "None of the other statements are True.",
+        "correct": false
+      }
+    ],
+    "explanation": "The query width $d_q$ is a scalar. $i$ and $j$ index positions within a sequence, while $q_i$ and $k_j$ are projected vectors. The displayed softmax subscript follows the exam. Standard attention normalizes over keys $j$ for each fixed query $i$. See Lecture 10, pp. 70–77."
+  },
+  {
+    "id": "dnd-may12-p04-q07",
+    "bank": "dnd-may12",
+    "multiple": true,
+    "sourcePage": 4,
+    "sourceQuestion": 7,
+    "question": "Select exactly those statements that are true:",
+    "options": [
+      {
+        "text": "Word-level tokenization with stemming will usually keep more information from the text compared to Byte Pair Encoding.",
+        "correct": false
+      },
+      {
+        "text": "In masked self-attention where masking is used to prevent look-ahead, the main diagonal of the normalized attention matrix may have non-zero elements.",
+        "correct": true
+      },
+      {
+        "text": "Byte Pair Encoding will usually represent a given text with a longer sequence of tokens compared to word-level text representation.",
+        "correct": true
+      },
+      {
+        "text": "In masked self-attention we apply masking by randomly dropping a portion of the input sequence elements.",
+        "correct": false
+      },
+      {
+        "text": "None of the other statements are True.",
+        "correct": false
+      }
+    ],
+    "explanation": "Causal masking allows a position to attend to itself, so diagonal weights can be nonzero. BPE usually yields more tokens than whole-word tokenization and retains details that stemming can remove. The causal mask follows token positions. See Lecture 11, pp. 71–87 and 107–112."
+  },
+  {
+    "id": "dnd-may12-p04-q08",
+    "bank": "dnd-may12",
+    "multiple": true,
+    "sourcePage": 4,
+    "sourceQuestion": 8,
+    "question": "Select exactly those statements that are true:",
+    "options": [
+      {
+        "text": "A 2D Max pooling layer with a block size of 2 × 2 applied to an image of size 10 × 15 will have 2 × 2 = 4 learnable parameters.",
+        "correct": false
+      },
+      {
+        "text": "A 2D Max pooling layer with a block size of 2 × 2 applied to an image of size 10 × 15 will have 2 × 2 × 10 × 15 = 600 learnable parameters.",
+        "correct": false
+      },
+      {
+        "text": "A convolutional layer is translation (shift) invariant.",
+        "correct": false
+      },
+      {
+        "text": "We usually use activation functions in convolutional neural networks.",
+        "correct": true
+      },
+      {
+        "text": "None of the other statements are True.",
+        "correct": false
+      }
+    ],
+    "explanation": "Max pooling computes a maximum in each window and has no learned parameters. Convolutional networks usually include activation functions. A stride-1 convolution shifts its output with the input in the lecture’s example. See Lecture 7, pp. 88, 99–101 and 112–113."
+  },
+  {
+    "id": "dnd-may12-p04-q09",
+    "bank": "dnd-may12",
+    "multiple": true,
+    "sourcePage": 4,
+    "sourceQuestion": 9,
+    "question": "Select exactly those statements that are true:",
+    "options": [
+      {
+        "text": "Generally, applying activation functions after each layer reduces the effects of the unstable gradients problem.",
+        "correct": false
+      },
+      {
+        "text": "Generally, a neural network with more layers is more likely to suffer from the unstable gradients problem, than one with fewer layers.",
+        "correct": true
+      },
+      {
+        "text": "When applying batch normalization to the outputs of a neural network layer, each output variable is independently standardized, then scaled.",
+        "correct": true
+      },
+      {
+        "text": "In residual networks, a residual block is a series of neural network layers where the parameters of the layers are added to the outputs of the layers.",
+        "correct": false
+      },
+      {
+        "text": "None of the other statements are True.",
+        "correct": false
+      }
+    ],
+    "explanation": "A deeper chain can compound unstable gradients. Batch normalization standardizes each feature or channel and applies a learned scale and shift. The effect of an activation depends on its derivative, and an identity residual path adds activations. See Lecture 8, pp. 51–89."
+  },
+  {
+    "id": "dnd-may12-p04-q10",
+    "bank": "dnd-may12",
+    "multiple": true,
+    "sourcePage": 4,
+    "sourceQuestion": 10,
+    "question": "Select exactly those statements that are true:",
+    "options": [
+      {
+        "text": "A confusion matrix is suitable to describe regression models.",
+        "correct": false
+      },
+      {
+        "text": "The sum of the elements of a (unnormalized) confusion matrix is equal to the number of elements in the positive category.",
+        "correct": false
+      },
+      {
+        "text": "The sum of the elements of a (unnormalized) confusion matrix is equal to the number of elements classified correctly.",
+        "correct": false
+      },
+      {
+        "text": "The sum of the diagonal elements of a (unnormalized) confusion matrix divided by the sum of all elements in the matrix gives the accuracy metric.",
+        "correct": true
+      },
+      {
+        "text": "None of the other statements are True.",
+        "correct": false
+      }
+    ],
+    "explanation": "The diagonal counts correct classifications. All cells together count evaluated samples. Dividing the diagonal sum by the total gives accuracy. See Lecture 7, pp. 22–32."
+  },
+  {
+    "id": "dnd-may12-p05-q03",
+    "bank": "dnd-may12",
+    "multiple": true,
+    "sourcePage": 5,
+    "sourceQuestion": 3,
+    "question": "Select exactly those statements that are true:",
+    "options": [
+      {
+        "text": "An LSTM network is a type of recurrent neural network model.",
+        "correct": true
+      },
+      {
+        "text": "Attention-based models can be applied to sequence-based tasks.",
+        "correct": true
+      },
+      {
+        "text": "Residual networks are a type of recurrent neural network models.",
+        "correct": false
+      },
+      {
+        "text": "A Transformer network is a type of convolutional neural network model.",
+        "correct": false
+      },
+      {
+        "text": "None of the other statements are True.",
+        "correct": false
+      }
+    ],
+    "explanation": "An LSTM is a recurrent architecture, and attention can model sequences. Residual connections can appear in different architectures, and the classic Transformer is attention-based. See Lectures 8, pp. 80–89, 9, pp. 91–99, and 11, pp. 88–98."
+  },
+  {
+    "id": "dnd-may12-p12-q08",
+    "bank": "dnd-may12",
+    "multiple": true,
+    "sourcePage": 12,
+    "sourceQuestion": 8,
+    "question": "We train an undercomplete autoencoder with two fully-connected layers for the task of image compression.\n\nSelect exactly those statements that are true:",
+    "options": [
+      {
+        "text": "The compressed images are the outputs of the first layer.",
+        "correct": true
+      },
+      {
+        "text": "The loss function is usually defined as the squared sum of the compressed representation.",
+        "correct": false
+      },
+      {
+        "text": "The number of variables in the output of the first layer should be smaller than the number of input variables.",
+        "correct": true
+      },
+      {
+        "text": "None of the other statements are True.",
+        "correct": false
+      }
+    ],
+    "explanation": "The first layer is the encoder, so its output is the compressed representation. An undercomplete code has fewer variables than the input. The reconstruction loss compares the decoder output with the original input. See Lecture 12, pp. 31–42."
+  }
+]
