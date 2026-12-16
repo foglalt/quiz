@@ -28,8 +28,8 @@ const state = {
   drafts: new Map(),
 };
 
-const EXAM_SIZE = 15;
-const DND_QUESTION_POINTS = 1.5;
+const EXAM_SIZE = 10;
+const QUESTION_MAX_POINTS = 1;
 const pointFormat = new Intl.NumberFormat("hu-HU", { maximumFractionDigits: 2 });
 const topics = new Map([
   ["szamelm", { file: "questions.json", label: "Számelm" }],
@@ -48,7 +48,6 @@ const questionSources = {
 
 const isExam = () => isDnd && els.mode.value === "dnd-exam";
 const examInProgress = () => isExam() && state.answers.size === 0;
-const questionMaxPoints = isDnd ? DND_QUESTION_POINTS : 1;
 const isMultiSelect = (q) => isDnd || q.options.filter((option) => option.correct).length > 1;
 const formatPoints = (earned, maximum) =>
   `${pointFormat.format(earned)} / ${pointFormat.format(maximum)}`;
@@ -272,8 +271,8 @@ function gradeAnswer(q, selected = new Set()) {
 
   const mistakes = q.options.filter((opt, idx) => opt.correct !== selected.has(idx)).length;
   let points = 0;
-  if (mistakes === 0) points = questionMaxPoints;
-  else if (isDnd && mistakes === 1) points = questionMaxPoints / 2;
+  if (mistakes === 0) points = QUESTION_MAX_POINTS;
+  else if (isDnd && mistakes === 1) points = QUESTION_MAX_POINTS / 2;
   return { selected, points };
 }
 
@@ -299,11 +298,11 @@ function finishExam() {
 
 function feedbackMessage(q, answer) {
   const correctTexts = q.options.filter((o) => o.correct).map((o) => o.text);
-  const result = answer.points === questionMaxPoints
+  const result = answer.points === QUESTION_MAX_POINTS
     ? "Helyes válasz!"
     : `Helyes megoldás: ${correctTexts.join(" | ")}`;
   const base = isDnd
-    ? `${formatPoints(answer.points, questionMaxPoints)} pont\n${result}`
+    ? `${formatPoints(answer.points, QUESTION_MAX_POINTS)} pont\n${result}`
     : result;
   const explanation = typeof q.explanation === "string" ? q.explanation.trim() : "";
   if (!explanation) return base;
@@ -320,7 +319,7 @@ function updateStats() {
   } else {
     const points = Array.from(state.answers.values()).reduce((sum, answer) => sum + answer.points, 0);
     els.scoreLabel.textContent = isDnd ? "Pontszám" : "Helyes / összes";
-    els.score.textContent = formatPoints(points, total * questionMaxPoints);
+    els.score.textContent = formatPoints(points, total * QUESTION_MAX_POINTS);
   }
   els.position.textContent = `${total ? state.currentIndex + 1 : 0} / ${total}`;
   els.progress.style.width = `${total ? (answered / total) * 100 : 0}%`;
@@ -368,7 +367,7 @@ function restartWrong() {
   }
   const subset = state.deck.filter((q) => {
     const answer = state.answers.get(q.id);
-    return answer && answer.points < questionMaxPoints;
+    return answer && answer.points < QUESTION_MAX_POINTS;
   });
   if (!subset.length) {
     setFormattedHtml(
