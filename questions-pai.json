@@ -1,0 +1,3070 @@
+[
+  {
+    "id": "pai-ai-q01",
+    "bank": "pai-ai",
+    "sourcePage": 1,
+    "sourceQuestion": 1,
+    "question": "What did John McCarthy NOT do?",
+    "options": [
+      {
+        "text": "Lead the IBM team that developed Fortran.",
+        "correct": true
+      },
+      {
+        "text": "Pioneer computer time-sharing.",
+        "correct": false
+      },
+      {
+        "text": "Develop Lisp.",
+        "correct": false
+      },
+      {
+        "text": "Help organize the 1956 Dartmouth workshop.",
+        "correct": false
+      }
+    ],
+    "explanation": "John Backus led the team that developed Fortran at IBM. McCarthy helped launch the field of AI and made major contributions to programming languages and time-sharing."
+  },
+  {
+    "id": "pai-ai-q02",
+    "bank": "pai-ai",
+    "sourcePage": 1,
+    "sourceQuestion": 2,
+    "question": "Which statement is true about the Turing test and the Chinese room argument?",
+    "options": [
+      {
+        "text": "The Chinese room argument claims that a person in the room must become fluent in Chinese.",
+        "correct": false
+      },
+      {
+        "text": "The Turing test requires the machine to explain its internal reasoning.",
+        "correct": false
+      },
+      {
+        "text": "Both assess a machine by comparing the structure of its hardware with a human brain.",
+        "correct": false
+      },
+      {
+        "text": "The Chinese room argument challenges the idea that convincing language behavior proves understanding.",
+        "correct": true
+      }
+    ],
+    "explanation": "The Turing test uses conversation as behavioral evidence. Searle argues that following rules for symbols can produce appropriate replies without understanding their meaning."
+  },
+  {
+    "id": "pai-ai-q03",
+    "bank": "pai-ai",
+    "sourcePage": 1,
+    "sourceQuestion": 3,
+    "question": "Which task was NOT substantially improved by deep learning over earlier algorithms?",
+    "options": [
+      {
+        "text": "Finding exact shortest paths in a graph with nonnegative edge weights.",
+        "correct": true
+      },
+      {
+        "text": "Automatic speech recognition.",
+        "correct": false
+      },
+      {
+        "text": "Generating fluent natural-language text.",
+        "correct": false
+      },
+      {
+        "text": "Image classification in large collections of natural images.",
+        "correct": false
+      }
+    ],
+    "explanation": "Deep learning led to major empirical gains in vision, speech and text generation. Exact shortest paths already have efficient classical algorithms such as Dijkstra's algorithm."
+  },
+  {
+    "id": "pai-ai-q04",
+    "bank": "pai-ai",
+    "sourcePage": 1,
+    "sourceQuestion": 4,
+    "question": "Which is NOT a prerequisite for the large-scale deep learning described in the lecture?",
+    "options": [
+      {
+        "text": "Training data on which to learn the model's parameters.",
+        "correct": false
+      },
+      {
+        "text": "A method for adjusting model weights during training.",
+        "correct": false
+      },
+      {
+        "text": "A hand-written rule for every input pattern the system might encounter.",
+        "correct": true
+      },
+      {
+        "text": "Enough computing power to perform many training updates.",
+        "correct": false
+      }
+    ],
+    "explanation": "Deep learning fits model parameters from data. Large datasets and substantial computation helped drive its recent practical successes."
+  },
+  {
+    "id": "pai-ai-q05",
+    "bank": "pai-ai",
+    "sourcePage": 1,
+    "sourceQuestion": 5,
+    "question": "Which of these software advances did NOT come from John McCarthy's work or his MIT Lisp group?",
+    "options": [
+      {
+        "text": "Early interactive time-sharing work.",
+        "correct": false
+      },
+      {
+        "text": "Conditional expressions introduced for Lisp.",
+        "correct": false
+      },
+      {
+        "text": "Lisp's automatic garbage collection.",
+        "correct": false
+      },
+      {
+        "text": "The relational model for databases.",
+        "correct": true
+      }
+    ],
+    "explanation": "Edgar F. Codd developed the relational model at IBM. The other options refer to McCarthy's early programming and computing work."
+  },
+  {
+    "id": "pai-ai-q06",
+    "bank": "pai-ai",
+    "sourcePage": 1,
+    "sourceQuestion": 6,
+    "question": "Complete the sentence from the lecture: “Nobody supposes that the computational model of rainstorms in London …”",
+    "options": [
+      {
+        "text": "will make the next forecast more accurate.",
+        "correct": false
+      },
+      {
+        "text": "will need an umbrella.",
+        "correct": false
+      },
+      {
+        "text": "will have to use actual London rainfall data.",
+        "correct": false
+      },
+      {
+        "text": "will leave us all wet.",
+        "correct": true
+      }
+    ],
+    "explanation": "The analogy illustrates Searle's distinction between simulating a process and actually producing its effects."
+  },
+  {
+    "id": "pai-ai-q07",
+    "bank": "pai-ai",
+    "sourcePage": 1,
+    "sourceQuestion": 7,
+    "question": "Which theory treats the mind as a computational system, as described in the lecture?",
+    "options": [
+      {
+        "text": "Dualism.",
+        "correct": false
+      },
+      {
+        "text": "The symbolic grounding problem.",
+        "correct": false
+      },
+      {
+        "text": "Behaviorism.",
+        "correct": false
+      },
+      {
+        "text": "The computational theory of mind.",
+        "correct": true
+      }
+    ],
+    "explanation": "The computational theory of mind explains mental processes in terms of computation. The lecture presents the idea as minds functioning like computer programs."
+  },
+  {
+    "id": "pai-ai-q08",
+    "bank": "pai-ai",
+    "sourcePage": 1,
+    "sourceQuestion": 8,
+    "question": "Who was NOT present at the 1956 Dartmouth Summer Research Project on Artificial Intelligence?",
+    "options": [
+      {
+        "text": "Claude Shannon.",
+        "correct": false
+      },
+      {
+        "text": "Marvin Minsky.",
+        "correct": false
+      },
+      {
+        "text": "Alan Turing.",
+        "correct": true
+      },
+      {
+        "text": "John McCarthy.",
+        "correct": false
+      }
+    ],
+    "explanation": "McCarthy, Minsky and Shannon helped organize the workshop. Turing died in 1954."
+  },
+  {
+    "id": "pai-ai-q09",
+    "bank": "pai-ai",
+    "sourcePage": 1,
+    "sourceQuestion": 9,
+    "question": "What was the name of the world's first chatterbot, as presented in the lecture?",
+    "options": [
+      {
+        "text": "SHRDLU.",
+        "correct": false
+      },
+      {
+        "text": "ELIZA.",
+        "correct": true
+      },
+      {
+        "text": "PARRY.",
+        "correct": false
+      },
+      {
+        "text": "Logic Theorist.",
+        "correct": false
+      }
+    ],
+    "explanation": "Joseph Weizenbaum's ELIZA used pattern matching to simulate conversation. Its best-known script imitated the style of a psychotherapist."
+  },
+  {
+    "id": "pai-ai-q10",
+    "bank": "pai-ai",
+    "sourcePage": 1,
+    "sourceQuestion": 10,
+    "question": "Which problem was NOT identified in the Lighthill report?",
+    "options": [
+      {
+        "text": "Language systems struggling to scale beyond a restricted domain.",
+        "correct": false
+      },
+      {
+        "text": "Speech recognition working only with small vocabularies.",
+        "correct": false
+      },
+      {
+        "text": "Neural models generating realistic deepfake videos.",
+        "correct": true
+      },
+      {
+        "text": "Combinatorial growth as tasks become larger.",
+        "correct": false
+      }
+    ],
+    "explanation": "Lighthill highlighted combinatorial explosion and the narrow scope of demonstrations. Deepfake videos appeared decades later."
+  },
+  {
+    "id": "pai-ai-q11",
+    "bank": "pai-ai",
+    "sourcePage": 1,
+    "sourceQuestion": 11,
+    "question": "What is Moravec's paradox?",
+    "options": [
+      {
+        "text": "A better heuristic always costs more than the search it saves.",
+        "correct": false
+      },
+      {
+        "text": "Human experts consistently learn new games faster than children learn to move.",
+        "correct": false
+      },
+      {
+        "text": "Computers need more memory for deductive logic than for all sensory tasks.",
+        "correct": false
+      },
+      {
+        "text": "Tasks like playing checkers can be easier for machines than basic human perception and mobility.",
+        "correct": true
+      }
+    ],
+    "explanation": "Some abilities humans consider intellectually demanding are easy to formalize, while sensorimotor abilities that come naturally to young children are difficult to replicate."
+  },
+  {
+    "id": "pai-ai-q12",
+    "bank": "pai-ai",
+    "sourcePage": 1,
+    "sourceQuestion": 12,
+    "question": "Which significant contributor to deep learning did NOT share the 2018 ACM Turing Award for deep learning?",
+    "options": [
+      {
+        "text": "Yoshua Bengio.",
+        "correct": false
+      },
+      {
+        "text": "Geoffrey Hinton.",
+        "correct": false
+      },
+      {
+        "text": "Yann LeCun.",
+        "correct": false
+      },
+      {
+        "text": "Jürgen Schmidhuber.",
+        "correct": true
+      }
+    ],
+    "explanation": "The ACM awarded the 2018 prize jointly to Bengio, Hinton and LeCun."
+  },
+  {
+    "id": "pai-search-q01",
+    "bank": "pai-search",
+    "sourcePage": 1,
+    "sourceQuestion": 1,
+    "question": "Which of these is NOT a path-finding search algorithm?",
+    "options": [
+      {
+        "text": "The k-nearest neighbors classifier.",
+        "correct": true
+      },
+      {
+        "text": "Uniform-cost search.",
+        "correct": false
+      },
+      {
+        "text": "Depth-first search.",
+        "correct": false
+      },
+      {
+        "text": "Simulated annealing as presented in the search lecture.",
+        "correct": false
+      }
+    ],
+    "explanation": "The lecturer presents the first three as ways to explore a problem's representation graph. A k-nearest neighbors classifier predicts a label from similar training examples."
+  },
+  {
+    "id": "pai-search-q02",
+    "bank": "pai-search",
+    "sourcePage": 1,
+    "sourceQuestion": 2,
+    "question": "Which change cannot by itself reduce the complexity of a state space?",
+    "options": [
+      {
+        "text": "Enforcing a fixed order on interchangeable moves.",
+        "correct": false
+      },
+      {
+        "text": "Strengthening the invariant that valid states must satisfy.",
+        "correct": false
+      },
+      {
+        "text": "Restricting the operator preconditions to useful moves.",
+        "correct": false
+      },
+      {
+        "text": "Adding redundant copies of states while retaining every original transition.",
+        "correct": true
+      }
+    ],
+    "explanation": "The first three changes can remove states or prune redundant paths. Duplicating states while preserving all original transitions leaves all existing paths available."
+  },
+  {
+    "id": "pai-search-q03",
+    "bank": "pai-search",
+    "sourcePage": 1,
+    "sourceQuestion": 3,
+    "question": "Which quantity is NOT used in the lecture's description of what determines the number of paths from the start in a representation graph?",
+    "options": [
+      {
+        "text": "In-degree of the start node.",
+        "correct": true
+      },
+      {
+        "text": "The number of nodes and arcs.",
+        "correct": false
+      },
+      {
+        "text": "The branching factor, measured by outgoing arcs.",
+        "correct": false
+      },
+      {
+        "text": "The frequency and lengths of cycles.",
+        "correct": false
+      }
+    ],
+    "explanation": "Paths from the start are extended by following outgoing arcs. The lecture discusses graph size, outgoing branching and cycles as the relevant factors."
+  },
+  {
+    "id": "pai-search-q04",
+    "bank": "pai-search",
+    "sourcePage": 1,
+    "sourceQuestion": 4,
+    "question": "Which statement about a state-space graph is NOT true?",
+    "options": [
+      {
+        "text": "Every node is a goal node.",
+        "correct": true
+      },
+      {
+        "text": "Its directed edges represent the effects of applying operators.",
+        "correct": false
+      },
+      {
+        "text": "Its start node represents the initial state.",
+        "correct": false
+      },
+      {
+        "text": "Its nodes represent states.",
+        "correct": false
+      }
+    ],
+    "explanation": "Goal nodes represent states that satisfy the goal condition. The graph also includes intermediate and initial states."
+  },
+  {
+    "id": "pai-search-q05",
+    "bank": "pai-search",
+    "sourcePage": 1,
+    "sourceQuestion": 5,
+    "question": "In which standard model are candidate answers individual states rather than complete paths from the start?",
+    "options": [
+      {
+        "text": "Route finding, where the answer is a route from origin to destination.",
+        "correct": false
+      },
+      {
+        "text": "The n-queens problem, where the answer is a placement of the queens.",
+        "correct": true
+      },
+      {
+        "text": "Tower of Hanoi, where the answer is a sequence of legal moves.",
+        "correct": false
+      },
+      {
+        "text": "The 8-puzzle, where the answer is a sequence of tile moves.",
+        "correct": false
+      }
+    ],
+    "explanation": "A valid board arrangement solves n-queens. A path describes how the search reached that arrangement."
+  },
+  {
+    "id": "pai-search-q06",
+    "bank": "pai-search",
+    "sourcePage": 1,
+    "sourceQuestion": 6,
+    "question": "Which statement is NOT true of a delta-graph (δ-graph)?",
+    "options": [
+      {
+        "text": "Each node has finitely many outgoing edges.",
+        "correct": false
+      },
+      {
+        "text": "Edge costs are bounded below by the same positive constant δ.",
+        "correct": false
+      },
+      {
+        "text": "Each node must have finitely many incoming edges.",
+        "correct": true
+      },
+      {
+        "text": "The graph is allowed to have infinitely many nodes.",
+        "correct": false
+      }
+    ],
+    "explanation": "The finite branching condition applies to outgoing edges. The definition does not impose an in-degree bound."
+  },
+  {
+    "id": "pai-search-q07",
+    "bank": "pai-search",
+    "sourcePage": 1,
+    "sourceQuestion": 7,
+    "question": "Which algorithms use a tentative control strategy in the course's classification?",
+    "options": [
+      {
+        "text": "Breadth-first graph search.",
+        "correct": true
+      },
+      {
+        "text": "The evolutionary algorithm.",
+        "correct": false
+      },
+      {
+        "text": "Backtracking search.",
+        "correct": true
+      },
+      {
+        "text": "Hill climbing.",
+        "correct": false
+      }
+    ],
+    "explanation": "Backtracking can undo a choice. Graph search can return to other open nodes. The course treats local and evolutionary search decisions as irrevocable."
+  },
+  {
+    "id": "pai-search-q08",
+    "bank": "pai-search",
+    "sourcePage": 1,
+    "sourceQuestion": 8,
+    "question": "Which algorithms use an irrevocable control strategy in the course's classification?",
+    "options": [
+      {
+        "text": "Backtracking search.",
+        "correct": false
+      },
+      {
+        "text": "The evolutionary algorithm.",
+        "correct": true
+      },
+      {
+        "text": "Uniform-cost graph search.",
+        "correct": false
+      },
+      {
+        "text": "Tabu search.",
+        "correct": true
+      }
+    ],
+    "explanation": "Local and evolutionary search replace the current node or population. Their core strategy does not retain a frontier for revisiting earlier decisions."
+  },
+  {
+    "id": "pai-search-q09",
+    "bank": "pai-search",
+    "sourcePage": 1,
+    "sourceQuestion": 9,
+    "question": "Which of these is a general control strategy for local search?",
+    "options": [
+      {
+        "text": "Place the next queen only in the first empty row.",
+        "correct": false
+      },
+      {
+        "text": "For the sliding puzzle, rank moves by the number of misplaced tiles.",
+        "correct": false
+      },
+      {
+        "text": "Choose one or more relatively promising nodes from the neighborhood of the current node or nodes.",
+        "correct": true
+      },
+      {
+        "text": "Apply forward checking to the variables affected by the last assignment.",
+        "correct": false
+      }
+    ],
+    "explanation": "A general strategy is independent of the particular problem and its model. The first three rules use information about a particular domain or representation."
+  },
+  {
+    "id": "pai-search-q10",
+    "bank": "pai-search",
+    "sourcePage": 1,
+    "sourceQuestion": 10,
+    "question": "Can the hill climbing method from the lecture be viewed as a special case of the tabu search move rule?",
+    "options": [
+      {
+        "text": "Yes, by using a one-element tabu set containing the previous node.",
+        "correct": true
+      },
+      {
+        "text": "No, because tabu search always chooses the next node randomly.",
+        "correct": false
+      },
+      {
+        "text": "Yes, by forbidding every unvisited node.",
+        "correct": false
+      },
+      {
+        "text": "No, because hill climbing uses a frontier of all discovered nodes.",
+        "correct": false
+      }
+    ],
+    "explanation": "Both rules choose the best eligible successor. A one-element tabu set reproduces the lecture's rule against immediately returning to the previous node. Full tabu search also tracks the best node seen."
+  },
+  {
+    "id": "pai-search-q11",
+    "bank": "pai-search",
+    "sourcePage": 1,
+    "sourceQuestion": 11,
+    "question": "In how many places does the simulated annealing algorithm use randomness during each iteration?",
+    "options": [
+      {
+        "text": "Two, in choosing a candidate and in deciding whether to accept a worse candidate.",
+        "correct": true
+      },
+      {
+        "text": "None, because the cooling schedule fixes every choice.",
+        "correct": false
+      },
+      {
+        "text": "Three, including random changes to the cooling schedule.",
+        "correct": false
+      },
+      {
+        "text": "One, in choosing the next candidate only.",
+        "correct": false
+      }
+    ],
+    "explanation": "The algorithm samples a neighbor and, when the move is worse, makes a probabilistic acceptance decision."
+  },
+  {
+    "id": "pai-search-q12",
+    "bank": "pai-search",
+    "sourcePage": 1,
+    "sourceQuestion": 12,
+    "question": "Which of these is a drawback of tabu search?",
+    "options": [
+      {
+        "text": "It cannot avoid immediate reversals.",
+        "correct": false
+      },
+      {
+        "text": "It cannot remember the best state it has seen.",
+        "correct": false
+      },
+      {
+        "text": "The tabu-list size can be difficult to set without experimentation.",
+        "correct": true
+      },
+      {
+        "text": "It must store the entire representation graph.",
+        "correct": false
+      }
+    ],
+    "explanation": "The tabu-list length determines which short cycles are blocked. Its effectiveness depends on the search landscape and is often assessed empirically."
+  },
+  {
+    "id": "pai-search-q13",
+    "bank": "pai-search",
+    "sourcePage": 1,
+    "sourceQuestion": 13,
+    "question": "Which statement is FALSE for local search algorithms as a class?",
+    "options": [
+      {
+        "text": "They choose moves using a neighborhood of the current state or states.",
+        "correct": false
+      },
+      {
+        "text": "They typically keep much less search history than graph search.",
+        "correct": false
+      },
+      {
+        "text": "Their performance can depend on the quality of the evaluation heuristic.",
+        "correct": false
+      },
+      {
+        "text": "They are guaranteed to find a solution whenever one exists.",
+        "correct": true
+      }
+    ],
+    "explanation": "Local search can get stuck or miss a promising region. For example, a poor early choice may lead into a dead end."
+  },
+  {
+    "id": "pai-search-q14",
+    "bank": "pai-search",
+    "sourcePage": 1,
+    "sourceQuestion": 14,
+    "question": "Which is NOT a drawback of the hill climbing algorithm?",
+    "options": [
+      {
+        "text": "It can struggle around local optima or plateaus.",
+        "correct": false
+      },
+      {
+        "text": "A poor early choice can lead to a dead end.",
+        "correct": false
+      },
+      {
+        "text": "It is straightforward to implement.",
+        "correct": true
+      },
+      {
+        "text": "It may cycle if it remembers only the preceding node.",
+        "correct": false
+      }
+    ],
+    "explanation": "The lecture lists simple implementation as an advantage. The other options describe ways the search can get stuck or fail to make progress."
+  },
+  {
+    "id": "pai-search-q15",
+    "bank": "pai-search",
+    "sourcePage": 1,
+    "sourceQuestion": 15,
+    "question": "Which method does the lecture introduce to detect short cycles, rather than as one of its remedies for hill climbing reaching a dead end?",
+    "options": [
+      {
+        "text": "Local beam search.",
+        "correct": false
+      },
+      {
+        "text": "Simulated annealing.",
+        "correct": false
+      },
+      {
+        "text": "Random-restart search.",
+        "correct": false
+      },
+      {
+        "text": "Tabu search.",
+        "correct": true
+      }
+    ],
+    "explanation": "The slide groups beam search, restarts and simulated annealing under remedies for wrong choices leading to dead ends. It introduces tabu search under short-cycle detection."
+  },
+  {
+    "id": "pai-search-q16",
+    "bank": "pai-search",
+    "sourcePage": 1,
+    "sourceQuestion": 16,
+    "question": "What does the global workspace of backtracking search contain?",
+    "options": [
+      {
+        "text": "The entire representation graph and a copy of the current path.",
+        "correct": false
+      },
+      {
+        "text": "Every path previously explored and all of their outgoing edges.",
+        "correct": false
+      },
+      {
+        "text": "One path from the start to the current node and the untested outgoing edges of the nodes on that path.",
+        "correct": true
+      },
+      {
+        "text": "Only the last edge added to the current path.",
+        "correct": false
+      }
+    ],
+    "explanation": "The current path and its pending choices suffice to extend the path or undo its last step."
+  },
+  {
+    "id": "pai-search-q17",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 17,
+    "question": "What are the two search rules of backtracking search?",
+    "options": [
+      {
+        "text": "Append the cheapest complete path or remove the first edge of the current path.",
+        "correct": false
+      },
+      {
+        "text": "Reorder the whole search graph and delete every explored branch.",
+        "correct": false
+      },
+      {
+        "text": "Append an untested outgoing edge from the current node or remove the last edge of the current path.",
+        "correct": true
+      },
+      {
+        "text": "Expand all open nodes and then close the shallowest one.",
+        "correct": false
+      }
+    ],
+    "explanation": "Forward movement tests a new choice at the end of the current path. A backward step removes that choice."
+  },
+  {
+    "id": "pai-search-q18",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 18,
+    "question": "What is the general control strategy of backtracking search?",
+    "options": [
+      {
+        "text": "Return to the start as soon as any outgoing edge fails.",
+        "correct": false
+      },
+      {
+        "text": "Choose a backward step before considering any forward continuation.",
+        "correct": false
+      },
+      {
+        "text": "Backtrack as a last resort when the current path cannot or should not be extended.",
+        "correct": true
+      },
+      {
+        "text": "Expand every untested outgoing edge in the same step.",
+        "correct": false
+      }
+    ],
+    "explanation": "The search moves forward while it can. It backtracks at a dead end, after exhausting alternatives, or when a relevant cutoff applies."
+  },
+  {
+    "id": "pai-search-q19",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 19,
+    "question": "Which statement is NOT true about the basic BT1 algorithm?",
+    "options": [
+      {
+        "text": "It terminates and finds a solution if one exists in a finite acyclic graph.",
+        "correct": false
+      },
+      {
+        "text": "It backtracks when all outgoing edges at the current node have been tested.",
+        "correct": false
+      },
+      {
+        "text": "It detects cycles on its current path.",
+        "correct": true
+      },
+      {
+        "text": "It backtracks at a dead end.",
+        "correct": false
+      }
+    ],
+    "explanation": "BT1 tests dead ends and exhausted choices. Cycle and depth-limit checks are introduced in BT2."
+  },
+  {
+    "id": "pai-search-q20",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 20,
+    "question": "Which statement is NOT true about BT2 and its depth bound?",
+    "options": [
+      {
+        "text": "Cycle checking alone guarantees termination in every infinite δ-graph.",
+        "correct": true
+      },
+      {
+        "text": "In a δ-graph, a finite depth bound is sufficient to ensure termination even without cycle checking.",
+        "correct": false
+      },
+      {
+        "text": "It backtracks when the current path reaches the depth limit without reaching a goal.",
+        "correct": false
+      },
+      {
+        "text": "It can find a solution that lies within the depth bound.",
+        "correct": false
+      }
+    ],
+    "explanation": "An infinite acyclic path can continue without repeating a node. A finite depth bound cuts off such a path."
+  },
+  {
+    "id": "pai-search-q21",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 21,
+    "question": "Which statement is NOT true about the solutions returned by BT2?",
+    "options": [
+      {
+        "text": "The algorithm may return the first solution it encounters within the depth bound.",
+        "correct": false
+      },
+      {
+        "text": "BT2 can find a solution within the bound in a δ-graph.",
+        "correct": false
+      },
+      {
+        "text": "If no solution is within the depth bound, BT2 can fail even when a longer solution exists.",
+        "correct": false
+      },
+      {
+        "text": "BT2 always returns the globally shortest solution whenever a solution exists.",
+        "correct": true
+      }
+    ],
+    "explanation": "BT2 searches depth-first and can stop at its first acceptable goal. A depth bound limits the paths explored without ordering solutions by their lengths."
+  },
+  {
+    "id": "pai-search-q22",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 22,
+    "question": "Which is an advantage of backtracking search?",
+    "options": [
+      {
+        "text": "It always finds the cheapest solution.",
+        "correct": false
+      },
+      {
+        "text": "Its workspace can be small because it keeps the current path and pending choices.",
+        "correct": true
+      },
+      {
+        "text": "It immediately repairs a wrong first decision.",
+        "correct": false
+      },
+      {
+        "text": "It never visits a state more than once.",
+        "correct": false
+      }
+    ],
+    "explanation": "Backtracking avoids storing the full discovered graph. It can revisit the same region on another path."
+  },
+  {
+    "id": "pai-search-q23",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 23,
+    "question": "What does the global workspace of graph search contain?",
+    "options": [
+      {
+        "text": "Only the last node expanded.",
+        "correct": false
+      },
+      {
+        "text": "The discovered search graph, its open-node set, and associated parent and path-cost information.",
+        "correct": true
+      },
+      {
+        "text": "Only one path from the start to the current node.",
+        "correct": false
+      },
+      {
+        "text": "The entire representation graph, including undiscovered nodes.",
+        "correct": false
+      }
+    ],
+    "explanation": "The workspace records what has been discovered so far and the information needed to continue expanding nodes and reconstruct a path."
+  },
+  {
+    "id": "pai-search-q24",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 24,
+    "question": "What is the search rule of graph search?",
+    "options": [
+      {
+        "text": "Expand every undiscovered node in the representation graph simultaneously.",
+        "correct": false
+      },
+      {
+        "text": "Backtrack by removing the last edge of the current path.",
+        "correct": false
+      },
+      {
+        "text": "Add an arbitrary edge between nodes of the search graph.",
+        "correct": false
+      },
+      {
+        "text": "Expand a selected open node by generating its successors and updating the search graph.",
+        "correct": true
+      }
+    ],
+    "explanation": "Expanding one open node examines its outgoing edges. The search incorporates newly discovered nodes or updates existing records."
+  },
+  {
+    "id": "pai-search-q25",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 25,
+    "question": "What is the general control strategy of graph search?",
+    "options": [
+      {
+        "text": "Always expand the node with the fewest outgoing edges.",
+        "correct": false
+      },
+      {
+        "text": "Choose the most promising open node according to the evaluation function.",
+        "correct": true
+      },
+      {
+        "text": "Always expand the most recently discovered open node.",
+        "correct": false
+      },
+      {
+        "text": "Always expand the node with the smallest heuristic estimate alone.",
+        "correct": false
+      }
+    ],
+    "explanation": "Different evaluation functions give different searches. General graph search uses the function to rank the nodes that can be expanded."
+  },
+  {
+    "id": "pai-search-q26",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 26,
+    "question": "Which nodes are open in graph search?",
+    "options": [
+      {
+        "text": "Every node already expanded, even if it is no longer scheduled for expansion.",
+        "correct": false
+      },
+      {
+        "text": "Only the nodes already known to be goal states.",
+        "correct": false
+      },
+      {
+        "text": "All nodes in the representation graph that have yet to be discovered.",
+        "correct": false
+      },
+      {
+        "text": "Discovered nodes that are waiting for an expansion or re-expansion.",
+        "correct": true
+      }
+    ],
+    "explanation": "OPEN holds the frontier of discovered nodes whose successors need to be examined. A reopened node can enter OPEN again after a cheaper path is found."
+  },
+  {
+    "id": "pai-search-q27",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 27,
+    "question": "What is the subgraph stored in the global workspace of graph search called?",
+    "options": [
+      {
+        "text": "Game graph.",
+        "correct": false
+      },
+      {
+        "text": "Refutation graph.",
+        "correct": false
+      },
+      {
+        "text": "Search graph.",
+        "correct": true
+      },
+      {
+        "text": "Representation graph.",
+        "correct": false
+      }
+    ],
+    "explanation": "The search graph is the portion of the representation graph discovered so far."
+  },
+  {
+    "id": "pai-search-q28",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 28,
+    "question": "What are closed nodes in graph search?",
+    "options": [
+      {
+        "text": "All nodes with zero outgoing edges.",
+        "correct": false
+      },
+      {
+        "text": "Discovered nodes that have been expanded and are currently outside OPEN.",
+        "correct": true
+      },
+      {
+        "text": "Discovered nodes whose first expansion is pending.",
+        "correct": false
+      },
+      {
+        "text": "Nodes that cannot be reached from the start.",
+        "correct": false
+      }
+    ],
+    "explanation": "A closed node has already been processed. Depending on the algorithm, finding a better path may move it back into OPEN."
+  },
+  {
+    "id": "pai-search-q29",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 29,
+    "question": "What does the parent-pointer function π point to?",
+    "options": [
+      {
+        "text": "The nearest goal to the current node.",
+        "correct": false
+      },
+      {
+        "text": "The recorded parent of a node in the search graph.",
+        "correct": true
+      },
+      {
+        "text": "The next open node the algorithm will expand.",
+        "correct": false
+      },
+      {
+        "text": "Every predecessor in the full representation graph.",
+        "correct": false
+      }
+    ],
+    "explanation": "Following parent pointers reconstructs a recorded path back to the start. The start itself has no parent."
+  },
+  {
+    "id": "pai-search-q30",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 30,
+    "question": "When is a graph search evaluation function decreasing in the course's sense?",
+    "options": [
+      {
+        "text": "When its values decrease along every directed edge.",
+        "correct": false
+      },
+      {
+        "text": "When its value gets smaller at every iteration regardless of which node changes.",
+        "correct": false
+      },
+      {
+        "text": "When the sequence of values of expanded nodes is strictly decreasing.",
+        "correct": false
+      },
+      {
+        "text": "When the value for a given node never increases and always drops when a cheaper path to that node is found.",
+        "correct": true
+      }
+    ],
+    "explanation": "This property describes revisions to the score of the same node. It does not impose a ranking relationship between adjacent nodes."
+  },
+  {
+    "id": "pai-search-q31",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 31,
+    "question": "When is a node of a search graph correct?",
+    "options": [
+      {
+        "text": "When its parent chain gives a cheapest path within the search graph and its recorded cost equals that path's cost.",
+        "correct": true
+      },
+      {
+        "text": "When it has the fewest outgoing edges.",
+        "correct": false
+      },
+      {
+        "text": "When its parent and cost agree locally, even if there is a cheaper path within the discovered graph.",
+        "correct": false
+      },
+      {
+        "text": "When it was generated by a goal node.",
+        "correct": false
+      }
+    ],
+    "explanation": "Correctness requires both consistency between the stored cost and parent chain and optimality within the discovered search graph."
+  },
+  {
+    "id": "pai-search-q32",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 32,
+    "question": "Which statement is NOT true about the general graph search algorithm?",
+    "options": [
+      {
+        "text": "It expands an individual node only finitely many times in a δ-graph under the course's update rule.",
+        "correct": false
+      },
+      {
+        "text": "It finds a solution if one exists on a finite δ-graph.",
+        "correct": false
+      },
+      {
+        "text": "It terminates on finite δ-graphs.",
+        "correct": false
+      },
+      {
+        "text": "It always finds a cheapest solution on every finite δ-graph, regardless of the evaluation function.",
+        "correct": true
+      }
+    ],
+    "explanation": "The general guarantees on finite δ-graphs are termination and finding some solution. The evaluation function determines whether the selected solution is optimal."
+  },
+  {
+    "id": "pai-search-q33",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 33,
+    "question": "Which statement is true about the general graph search algorithm in the course?",
+    "options": [
+      {
+        "text": "In a δ-graph, each individual node is expanded only finitely many times under the course's update rule.",
+        "correct": true
+      },
+      {
+        "text": "It always terminates on an infinite δ-graph.",
+        "correct": false
+      },
+      {
+        "text": "It must use an admissible heuristic.",
+        "correct": false
+      },
+      {
+        "text": "A node can never be reopened after expansion.",
+        "correct": false
+      }
+    ],
+    "explanation": "The result bounds repeated expansions of any single node. An infinite graph may still supply endlessly many different nodes."
+  },
+  {
+    "id": "pai-search-q34",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 34,
+    "question": "Can an uninformed graph search use an order heuristic as a secondary control strategy?",
+    "options": [
+      {
+        "text": "No. Any tie-breaker changes the primary evaluation function.",
+        "correct": false
+      },
+      {
+        "text": "Yes, but only if the primary evaluation function already uses a heuristic.",
+        "correct": false
+      },
+      {
+        "text": "No. Tied nodes must always be expanded at random.",
+        "correct": false
+      },
+      {
+        "text": "Yes. The heuristic can break ties without replacing the primary evaluation function.",
+        "correct": true
+      }
+    ],
+    "explanation": "A secondary ordering heuristic can choose between equally ranked candidates while the primary rule remains uninformed."
+  },
+  {
+    "id": "pai-search-q35",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 35,
+    "question": "Which evaluation function implements depth-first graph search in the course? Here g is the path cost and c is the edge cost.",
+    "options": [
+      {
+        "text": "f = 0 with no specified tie-breaking rule.",
+        "correct": false
+      },
+      {
+        "text": "f = g with c(n,m) = 1.",
+        "correct": false
+      },
+      {
+        "text": "f = g with the original edge costs.",
+        "correct": false
+      },
+      {
+        "text": "f = −g with c(n,m) = 1.",
+        "correct": true
+      }
+    ],
+    "explanation": "With unit edge costs, g is the depth. Choosing the smallest −g prioritizes the deepest open node."
+  },
+  {
+    "id": "pai-search-q36",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 36,
+    "question": "Which evaluation function implements breadth-first graph search in the course? Here g is the path cost and c is the edge cost.",
+    "options": [
+      {
+        "text": "f = g with c(n,m) = 1.",
+        "correct": true
+      },
+      {
+        "text": "f = 0 with no specified tie-breaking rule.",
+        "correct": false
+      },
+      {
+        "text": "f = −g with c(n,m) = 1.",
+        "correct": false
+      },
+      {
+        "text": "f = g with arbitrary edge costs used as given.",
+        "correct": false
+      }
+    ],
+    "explanation": "Unit edge costs make g equal to the number of moves from the start. Minimizing g explores shallower nodes first."
+  },
+  {
+    "id": "pai-search-q37",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 37,
+    "question": "Which evaluation function implements uniform-cost graph search? Here g is the path cost and c is the edge cost.",
+    "options": [
+      {
+        "text": "f = g after every edge cost has been replaced by 1.",
+        "correct": false
+      },
+      {
+        "text": "f = 0 with no specified tie-breaking rule.",
+        "correct": false
+      },
+      {
+        "text": "f = −g with the original edge costs.",
+        "correct": false
+      },
+      {
+        "text": "f = g with the original edge costs.",
+        "correct": true
+      }
+    ],
+    "explanation": "Uniform-cost search prioritizes the currently cheapest path from the start, using the given costs rather than counting edges."
+  },
+  {
+    "id": "pai-search-q38",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 38,
+    "question": "What does admissibility mean for a graph search algorithm?",
+    "options": [
+      {
+        "text": "The algorithm always expands the goal with the fewest edges from the start.",
+        "correct": false
+      },
+      {
+        "text": "The algorithm uses a heuristic as its primary ranking rule.",
+        "correct": false
+      },
+      {
+        "text": "The algorithm finds an optimal solution whenever one exists under its stated assumptions.",
+        "correct": true
+      },
+      {
+        "text": "The algorithm expands all reachable nodes before returning a result.",
+        "correct": false
+      }
+    ],
+    "explanation": "Algorithm admissibility refers to the optimality guarantee. For a heuristic, admissibility instead means never overestimating the optimal remaining cost."
+  },
+  {
+    "id": "pai-search-q39",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 39,
+    "question": "Which statement about the constant-zero heuristic is NOT true on a δ-graph?",
+    "options": [
+      {
+        "text": "It cannot be used as an evaluation function.",
+        "correct": true
+      },
+      {
+        "text": "It satisfies the monotone restriction on edges.",
+        "correct": false
+      },
+      {
+        "text": "It is nonnegative.",
+        "correct": false
+      },
+      {
+        "text": "It never overestimates the optimal remaining cost.",
+        "correct": false
+      }
+    ],
+    "explanation": "The constant-zero function is a valid, uninformative scoring function. With f = g + h and h = 0, the search reduces to uniform-cost search."
+  },
+  {
+    "id": "pai-search-q40",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 40,
+    "question": "Which evaluation function defines look-forward graph search in the course? Here g is the recorded path cost and h is the heuristic.",
+    "options": [
+      {
+        "text": "f = h.",
+        "correct": true
+      },
+      {
+        "text": "f = g + h.",
+        "correct": false
+      },
+      {
+        "text": "f = −g.",
+        "correct": false
+      },
+      {
+        "text": "f = g.",
+        "correct": false
+      }
+    ],
+    "explanation": "Look-forward search uses only the estimated remaining cost when ranking open nodes. This is also called greedy best-first search."
+  },
+  {
+    "id": "pai-search-q41",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 41,
+    "question": "Which definition matches algorithm A in the course? Here g is the recorded path cost and h is the heuristic.",
+    "options": [
+      {
+        "text": "f = g with unit edge costs.",
+        "correct": false
+      },
+      {
+        "text": "f = g + h, with h ≥ 0 and no admissibility requirement.",
+        "correct": true
+      },
+      {
+        "text": "f = −g with unit edge costs.",
+        "correct": false
+      },
+      {
+        "text": "f = h, with h ≥ 0.",
+        "correct": false
+      }
+    ],
+    "explanation": "Algorithm A combines path cost and a nonnegative estimate of remaining cost. The admissibility condition distinguishes A* within this family."
+  },
+  {
+    "id": "pai-search-q42",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 42,
+    "question": "Which definition matches A* in the course? Here h* is the optimal remaining cost.",
+    "options": [
+      {
+        "text": "f = h, with 0 ≤ h ≤ h*.",
+        "correct": false
+      },
+      {
+        "text": "f = g + h, with 0 ≤ h ≤ h*.",
+        "correct": true
+      },
+      {
+        "text": "f = g + h, with h required to overestimate h*.",
+        "correct": false
+      },
+      {
+        "text": "f = g − h, with h ≥ 0.",
+        "correct": false
+      }
+    ],
+    "explanation": "A* ranks nodes by recorded path cost plus an admissible estimate of the remaining cost. The course also requires that estimate to be nonnegative."
+  },
+  {
+    "id": "pai-search-q43",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 43,
+    "question": "Which definition matches the consistent Aᶜ algorithm in the course? Here c(n,m) is the edge cost and h* is the optimal remaining cost.",
+    "options": [
+      {
+        "text": "f = g + h with 0 ≤ h ≤ h*, without an edge-wise restriction.",
+        "correct": false
+      },
+      {
+        "text": "f = h with 0 ≤ h ≤ h*.",
+        "correct": false
+      },
+      {
+        "text": "f = g + h with h(n) − h(m) ≥ c(n,m) on every edge.",
+        "correct": false
+      },
+      {
+        "text": "f = g + h with 0 ≤ h ≤ h* and h(n) − h(m) ≤ c(n,m) on every edge.",
+        "correct": true
+      }
+    ],
+    "explanation": "Aᶜ adds the monotone restriction to A*. Along any edge, the estimated remaining cost can fall by at most the cost of the edge."
+  },
+  {
+    "id": "pai-search-q44",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 44,
+    "question": "Which is a property of algorithm A as defined in the course?",
+    "options": [
+      {
+        "text": "It expands every vertex at most once regardless of the heuristic.",
+        "correct": false
+      },
+      {
+        "text": "It finds a solution on a δ-graph if one exists, though optimality requires a further condition.",
+        "correct": true
+      },
+      {
+        "text": "Its heuristic is required to be admissible.",
+        "correct": false
+      },
+      {
+        "text": "Its heuristic must satisfy the monotone restriction.",
+        "correct": false
+      }
+    ],
+    "explanation": "The slides give completeness on δ-graphs for A with a nonnegative heuristic. Admissibility of the heuristic is needed for the A* optimality guarantee."
+  },
+  {
+    "id": "pai-search-q45",
+    "bank": "pai-search",
+    "sourcePage": 2,
+    "sourceQuestion": 45,
+    "question": "Which statement about the consistent Aᶜ algorithm is NOT true?",
+    "options": [
+      {
+        "text": "It returns an optimal solution if one exists in a δ-graph.",
+        "correct": false
+      },
+      {
+        "text": "It expands any given node at most once.",
+        "correct": false
+      },
+      {
+        "text": "Repeated expansions can make the total number of expansions exponential in the number of distinct nodes expanded.",
+        "correct": true
+      },
+      {
+        "text": "When a node is expanded, its optimal path cost from the start is known.",
+        "correct": false
+      }
+    ],
+    "explanation": "With a consistent heuristic, each expanded node contributes only one expansion. The number of distinct nodes explored can still be large."
+  },
+  {
+    "id": "pai-search-q46",
+    "bank": "pai-search",
+    "sourcePage": 3,
+    "sourceQuestion": 46,
+    "question": "When is a heuristic function monotone, or consistent?",
+    "options": [
+      {
+        "text": "When its value is always larger than the optimal remaining cost.",
+        "correct": false
+      },
+      {
+        "text": "When its value strictly decreases along every edge.",
+        "correct": false
+      },
+      {
+        "text": "When h(n) ≤ c(n,m) + h(m) for every edge from n to m.",
+        "correct": true
+      },
+      {
+        "text": "When it is nonnegative at the start node.",
+        "correct": false
+      }
+    ],
+    "explanation": "An estimate at a node cannot exceed the cost of taking any single edge plus the estimate from its successor."
+  },
+  {
+    "id": "pai-search-q47",
+    "bank": "pai-search",
+    "sourcePage": 3,
+    "sourceQuestion": 47,
+    "question": "Which statement is NOT true about breadth-first search?",
+    "options": [
+      {
+        "text": "It visits nodes by increasing depth.",
+        "correct": false
+      },
+      {
+        "text": "It finds a solution with the fewest edges if one exists and branching is finite.",
+        "correct": false
+      },
+      {
+        "text": "It gives a minimum-cost solution when all edges have the same positive cost.",
+        "correct": false
+      },
+      {
+        "text": "It always finds a minimum-cost path when positive edge costs differ.",
+        "correct": true
+      }
+    ],
+    "explanation": "Breadth-first search treats each edge as one step. A route with fewer steps can be more expensive when edges carry different costs."
+  },
+  {
+    "id": "pai-search-q48",
+    "bank": "pai-search",
+    "sourcePage": 3,
+    "sourceQuestion": 48,
+    "question": "Which statement is true about uniform-cost search?",
+    "options": [
+      {
+        "text": "It must know a heuristic estimate from every node to a goal.",
+        "correct": false
+      },
+      {
+        "text": "It expands the deepest recorded node first.",
+        "correct": false
+      },
+      {
+        "text": "It ignores differences in edge costs.",
+        "correct": false
+      },
+      {
+        "text": "It returns a cheapest solution when a goal is selected for expansion on a δ-graph.",
+        "correct": true
+      }
+    ],
+    "explanation": "Uniform-cost search expands the least-cost open path first. A positive lower bound on edge costs together with finite branching gives the course's completeness result."
+  },
+  {
+    "id": "pai-search-q49",
+    "bank": "pai-search",
+    "sourcePage": 3,
+    "sourceQuestion": 49,
+    "question": "Which property did NOT hold for all two-player games examined in the course?",
+    "options": [
+      {
+        "text": "The games had perfect information.",
+        "correct": false
+      },
+      {
+        "text": "The games were deterministic.",
+        "correct": false
+      },
+      {
+        "text": "The games were zero-sum.",
+        "correct": false
+      },
+      {
+        "text": "One of the players was guaranteed to have a winning strategy.",
+        "correct": true
+      }
+    ],
+    "explanation": "Some of the games allow draws. Both players can have strategies that prevent a loss without either player being able to force a win."
+  },
+  {
+    "id": "pai-search-q50",
+    "bank": "pai-search",
+    "sourcePage": 3,
+    "sourceQuestion": 50,
+    "question": "What does a state of a two-player game represent?",
+    "options": [
+      {
+        "text": "The board configuration and all legal moves explicitly stored in the state.",
+        "correct": false
+      },
+      {
+        "text": "The current configuration and the identity of the next player to move.",
+        "correct": true
+      },
+      {
+        "text": "The complete sequence of moves made since the start.",
+        "correct": false
+      },
+      {
+        "text": "The board configuration alone.",
+        "correct": false
+      }
+    ],
+    "explanation": "The same arrangement can give different possibilities depending on whose turn it is. The state includes that turn information."
+  },
+  {
+    "id": "pai-search-q51",
+    "bank": "pai-search",
+    "sourcePage": 3,
+    "sourceQuestion": 51,
+    "question": "What is a winning strategy for a player in a two-player game?",
+    "options": [
+      {
+        "text": "A policy for choosing moves that forces a win against every legal response by the opponent.",
+        "correct": true
+      },
+      {
+        "text": "The set of all positions in which that player wins.",
+        "correct": false
+      },
+      {
+        "text": "A single legal play that ends in a win.",
+        "correct": false
+      },
+      {
+        "text": "A policy that wins only if the opponent plays a particular opening.",
+        "correct": false
+      }
+    ],
+    "explanation": "In the player's AND/OR tree, the player chooses a winning continuation at their own turns and must cover every opponent response at the other turns."
+  },
+  {
+    "id": "pai-search-q52",
+    "bank": "pai-search",
+    "sourcePage": 3,
+    "sourceQuestion": 52,
+    "question": "When can the alpha-beta search prune the remaining children of a node?",
+    "options": [
+      {
+        "text": "Whenever two siblings have the same evaluation.",
+        "correct": false
+      },
+      {
+        "text": "When α < β, because the two bounds still overlap.",
+        "correct": false
+      },
+      {
+        "text": "When the relevant lower bound α is at least the relevant upper bound β.",
+        "correct": true
+      },
+      {
+        "text": "As soon as a leaf receives a negative score.",
+        "correct": false
+      }
+    ],
+    "explanation": "Once α ≥ β, further exploration of the branch cannot change the minimax decision. The course expresses the cutoff using bounds on the current path."
+  },
+  {
+    "id": "pai-search-q53",
+    "bank": "pai-search",
+    "sourcePage": 3,
+    "sourceQuestion": 53,
+    "question": "What is the stationary test used in varying-depth minimax search?",
+    "options": [
+      {
+        "text": "A test of whether the absolute difference between a node's evaluation and its parent's exceeds a threshold.",
+        "correct": true
+      },
+      {
+        "text": "A test of whether the same position appeared twice on the path.",
+        "correct": false
+      },
+      {
+        "text": "A test of whether α is at least β.",
+        "correct": false
+      },
+      {
+        "text": "A test of whether a player's payoff is zero.",
+        "correct": false
+      }
+    ],
+    "explanation": "A large change may make a shallow evaluation misleading. The search can extend that line, within the maximum depth, before evaluating it."
+  },
+  {
+    "id": "pai-search-q54",
+    "bank": "pai-search",
+    "sourcePage": 3,
+    "sourceQuestion": 54,
+    "question": "Which statement about a game tree is NOT true?",
+    "options": [
+      {
+        "text": "Every leaf of the full tree is a win for the same player.",
+        "correct": true
+      },
+      {
+        "text": "Edges represent legal moves.",
+        "correct": false
+      },
+      {
+        "text": "The same configuration can occur at multiple nodes.",
+        "correct": false
+      },
+      {
+        "text": "A root-to-leaf branch represents a completed play in the full tree.",
+        "correct": false
+      }
+    ],
+    "explanation": "Leaves are terminal positions and can have different outcomes, including draws when the game permits them."
+  },
+  {
+    "id": "pai-search-q55",
+    "bank": "pai-search",
+    "sourcePage": 3,
+    "sourceQuestion": 55,
+    "question": "Which of these is a step in the minimax algorithm?",
+    "options": [
+      {
+        "text": "Evaluate the leaves of the explored subtree and propagate scores with max at MAX nodes and min at MIN nodes.",
+        "correct": true
+      },
+      {
+        "text": "Assign the average child value to every internal node.",
+        "correct": false
+      },
+      {
+        "text": "Select the move leading to the highest-scoring leaf, regardless of who controls each move.",
+        "correct": false
+      },
+      {
+        "text": "Choose the minimum child value at each MAX node.",
+        "correct": false
+      }
+    ],
+    "explanation": "Backing up values this way accounts for an opponent who chooses the move that is worst for MAX."
+  },
+  {
+    "id": "pai-search-q56",
+    "bank": "pai-search",
+    "sourcePage": 3,
+    "sourceQuestion": 56,
+    "question": "What is a game tree?",
+    "options": [
+      {
+        "text": "A tree that contains only the moves from one winning strategy.",
+        "correct": false
+      },
+      {
+        "text": "A list of terminal payoffs grouped by winner.",
+        "correct": false
+      },
+      {
+        "text": "A directed tree unfolding possible plays, with legal moves as edges and terminal positions at its full leaves.",
+        "correct": true
+      },
+      {
+        "text": "A graph that merges every repeated position into a single node.",
+        "correct": false
+      }
+    ],
+    "explanation": "The tree begins at the initial position. Each possible move extends a path, so one configuration may appear on several branches."
+  },
+  {
+    "id": "pai-search-q57",
+    "bank": "pai-search",
+    "sourcePage": 3,
+    "sourceQuestion": 57,
+    "question": "What is the general control strategy of evolutionary algorithms according to the lecture?",
+    "options": [
+      {
+        "text": "Backtracking, with one maintained path.",
+        "correct": false
+      },
+      {
+        "text": "Tentative, with automatic rollback to an older generation.",
+        "correct": false
+      },
+      {
+        "text": "Graph search, with a frontier of open nodes.",
+        "correct": false
+      },
+      {
+        "text": "Irrevocable, with each step replacing the current population.",
+        "correct": true
+      }
+    ],
+    "explanation": "A new population is created from selected individuals and offspring. The algorithm does not backtrack to previous generations as part of the strategy."
+  },
+  {
+    "id": "pai-search-q58",
+    "bank": "pai-search",
+    "sourcePage": 3,
+    "sourceQuestion": 58,
+    "question": "What does an evolutionary algorithm store in its global workspace?",
+    "options": [
+      {
+        "text": "The current population of candidate individuals.",
+        "correct": true
+      },
+      {
+        "text": "The entire set of all possible chromosomes.",
+        "correct": false
+      },
+      {
+        "text": "Only the best individual ever observed.",
+        "correct": false
+      },
+      {
+        "text": "The representation graph of the whole problem space.",
+        "correct": false
+      }
+    ],
+    "explanation": "Evolution repeatedly updates a population. Selected parents and offspring are temporary inputs to that update."
+  },
+  {
+    "id": "pai-search-q59",
+    "bank": "pai-search",
+    "sourcePage": 3,
+    "sourceQuestion": 59,
+    "question": "Which activity is NOT one of the four operators of the evolutionary cycle presented in the lecture?",
+    "options": [
+      {
+        "text": "Designing the representation used to encode an individual.",
+        "correct": true
+      },
+      {
+        "text": "Mutating offspring.",
+        "correct": false
+      },
+      {
+        "text": "Recombining parents by crossover.",
+        "correct": false
+      },
+      {
+        "text": "Selecting parents.",
+        "correct": false
+      }
+    ],
+    "explanation": "The four cycle operators are selection, recombination, mutation and replacement. The representation is chosen for the problem."
+  },
+  {
+    "id": "pai-search-q60",
+    "bank": "pai-search",
+    "sourcePage": 3,
+    "sourceQuestion": 60,
+    "question": "How do we typically encode an individual in an evolutionary algorithm?",
+    "options": [
+      {
+        "text": "As a record of every candidate that could be its parent.",
+        "correct": false
+      },
+      {
+        "text": "As its fitness score alone.",
+        "correct": false
+      },
+      {
+        "text": "As the full history of the population up to its creation.",
+        "correct": false
+      },
+      {
+        "text": "As a chromosome, such as a sequence of values that represents the candidate's properties.",
+        "correct": true
+      }
+    ],
+    "explanation": "The representation should support efficient evaluation and variation. For n-queens, a sequence of row numbers can encode the placements."
+  },
+  {
+    "id": "pai-search-q61",
+    "bank": "pai-search",
+    "sourcePage": 3,
+    "sourceQuestion": 61,
+    "question": "How many steps make up the basic evolutionary cycle in the lecture?",
+    "options": [
+      {
+        "text": "Four: selection, recombination, mutation and replacement.",
+        "correct": true
+      },
+      {
+        "text": "Two: selection and crossover.",
+        "correct": false
+      },
+      {
+        "text": "Three: initialization, evaluation and selection.",
+        "correct": false
+      },
+      {
+        "text": "Five: initialization, selection, recombination, mutation and replacement.",
+        "correct": false
+      }
+    ],
+    "explanation": "Initialization occurs before the cycle. Each generation applies the four operators to create its successor."
+  },
+  {
+    "id": "pai-search-q62",
+    "bank": "pai-search",
+    "sourcePage": 3,
+    "sourceQuestion": 62,
+    "question": "Where can randomness be incorporated into an evolutionary algorithm?",
+    "options": [
+      {
+        "text": "Only when generating the initial population.",
+        "correct": false
+      },
+      {
+        "text": "Only during mutation.",
+        "correct": false
+      },
+      {
+        "text": "Only when choosing crossover points.",
+        "correct": false
+      },
+      {
+        "text": "In initialization and in any of selection, recombination, mutation and replacement.",
+        "correct": true
+      }
+    ],
+    "explanation": "The initial candidates and any of the four operators may use random decisions. Specific algorithms can choose deterministic implementations for some stages."
+  },
+  {
+    "id": "pai-search-q63",
+    "bank": "pai-search",
+    "sourcePage": 3,
+    "sourceQuestion": 63,
+    "question": "Where do we use selection in an evolutionary algorithm?",
+    "options": [
+      {
+        "text": "Only to pick which chromosome positions to mutate.",
+        "correct": false
+      },
+      {
+        "text": "Only when choosing how to encode individuals.",
+        "correct": false
+      },
+      {
+        "text": "When choosing parents and, where needed, when deciding which individuals form the next population.",
+        "correct": true
+      },
+      {
+        "text": "Only to set crossover points.",
+        "correct": false
+      }
+    ],
+    "explanation": "Parent selection decides who reproduces. Survivor selection can choose which offspring and existing individuals enter the next generation."
+  },
+  {
+    "id": "pai-search-q64",
+    "bank": "pai-search",
+    "sourcePage": 3,
+    "sourceQuestion": 64,
+    "question": "What makes a useful selection method in an evolutionary algorithm?",
+    "options": [
+      {
+        "text": "It always selects only copies of the single best current individual.",
+        "correct": false
+      },
+      {
+        "text": "It always selects everyone with the same probability regardless of fitness.",
+        "correct": false
+      },
+      {
+        "text": "It favors fitter individuals while leaving some chance for less fit individuals.",
+        "correct": true
+      },
+      {
+        "text": "It must sort the entire population at every draw.",
+        "correct": false
+      }
+    ],
+    "explanation": "Fitness pressure promotes improvement. Allowing alternatives to be sampled can preserve diversity."
+  },
+  {
+    "id": "pai-search-q65",
+    "bank": "pai-search",
+    "sourcePage": 3,
+    "sourceQuestion": 65,
+    "question": "What is the relationship between crossover and recombination?",
+    "options": [
+      {
+        "text": "Recombination always follows crossover as a separate step.",
+        "correct": false
+      },
+      {
+        "text": "Crossover operates only on a single individual, like mutation.",
+        "correct": false
+      },
+      {
+        "text": "All recombination methods require exchanging contiguous chromosome segments.",
+        "correct": false
+      },
+      {
+        "text": "Crossover is a form of recombination that builds offspring by exchanging parts of parent encodings.",
+        "correct": true
+      }
+    ],
+    "explanation": "Recombination is the broader operation of combining parental information. For example, real-valued recombination can combine coordinates numerically."
+  },
+  {
+    "id": "pai-search-q66",
+    "bank": "pai-search",
+    "sourcePage": 3,
+    "sourceQuestion": 66,
+    "question": "When does the evolutionary algorithm terminate under the lecture's stopping rules?",
+    "options": [
+      {
+        "text": "Immediately after generating the first child.",
+        "correct": false
+      },
+      {
+        "text": "Only after checking every possible individual.",
+        "correct": false
+      },
+      {
+        "text": "Whenever any offspring has a worse score than its parent.",
+        "correct": false
+      },
+      {
+        "text": "When a goal individual appears or the overall population fitness stops improving for a chosen period.",
+        "correct": true
+      }
+    ],
+    "explanation": "The lecture presents a target individual and stagnation of overall fitness as stopping criteria. The criterion is checked between cycles."
+  },
+  {
+    "id": "pai-search-q67",
+    "bank": "pai-search",
+    "sourcePage": 3,
+    "sourceQuestion": 67,
+    "question": "Which of these is NOT an evolutionary algorithm strategy parameter?",
+    "options": [
+      {
+        "text": "Replacement rate.",
+        "correct": false
+      },
+      {
+        "text": "Population size.",
+        "correct": false
+      },
+      {
+        "text": "Mutation probability.",
+        "correct": false
+      },
+      {
+        "text": "The identity of the fittest individual in the current population.",
+        "correct": true
+      }
+    ],
+    "explanation": "A strategy parameter configures how the algorithm runs. The current best individual is a result of a particular run."
+  },
+  {
+    "id": "pai-ml-q01",
+    "bank": "pai-ml",
+    "sourcePage": 3,
+    "sourceQuestion": 1,
+    "question": "What does it mean for learning to be supervised?",
+    "options": [
+      {
+        "text": "The model learns solely from rewards after taking actions.",
+        "correct": false
+      },
+      {
+        "text": "A person approves every gradient update.",
+        "correct": false
+      },
+      {
+        "text": "The training examples supply target outputs along with the inputs.",
+        "correct": true
+      },
+      {
+        "text": "The model trains from inputs alone and discovers its own target categories.",
+        "correct": false
+      }
+    ],
+    "explanation": "Supervised learning uses known targets, such as a class label or numeric value, to learn a mapping from inputs to outputs."
+  },
+  {
+    "id": "pai-ml-q02",
+    "bank": "pai-ml",
+    "sourcePage": 3,
+    "sourceQuestion": 2,
+    "question": "What does it mean for learning to be unsupervised?",
+    "options": [
+      {
+        "text": "The model seeks structure in inputs without supplied target labels.",
+        "correct": true
+      },
+      {
+        "text": "Every training example has a known numeric target.",
+        "correct": false
+      },
+      {
+        "text": "The model learns action values from rewards.",
+        "correct": false
+      },
+      {
+        "text": "A supervisor labels the clusters during training.",
+        "correct": false
+      }
+    ],
+    "explanation": "Clustering and dimensionality reduction are examples. They discover structure in the data itself."
+  },
+  {
+    "id": "pai-ml-q03",
+    "bank": "pai-ml",
+    "sourcePage": 3,
+    "sourceQuestion": 3,
+    "question": "What is an epoch?",
+    "options": [
+      {
+        "text": "A single weight update on one batch.",
+        "correct": false
+      },
+      {
+        "text": "One complete pass through the training dataset.",
+        "correct": true
+      },
+      {
+        "text": "The time taken to make one prediction.",
+        "correct": false
+      },
+      {
+        "text": "One complete run of hyperparameter search.",
+        "correct": false
+      }
+    ],
+    "explanation": "An epoch usually consists of several minibatches and therefore several parameter updates."
+  },
+  {
+    "id": "pai-ml-q04",
+    "bank": "pai-ml",
+    "sourcePage": 3,
+    "sourceQuestion": 4,
+    "question": "What is a minibatch?",
+    "options": [
+      {
+        "text": "A fixed group of examples reserved for final testing.",
+        "correct": false
+      },
+      {
+        "text": "A single pass over all training examples.",
+        "correct": false
+      },
+      {
+        "text": "A group of models trained with the same settings.",
+        "correct": false
+      },
+      {
+        "text": "A subset of training examples processed together for one update.",
+        "correct": true
+      }
+    ],
+    "explanation": "Training computes a gradient from the examples in the minibatch and uses it to update the model parameters."
+  },
+  {
+    "id": "pai-ml-q05",
+    "bank": "pai-ml",
+    "sourcePage": 3,
+    "sourceQuestion": 5,
+    "question": "Why use separate training and test sets?",
+    "options": [
+      {
+        "text": "To tune hyperparameters directly against the final reported score.",
+        "correct": false
+      },
+      {
+        "text": "To fit a separate set of weights for evaluation.",
+        "correct": false
+      },
+      {
+        "text": "To estimate performance on unseen data after fitting the model.",
+        "correct": true
+      },
+      {
+        "text": "To make the model learn the test examples twice.",
+        "correct": false
+      }
+    ],
+    "explanation": "A score on the training data can reward memorization. A test set kept out of fitting and model selection gives an independent estimate."
+  },
+  {
+    "id": "pai-ml-q06",
+    "bank": "pai-ml",
+    "sourcePage": 3,
+    "sourceQuestion": 6,
+    "question": "Why use a validation set in addition to the training and test sets?",
+    "options": [
+      {
+        "text": "To calculate the initial random weights before training.",
+        "correct": false
+      },
+      {
+        "text": "To tune hyperparameters or choose checkpoints while reserving the test set for final evaluation.",
+        "correct": true
+      },
+      {
+        "text": "To replace the test set for the final independent evaluation.",
+        "correct": false
+      },
+      {
+        "text": "To combine its labels into every training minibatch.",
+        "correct": false
+      }
+    ],
+    "explanation": "Early stopping, model comparison and hyperparameter tuning use validation performance. Reserving the test set prevents those decisions from affecting the final estimate."
+  },
+  {
+    "id": "pai-ml-q07",
+    "bank": "pai-ml",
+    "sourcePage": 3,
+    "sourceQuestion": 7,
+    "question": "What is a classification problem?",
+    "options": [
+      {
+        "text": "Predicting a continuous value such as temperature.",
+        "correct": false
+      },
+      {
+        "text": "Predicting which discrete class or classes an input belongs to.",
+        "correct": true
+      },
+      {
+        "text": "Finding hidden groups in unlabeled data.",
+        "correct": false
+      },
+      {
+        "text": "Projecting each input to fewer dimensions.",
+        "correct": false
+      }
+    ],
+    "explanation": "Classification predicts categories such as spam or legitimate mail. Regression predicts numeric quantities on a continuous scale."
+  },
+  {
+    "id": "pai-ml-q08",
+    "bank": "pai-ml",
+    "sourcePage": 3,
+    "sourceQuestion": 8,
+    "question": "What are hyperparameters of a learning algorithm?",
+    "options": [
+      {
+        "text": "The values of the loss for individual training examples.",
+        "correct": false
+      },
+      {
+        "text": "The features generated by the model's hidden layers.",
+        "correct": false
+      },
+      {
+        "text": "Settings such as learning rate, batch size or model depth chosen outside ordinary parameter updates.",
+        "correct": true
+      },
+      {
+        "text": "The learned weights and biases of a network.",
+        "correct": false
+      }
+    ],
+    "explanation": "A training run updates learned parameters. Hyperparameter tuning selects settings that control the model or the training process."
+  },
+  {
+    "id": "pai-ml-q09",
+    "bank": "pai-ml",
+    "sourcePage": 3,
+    "sourceQuestion": 9,
+    "question": "When is sigmoid commonly used as the output activation in classification?",
+    "options": [
+      {
+        "text": "When a linear regression output must remain unrestricted.",
+        "correct": false
+      },
+      {
+        "text": "When hidden negative values should be clipped exactly to zero.",
+        "correct": false
+      },
+      {
+        "text": "When one output must represent the probability of a positive class in binary classification.",
+        "correct": true
+      },
+      {
+        "text": "When mutually exclusive class scores must sum to 1 across several outputs.",
+        "correct": false
+      }
+    ],
+    "explanation": "Sigmoid maps a logit to a value between 0 and 1. It also works per label for independent binary predictions."
+  },
+  {
+    "id": "pai-ml-q10",
+    "bank": "pai-ml",
+    "sourcePage": 3,
+    "sourceQuestion": 10,
+    "question": "When is softmax commonly used as the output activation?",
+    "options": [
+      {
+        "text": "When the classes are mutually exclusive and the outputs should form a probability distribution.",
+        "correct": true
+      },
+      {
+        "text": "When predicting unrestricted real-valued outputs.",
+        "correct": false
+      },
+      {
+        "text": "When each hidden unit should separately clip its input at zero.",
+        "correct": false
+      },
+      {
+        "text": "When each label is an independent binary decision.",
+        "correct": false
+      }
+    ],
+    "explanation": "Softmax normalizes the exponentiated logits across classes. The resulting values sum to 1."
+  },
+  {
+    "id": "pai-ml-q11",
+    "bank": "pai-ml",
+    "sourcePage": 3,
+    "sourceQuestion": 11,
+    "question": "What is the definition of the ReLU activation function?",
+    "options": [
+      {
+        "text": "f(x) = max(0, x).",
+        "correct": true
+      },
+      {
+        "text": "f(x) = min(0, x).",
+        "correct": false
+      },
+      {
+        "text": "f(x) = 1 / (1 + e^{−x}).",
+        "correct": false
+      },
+      {
+        "text": "f(x) = x².",
+        "correct": false
+      }
+    ],
+    "explanation": "ReLU outputs zero for nonpositive inputs and passes positive inputs through unchanged."
+  },
+  {
+    "id": "pai-ml-q12",
+    "bank": "pai-ml",
+    "sourcePage": 3,
+    "sourceQuestion": 12,
+    "question": "When is ReLU commonly used in a neural network?",
+    "options": [
+      {
+        "text": "When the output needs to be a bounded probability.",
+        "correct": false
+      },
+      {
+        "text": "In hidden layers to introduce a computationally simple nonlinearity.",
+        "correct": true
+      },
+      {
+        "text": "As the standard final activation for multiclass probabilities.",
+        "correct": false
+      },
+      {
+        "text": "When class probabilities need to sum to 1.",
+        "correct": false
+      }
+    ],
+    "explanation": "ReLU is widely used in hidden layers. A classification output instead uses the activation appropriate to its probability model."
+  },
+  {
+    "id": "pai-ml-q13",
+    "bank": "pai-ml",
+    "sourcePage": 3,
+    "sourceQuestion": 13,
+    "question": "When do we use binary cross-entropy loss?",
+    "options": [
+      {
+        "text": "Only when class scores are normalized together across mutually exclusive classes.",
+        "correct": false
+      },
+      {
+        "text": "For one or more binary labels, with each output modeling a Bernoulli target.",
+        "correct": true
+      },
+      {
+        "text": "For a real-valued regression target with squared-error training.",
+        "correct": false
+      },
+      {
+        "text": "For clustering by distance to a centroid.",
+        "correct": false
+      }
+    ],
+    "explanation": "Binary cross-entropy compares a binary target against its predicted probability. It can also be evaluated directly on logits by a numerically stable loss implementation."
+  },
+  {
+    "id": "pai-ml-q14",
+    "bank": "pai-ml",
+    "sourcePage": 3,
+    "sourceQuestion": 14,
+    "question": "When do we use categorical cross-entropy loss?",
+    "options": [
+      {
+        "text": "When points are assigned to centroids without labels.",
+        "correct": false
+      },
+      {
+        "text": "When several labels are independent and each needs its own Bernoulli probability.",
+        "correct": false
+      },
+      {
+        "text": "When predicting a single continuous value with a Gaussian error model.",
+        "correct": false
+      },
+      {
+        "text": "When predicting a probability distribution over mutually exclusive classes with one-hot categorical targets.",
+        "correct": true
+      }
+    ],
+    "explanation": "Categorical cross-entropy compares the predicted distribution to the target distribution. With integer class indices, the corresponding sparse categorical loss is used."
+  },
+  {
+    "id": "pai-ml-q15",
+    "bank": "pai-ml",
+    "sourcePage": 3,
+    "sourceQuestion": 15,
+    "question": "Which output activation and loss are standard for binary classification with one output unit?",
+    "options": [
+      {
+        "text": "ReLU and mean squared error.",
+        "correct": false
+      },
+      {
+        "text": "Softmax over the one output and categorical cross-entropy.",
+        "correct": false
+      },
+      {
+        "text": "A linear probability output and k-means distortion.",
+        "correct": false
+      },
+      {
+        "text": "Sigmoid and binary cross-entropy.",
+        "correct": true
+      }
+    ],
+    "explanation": "A sigmoid converts the single logit to the positive-class probability. Binary cross-entropy evaluates that probability against the target label."
+  },
+  {
+    "id": "pai-ml-q16",
+    "bank": "pai-ml",
+    "sourcePage": 3,
+    "sourceQuestion": 16,
+    "question": "Which output activation and loss are standard for mutually exclusive multiclass classification with one output per class and one-hot targets?",
+    "options": [
+      {
+        "text": "ReLU and binary cross-entropy.",
+        "correct": false
+      },
+      {
+        "text": "A single sigmoid and mean squared error.",
+        "correct": false
+      },
+      {
+        "text": "Softmax and categorical cross-entropy.",
+        "correct": true
+      },
+      {
+        "text": "One independent sigmoid per output and mean absolute error.",
+        "correct": false
+      }
+    ],
+    "explanation": "Softmax gives a distribution over the classes. Categorical cross-entropy penalizes low predicted probability for the target class."
+  },
+  {
+    "id": "pai-ml-q17",
+    "bank": "pai-ml",
+    "sourcePage": 3,
+    "sourceQuestion": 17,
+    "question": "Which of these are common English stopwords?",
+    "options": [
+      {
+        "text": "and",
+        "correct": true
+      },
+      {
+        "text": "rainstorm",
+        "correct": false
+      },
+      {
+        "text": "the",
+        "correct": true
+      },
+      {
+        "text": "classifier",
+        "correct": false
+      }
+    ],
+    "explanation": "Stopword lists often include very frequent function words. The exact list can vary with the task and tokenizer."
+  },
+  {
+    "id": "pai-ml-q18",
+    "bank": "pai-ml",
+    "sourcePage": 4,
+    "sourceQuestion": 18,
+    "question": "Which examples show surface forms reduced by stemming?",
+    "options": [
+      {
+        "text": "running → ran",
+        "correct": false
+      },
+      {
+        "text": "studies → studi",
+        "correct": true
+      },
+      {
+        "text": "connection → connect",
+        "correct": true
+      },
+      {
+        "text": "walked → walk slowly",
+        "correct": false
+      }
+    ],
+    "explanation": "Stemming strips or normalizes affixes to get a common form. The result can be a string such as “studi” that is not a dictionary word."
+  },
+  {
+    "id": "pai-ml-q19",
+    "bank": "pai-ml",
+    "sourcePage": 4,
+    "sourceQuestion": 19,
+    "question": "What does a language model do?",
+    "options": [
+      {
+        "text": "Models probabilities of token sequences, often by predicting a token from its context.",
+        "correct": true
+      },
+      {
+        "text": "Assigns documents to groups using centroid distances.",
+        "correct": false
+      },
+      {
+        "text": "Recognizes only dictionary entries and rejects every other token.",
+        "correct": false
+      },
+      {
+        "text": "Maps every document to an unordered count vector.",
+        "correct": false
+      }
+    ],
+    "explanation": "An autoregressive language model uses previous tokens to predict the next one. Its sequence probability is built from these conditional probabilities."
+  },
+  {
+    "id": "pai-ml-q20",
+    "bank": "pai-ml",
+    "sourcePage": 4,
+    "sourceQuestion": 20,
+    "question": "What is the bag-of-words model?",
+    "options": [
+      {
+        "text": "A list of words ordered by their first appearance.",
+        "correct": false
+      },
+      {
+        "text": "A document representation using word occurrence or count features and ignoring word order.",
+        "correct": true
+      },
+      {
+        "text": "A dense vector for each word learned from adjacent contexts.",
+        "correct": false
+      },
+      {
+        "text": "A grammatical tree that keeps the order of every word.",
+        "correct": false
+      }
+    ],
+    "explanation": "The vocabulary defines the features. Word positions and syntax are discarded, so sentences with the same word counts have the same count vector."
+  },
+  {
+    "id": "pai-ml-q21",
+    "bank": "pai-ml",
+    "sourcePage": 4,
+    "sourceQuestion": 21,
+    "question": "How does TF-IDF differ from a plain bag-of-words count representation?",
+    "options": [
+      {
+        "text": "TF-IDF weights term frequency by inverse document frequency to downweight terms common across documents.",
+        "correct": true
+      },
+      {
+        "text": "TF-IDF counts only terms that appear in every document.",
+        "correct": false
+      },
+      {
+        "text": "TF-IDF uses one feature for each document instead of each term.",
+        "correct": false
+      },
+      {
+        "text": "TF-IDF preserves the complete order of tokens.",
+        "correct": false
+      }
+    ],
+    "explanation": "Bag of words describes the unordered feature representation. TF-IDF changes the feature weights using corpus-wide document frequencies."
+  },
+  {
+    "id": "pai-ml-q22",
+    "bank": "pai-ml",
+    "sourcePage": 4,
+    "sourceQuestion": 22,
+    "question": "What kind of separating hyperplane does a standard support vector machine learn?",
+    "options": [
+      {
+        "text": "A hyperplane chosen by minimizing the number of input features.",
+        "correct": false
+      },
+      {
+        "text": "The hyperplane closest to the average example from either class.",
+        "correct": false
+      },
+      {
+        "text": "A hyperplane passing through all training points.",
+        "correct": false
+      },
+      {
+        "text": "A maximum-margin hyperplane, with a trade-off for violations in a soft-margin SVM.",
+        "correct": true
+      }
+    ],
+    "explanation": "Support vectors determine the boundary. With a kernel, the hyperplane lies in the induced feature space."
+  },
+  {
+    "id": "pai-ml-q23",
+    "bank": "pai-ml",
+    "sourcePage": 4,
+    "sourceQuestion": 23,
+    "question": "What do we use a confusion matrix for?",
+    "options": [
+      {
+        "text": "To compare the duration of training epochs.",
+        "correct": false
+      },
+      {
+        "text": "To assign points to their nearest cluster centers.",
+        "correct": false
+      },
+      {
+        "text": "To list pairwise correlations among input features.",
+        "correct": false
+      },
+      {
+        "text": "To count the combinations of actual class and predicted class.",
+        "correct": true
+      }
+    ],
+    "explanation": "Diagonal cells count correct predictions when both axes use the same class order. Off-diagonal cells show which classes the model confused."
+  },
+  {
+    "id": "pai-ml-q24",
+    "bank": "pai-ml",
+    "sourcePage": 4,
+    "sourceQuestion": 24,
+    "question": "What is grid search used for?",
+    "options": [
+      {
+        "text": "Trying every possible real value of each hyperparameter.",
+        "correct": false
+      },
+      {
+        "text": "Training all models on the test set and choosing the best test score.",
+        "correct": false
+      },
+      {
+        "text": "Updating neural network weights using the derivative of the loss.",
+        "correct": false
+      },
+      {
+        "text": "Evaluating predefined combinations of hyperparameter values to select settings using validation performance.",
+        "correct": true
+      }
+    ],
+    "explanation": "Grid search evaluates the Cartesian product of the supplied values. It can use a validation split or cross-validation to score the combinations."
+  },
+  {
+    "id": "pai-ml-q25",
+    "bank": "pai-ml",
+    "sourcePage": 4,
+    "sourceQuestion": 25,
+    "question": "When would you use random search instead of grid search?",
+    "options": [
+      {
+        "text": "When the goal is to calculate an exact derivative of the validation score.",
+        "correct": false
+      },
+      {
+        "text": "When you must evaluate each point of a small, fixed parameter grid.",
+        "correct": false
+      },
+      {
+        "text": "When the search space is large or continuous and the budget covers only a limited number of trials.",
+        "correct": true
+      },
+      {
+        "text": "When there is only one possible configuration.",
+        "correct": false
+      }
+    ],
+    "explanation": "Random trials cover a broader range of values in each dimension under a fixed budget, especially when only a few settings have a substantial effect."
+  },
+  {
+    "id": "pai-ml-q26",
+    "bank": "pai-ml",
+    "sourcePage": 4,
+    "sourceQuestion": 26,
+    "question": "What is the one-hot encoding of [1, 3, 0] using zero-based classes 0 through 3 and one row per item?",
+    "options": [
+      {
+        "text": "[[0, 1, 0, 0], [0, 0, 0, 1], [1, 0, 0, 0]]",
+        "correct": true
+      },
+      {
+        "text": "[[1, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]",
+        "correct": false
+      },
+      {
+        "text": "[[0, 1, 0], [0, 0, 1], [1, 0, 0]]",
+        "correct": false
+      },
+      {
+        "text": "[[1, 0, 1, 1]]",
+        "correct": false
+      }
+    ],
+    "explanation": "Each label becomes a vector with a 1 at its class index and 0 in the other positions. Four classes require four columns."
+  },
+  {
+    "id": "pai-ml-q27",
+    "bank": "pai-ml",
+    "sourcePage": 4,
+    "sourceQuestion": 27,
+    "question": "What does a word embedding do?",
+    "options": [
+      {
+        "text": "Assigns each document its raw word frequencies.",
+        "correct": false
+      },
+      {
+        "text": "Reduces each word to its stem by removing endings.",
+        "correct": false
+      },
+      {
+        "text": "Represents a word as a dense vector that can encode relationships learned from data.",
+        "correct": true
+      },
+      {
+        "text": "Stores a vocabulary as alphabetically ordered words.",
+        "correct": false
+      }
+    ],
+    "explanation": "Embeddings place words in a vector space. Words that occur in similar contexts can have similar vectors."
+  },
+  {
+    "id": "pai-ml-q28",
+    "bank": "pai-ml",
+    "sourcePage": 4,
+    "sourceQuestion": 28,
+    "question": "Which is an example of clustering?",
+    "options": [
+      {
+        "text": "Classifying emails using known spam labels.",
+        "correct": false
+      },
+      {
+        "text": "Grouping unlabeled news articles into groups based on how similar their text is.",
+        "correct": true
+      },
+      {
+        "text": "Predicting tomorrow's temperature from labeled historical measurements.",
+        "correct": false
+      },
+      {
+        "text": "Ranking documents by exact matches to query terms.",
+        "correct": false
+      }
+    ],
+    "explanation": "Clustering looks for groups using properties of the inputs themselves."
+  },
+  {
+    "id": "pai-ml-q29",
+    "bank": "pai-ml",
+    "sourcePage": 4,
+    "sourceQuestion": 29,
+    "question": "What is the difference between hard and soft clustering?",
+    "options": [
+      {
+        "text": "Hard clustering requires labels and soft clustering requires distances only.",
+        "correct": false
+      },
+      {
+        "text": "Hard clustering gives each item one cluster assignment, while soft clustering can give it memberships in several clusters.",
+        "correct": true
+      },
+      {
+        "text": "Hard clustering estimates a membership probability for every cluster and soft clustering forces one assignment.",
+        "correct": false
+      },
+      {
+        "text": "Hard clustering is supervised and soft clustering is unsupervised.",
+        "correct": false
+      }
+    ],
+    "explanation": "A soft assignment can express uncertainty or mixed membership, as when a document has multiple topics."
+  },
+  {
+    "id": "pai-ml-q30",
+    "bank": "pai-ml",
+    "sourcePage": 4,
+    "sourceQuestion": 30,
+    "question": "Which statement about the k-means problem is NOT true?",
+    "options": [
+      {
+        "text": "The number of clusters k is supplied.",
+        "correct": false
+      },
+      {
+        "text": "The objective minimizes the sum of squared distances to the assigned centroids.",
+        "correct": false
+      },
+      {
+        "text": "Each cluster is represented by the mean of its assigned points.",
+        "correct": false
+      },
+      {
+        "text": "The objective maximizes the squared distance of each point from its assigned centroid.",
+        "correct": true
+      }
+    ],
+    "explanation": "The objective favors points close to their assigned centers. The mean is the center that minimizes the sum of squared distances for a fixed group."
+  },
+  {
+    "id": "pai-ml-q31",
+    "bank": "pai-ml",
+    "sourcePage": 4,
+    "sourceQuestion": 31,
+    "question": "What are the two steps repeated by the k-means algorithm?",
+    "options": [
+      {
+        "text": "Assign each point to the farthest center, then choose a random new center.",
+        "correct": false
+      },
+      {
+        "text": "Assign each point to its nearest centroid, then recompute each centroid as the mean of its assigned points.",
+        "correct": true
+      },
+      {
+        "text": "Merge the closest two clusters, then split the largest cluster.",
+        "correct": false
+      },
+      {
+        "text": "Label the data, then train a linear classifier on the labels.",
+        "correct": false
+      }
+    ],
+    "explanation": "Assignment updates cluster memberships. The mean update moves the centroids to reduce the objective with those memberships fixed."
+  },
+  {
+    "id": "pai-ml-q32",
+    "bank": "pai-ml",
+    "sourcePage": 4,
+    "sourceQuestion": 32,
+    "question": "Which is NOT an issue with ordinary k-means?",
+    "options": [
+      {
+        "text": "Having to choose the value of k.",
+        "correct": false
+      },
+      {
+        "text": "Sensitivity to centroid initialization.",
+        "correct": false
+      },
+      {
+        "text": "Difficulty representing clusters with complex non-centroid shapes.",
+        "correct": false
+      },
+      {
+        "text": "Requiring true class labels for the training data.",
+        "correct": true
+      }
+    ],
+    "explanation": "K-means is unsupervised and can run on unlabeled data. Initialization, the choice of k, and cluster shape all affect its results."
+  },
+  {
+    "id": "pai-ml-q33",
+    "bank": "pai-ml",
+    "sourcePage": 4,
+    "sourceQuestion": 33,
+    "question": "What does Latent Semantic Analysis do?",
+    "options": [
+      {
+        "text": "Creates a decision tree that predicts document labels.",
+        "correct": false
+      },
+      {
+        "text": "Measures similarity by comparing only exact word matches.",
+        "correct": false
+      },
+      {
+        "text": "Uses a low-rank factorization of a term-document matrix to find latent dimensions and approximate documents.",
+        "correct": true
+      },
+      {
+        "text": "Preserves every word and its exact position in a document.",
+        "correct": false
+      }
+    ],
+    "explanation": "Typically LSA uses a truncated SVD. The latent dimensions capture patterns of terms occurring across documents."
+  },
+  {
+    "id": "pai-ml-q34",
+    "bank": "pai-ml",
+    "sourcePage": 4,
+    "sourceQuestion": 34,
+    "question": "Which is NOT a reason to use dimensionality reduction?",
+    "options": [
+      {
+        "text": "To guarantee that every detail of arbitrary input data is preserved in fewer dimensions.",
+        "correct": true
+      },
+      {
+        "text": "To reduce noise or redundancy.",
+        "correct": false
+      },
+      {
+        "text": "To visualize high-dimensional data.",
+        "correct": false
+      },
+      {
+        "text": "To make learning or storage less expensive.",
+        "correct": false
+      }
+    ],
+    "explanation": "Reducing dimension can retain important structure, but arbitrary data can vary independently in each original dimension."
+  },
+  {
+    "id": "pai-ml-q35",
+    "bank": "pai-ml",
+    "sourcePage": 4,
+    "sourceQuestion": 35,
+    "question": "What is a principal component in Principal Component Analysis (PCA)?",
+    "options": [
+      {
+        "text": "One original feature chosen because it has the largest mean.",
+        "correct": false
+      },
+      {
+        "text": "A direction of maximum remaining variance, constrained to be orthogonal to earlier components.",
+        "correct": true
+      },
+      {
+        "text": "A vector pointing to the nearest cluster centroid.",
+        "correct": false
+      },
+      {
+        "text": "A direction where the data have the least variance by construction.",
+        "correct": false
+      }
+    ],
+    "explanation": "The principal directions are eigenvectors of the covariance matrix, ordered by eigenvalue. The corresponding component scores are projections onto those directions."
+  },
+  {
+    "id": "pai-ml-q36",
+    "bank": "pai-ml",
+    "sourcePage": 4,
+    "sourceQuestion": 36,
+    "question": "How are PCA and SVD related when observations are rows and features are columns?",
+    "options": [
+      {
+        "text": "The right singular vectors of the centered data matrix give the PCA directions.",
+        "correct": true
+      },
+      {
+        "text": "PCA requires SVD on the label vector only.",
+        "correct": false
+      },
+      {
+        "text": "SVD must be applied to class probabilities after a model is trained.",
+        "correct": false
+      },
+      {
+        "text": "PCA directions are the singular values of the uncentered data.",
+        "correct": false
+      }
+    ],
+    "explanation": "The covariance matrix is proportional to the centered data matrix transposed times itself. Its eigenvectors are those right singular vectors."
+  },
+  {
+    "id": "pai-ml-q37",
+    "bank": "pai-ml",
+    "sourcePage": 4,
+    "sourceQuestion": 37,
+    "question": "What does an autoencoder do?",
+    "options": [
+      {
+        "text": "Encodes the input into a representation and decodes that representation to reconstruct the input.",
+        "correct": true
+      },
+      {
+        "text": "Predicts a known class label using only a decoder.",
+        "correct": false
+      },
+      {
+        "text": "Assigns the same constant code and output to all examples by design.",
+        "correct": false
+      },
+      {
+        "text": "Clusters examples without producing outputs in the input space.",
+        "correct": false
+      }
+    ],
+    "explanation": "A reconstruction loss trains the encoder and decoder together. The intermediate representation can be useful on its own."
+  },
+  {
+    "id": "pai-ml-q38",
+    "bank": "pai-ml",
+    "sourcePage": 4,
+    "sourceQuestion": 38,
+    "question": "What can prevent an autoencoder from simply learning an unrestricted identity transformation?",
+    "options": [
+      {
+        "text": "Using the input itself as the target.",
+        "correct": false
+      },
+      {
+        "text": "Adding more hidden units without any other constraints.",
+        "correct": false
+      },
+      {
+        "text": "An information bottleneck or a constraint such as denoising or sparsity.",
+        "correct": true
+      },
+      {
+        "text": "Removing the loss so no reconstruction comparison occurs.",
+        "correct": false
+      }
+    ],
+    "explanation": "An unconstrained high-capacity model can copy inputs. A useful constraint encourages it to capture structure that supports reconstruction."
+  },
+  {
+    "id": "pai-ml-q39",
+    "bank": "pai-ml",
+    "sourcePage": 4,
+    "sourceQuestion": 39,
+    "question": "How many factor matrices does Latent Semantic Analysis produce from its input matrix via truncated SVD?",
+    "options": [
+      {
+        "text": "One, a matrix of class labels.",
+        "correct": false
+      },
+      {
+        "text": "Three: the truncated left singular vectors, the diagonal singular values, and the transposed truncated right singular vectors.",
+        "correct": true
+      },
+      {
+        "text": "Four, including a separate error matrix as a required factor.",
+        "correct": false
+      },
+      {
+        "text": "Two, the original matrix and its transpose.",
+        "correct": false
+      }
+    ],
+    "explanation": "The three factors U, Σ and Vᵀ multiply to give the low-rank approximation of the input term-document matrix."
+  }
+]

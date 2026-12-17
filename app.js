@@ -35,15 +35,20 @@ const topics = new Map([
   ["szamelm", { file: "questions.json", label: "Számelm" }],
   ["telekom", { file: "questions-telekom.json", label: "Telekom" }],
   ["konkurens", { file: "questions-konkurens.json", label: "Konkurens" }],
+  ["pai", { file: "questions-pai.json", label: "PAI" }],
   ["dnd", { file: "dnd-questions.json", label: "DND" }],
 ]);
 const params = new URLSearchParams(window.location.search);
 const topicKey = params.get("topic")?.toLowerCase();
 const topic = topics.get(topicKey) ?? topics.get("szamelm");
 const isDnd = topicKey === "dnd";
+const isPai = topicKey === "pai";
 const questionSources = {
   "dnd-practice": "DND – gyakorlókérdések",
   "dnd-may12": "DND – 2026. május 12-i vizsga",
+  "pai-ai": "AI in General",
+  "pai-search": "Search",
+  "pai-ml": "Machine Learning",
 };
 
 const isExam = () => isDnd && els.mode.value === "dnd-exam";
@@ -138,6 +143,12 @@ async function init() {
   try {
     els.topicLabel.textContent = `Kvíz gyakorlás · ${topic.label}`;
     els.modeField.hidden = !isDnd;
+    if (isPai) {
+      for (const el of [els.questionSource, els.questionText, els.multipleHint, els.options, els.feedback]) {
+        el.lang = "en";
+      }
+      els.multipleHint.textContent = "Select all correct answers.";
+    }
     if (isDnd && params.get("mode") === "exam") els.mode.value = "dnd-exam";
     const [questions] = await Promise.all([
       loadQuestions(topic.file),
@@ -211,12 +222,16 @@ function renderQuestion() {
   els.questionTitle.textContent = `Kérdés ${state.currentIndex + 1}`;
   els.questionSource.hidden = !source;
   if (source) {
-    els.questionSource.textContent = q.sourcePage
-      ? `${source} · PDF ${q.sourcePage}. oldal, ${q.sourceQuestion}. kérdés`
-      : source;
+    if (isPai) {
+      els.questionSource.textContent = `${source} · questions.pdf, p. ${q.sourcePage}, Q${q.sourceQuestion}`;
+    } else {
+      els.questionSource.textContent = q.sourcePage
+        ? `${source} · PDF ${q.sourcePage}. oldal, ${q.sourceQuestion}. kérdés`
+        : source;
+    }
   }
   setFormattedHtml(els.questionText, q.question);
-  els.multipleHint.hidden = !isDnd || q.bank === "dnd-may12";
+  els.multipleHint.hidden = !(isDnd && q.bank !== "dnd-may12") && !(isPai && multiSelect);
   els.options.innerHTML = "";
 
   q.options.forEach((opt, idx) => {
@@ -298,15 +313,18 @@ function finishExam() {
 
 function feedbackMessage(q, answer) {
   const correctTexts = q.options.filter((o) => o.correct).map((o) => o.text);
+  const correctMessage = isPai ? "Correct!" : "Helyes válasz!";
+  const answerLabel = isPai ? "Correct answer" : "Helyes megoldás";
   const result = answer.points === QUESTION_MAX_POINTS
-    ? "Helyes válasz!"
-    : `Helyes megoldás: ${correctTexts.join(" | ")}`;
+    ? correctMessage
+    : `${answerLabel}: ${correctTexts.join(" | ")}`;
   const base = isDnd
     ? `${formatPoints(answer.points, QUESTION_MAX_POINTS)} pont\n${result}`
     : result;
   const explanation = typeof q.explanation === "string" ? q.explanation.trim() : "";
   if (!explanation) return base;
-  return `${base}\n\nMagyarázat: ${explanation}`;
+  const explanationLabel = isPai ? "Explanation" : "Magyarázat";
+  return `${base}\n\n${explanationLabel}: ${explanation}`;
 }
 
 function updateStats() {
