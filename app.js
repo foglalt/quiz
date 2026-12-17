@@ -15,6 +15,7 @@ const els = {
   finish: document.getElementById("finish-exam"),
   mode: document.getElementById("quiz-mode"),
   modeField: document.getElementById("mode-field"),
+  shuffleQuestions: document.getElementById("shuffle-questions"),
   topicLabel: document.getElementById("topic-label"),
   restartAll: document.getElementById("restart-all"),
   restartWrong: document.getElementById("restart-wrong"),
@@ -30,6 +31,7 @@ const state = {
 
 const EXAM_SIZE = 10;
 const QUESTION_MAX_POINTS = 1;
+const SHUFFLE_PREFERENCE = "quiz.shuffleQuestions";
 const pointFormat = new Intl.NumberFormat("hu-HU", { maximumFractionDigits: 2 });
 const topics = new Map([
   ["szamelm", { file: "questions.json", label: "Számelm" }],
@@ -107,6 +109,11 @@ const shuffle = (arr) => {
   return copy;
 };
 
+function inBankOrder(questions) {
+  const included = new Set(questions);
+  return state.questions.filter((q) => included.has(q));
+}
+
 async function loadQuestions(file) {
   const res = await fetch(file);
   if (!res.ok) throw new Error(`Nem sikerült betölteni a kérdéseket (${file}, ${res.status})`);
@@ -143,6 +150,11 @@ async function init() {
   try {
     els.topicLabel.textContent = `Kvíz gyakorlás · ${topic.label}`;
     els.modeField.hidden = !isDnd;
+    try {
+      els.shuffleQuestions.checked = window.localStorage.getItem(SHUFFLE_PREFERENCE) !== "false";
+    } catch {
+      // The checkbox still works when browser storage is unavailable.
+    }
     if (isPai) {
       for (const el of [els.questionSource, els.questionText, els.multipleHint, els.options, els.feedback]) {
         el.lang = "en";
@@ -156,6 +168,7 @@ async function init() {
     ]);
     state.questions = questions;
     els.mode.disabled = false;
+    els.shuffleQuestions.disabled = false;
     els.restartAll.disabled = false;
     els.restartWrong.disabled = false;
     restartAll();
@@ -169,14 +182,33 @@ async function init() {
 }
 
 function startSession(list) {
-  const shuffled = shuffle(list);
-  state.deck = isExam() ? shuffled.slice(0, EXAM_SIZE) : shuffled;
+  const exam = isExam();
+  const shuffleQuestions = els.shuffleQuestions.checked;
+  const ordered = exam || shuffleQuestions ? shuffle(list) : list;
+  const selected = exam ? ordered.slice(0, EXAM_SIZE) : ordered;
+  state.deck = shuffleQuestions ? selected : inBankOrder(selected);
   state.currentIndex = 0;
   state.answers = new Map();
   state.drafts = new Map();
   els.restartAll.textContent = isExam() ? "Új vizsga" : "Újrakezdés (összes)";
   els.restartWrong.hidden = isExam();
   renderQuestion();
+}
+
+function changeQuestionOrder() {
+  const shuffleQuestions = els.shuffleQuestions.checked;
+  try {
+    window.localStorage.setItem(SHUFFLE_PREFERENCE, String(shuffleQuestions));
+  } catch {
+    // Keep the choice for this page even if it cannot be saved.
+  }
+
+  const hasProgress = state.currentIndex > 0 || state.answers.size > 0 || state.drafts.size > 0;
+  const start = hasProgress ? state.currentIndex + 1 : 0;
+  const upcoming = state.deck.slice(start);
+  const ordered = shuffleQuestions ? shuffle(upcoming) : inBankOrder(upcoming);
+  state.deck = [...state.deck.slice(0, start), ...ordered];
+  if (!hasProgress) renderQuestion();
 }
 
 function currentQuestion() {
@@ -408,6 +440,7 @@ els.mode.addEventListener("change", () => {
   window.history.replaceState(null, "", url);
   restartAll();
 });
+els.shuffleQuestions.addEventListener("change", changeQuestionOrder);
 els.restartAll.addEventListener("click", restartAll);
 els.restartWrong.addEventListener("click", restartWrong);
 
